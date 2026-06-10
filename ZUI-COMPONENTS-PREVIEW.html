@@ -1,0 +1,3218 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZUI Components Preview — Visual Source of Truth</title>
+
+<!-- ============================================================
+     Load the actual ZUI library (foundation + every component)
+     ------------------------------------------------------------
+     The aggregator (css/zui.css) only imports Phase 1 components.
+     For a full preview we explicitly load every CSS file in the
+     library so deferred Phase 2 components also render here.
+     ============================================================ -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/components/icon.css">
+<link rel="stylesheet" href="css/components/header.css">
+<link rel="stylesheet" href="css/components/tabs.css">
+<link rel="stylesheet" href="css/components/tab-panel.css">
+<link rel="stylesheet" href="css/components/layout.css">
+<link rel="stylesheet" href="css/components/content.css">
+<link rel="stylesheet" href="css/components/section.css">
+<link rel="stylesheet" href="css/components/sidebar.css">
+<link rel="stylesheet" href="css/components/quickhelp.css">
+<link rel="stylesheet" href="css/components/card.css">
+<link rel="stylesheet" href="css/components/card-grid.css">
+<link rel="stylesheet" href="css/components/section-header.css">
+<link rel="stylesheet" href="css/components/savebtn.css">
+<link rel="stylesheet" href="css/components/form-row.css">
+<link rel="stylesheet" href="css/components/list-row.css">
+<link rel="stylesheet" href="css/components/input.css">
+<link rel="stylesheet" href="css/components/textarea.css">
+<link rel="stylesheet" href="css/components/select.css">
+<link rel="stylesheet" href="css/components/multiselect.css">
+<link rel="stylesheet" href="css/components/toggle.css">
+<link rel="stylesheet" href="css/components/checkbox.css">
+<link rel="stylesheet" href="css/components/radio.css">
+<link rel="stylesheet" href="css/components/checkgrid.css">
+<link rel="stylesheet" href="css/components/checkcard.css">
+<link rel="stylesheet" href="css/components/color-input.css">
+<link rel="stylesheet" href="css/components/tooltip.css">
+<link rel="stylesheet" href="css/components/button.css">
+<link rel="stylesheet" href="css/components/modal.css">
+<link rel="stylesheet" href="css/components/field.css">
+<link rel="stylesheet" href="css/components/upload.css">
+<link rel="stylesheet" href="css/components/tipbox.css">
+<link rel="stylesheet" href="css/components/note.css">
+<link rel="stylesheet" href="css/components/badge.css">
+<link rel="stylesheet" href="css/components/table.css">
+<link rel="stylesheet" href="css/components/filter-bar.css">
+<link rel="stylesheet" href="css/components/pagination.css">
+<link rel="stylesheet" href="css/components/snackbar.css">
+<link rel="stylesheet" href="css/components/merge-tags.css">
+<link rel="stylesheet" href="css/components/lic-page.css">
+<link rel="stylesheet" href="css/components/lic-card.css">
+<link rel="stylesheet" href="css/components/lic-active.css">
+<link rel="stylesheet" href="css/components/lic-inactive.css">
+<link rel="stylesheet" href="css/components/lic-help.css">
+<link rel="stylesheet" href="css/components/lic-eco.css">
+<link rel="stylesheet" href="css/components/lic-plugin.css">
+
+<style>
+/* ============================================================
+   Preview-page chrome ONLY.
+   These rules are scoped to .preview-* classes and do not touch
+   any .zui-* selector. They build the documentation shell:
+   table-of-contents, section headings, code blocks.
+   ============================================================ */
+
+html, body { margin: 0; padding: 0; }
+
+body.preview-doc {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    line-height: 1.55;
+}
+
+.preview-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: #0f172a;
+    color: #fff;
+    border-bottom: 3px solid #3b64d3;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+}
+.preview-topbar h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.preview-topbar small { color: #94a3b8; font-size: 12px; }
+.preview-topbar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border: 1px solid #334155;
+    border-radius: 999px;
+}
+.preview-topbar a:hover { background: #1e293b; color: #fff; }
+
+.preview-shell {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.preview-toc {
+    position: sticky;
+    top: 80px;
+    align-self: start;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.preview-toc h3 {
+    margin: 0 0 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+.preview-toc h3:not(:first-child) { margin-top: 16px; }
+.preview-toc ul { margin: 0; padding: 0; list-style: none; }
+.preview-toc li a {
+    display: block;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: #334155;
+    text-decoration: none;
+    border-radius: 6px;
+}
+.preview-toc li a:hover { background: #f1f5f9; color: #3b64d3; }
+
+.preview-main { min-width: 0; }
+
+.preview-group {
+    margin: 0 0 36px;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, #3b64d3 0%, #243c94 100%);
+    color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(59, 100, 211, 0.25);
+}
+.preview-group h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.preview-group p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #cbdafc;
+}
+
+.preview-component {
+    margin: 0 0 32px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.preview-component-head {
+    padding: 16px 22px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+.preview-component-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+.preview-component-head code {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 8px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #3b64d3;
+    background: #e1e9fe;
+    border-radius: 4px;
+}
+.preview-component-head p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #475569;
+}
+
+.preview-live {
+    padding: 24px;
+    background: #f8fafc;
+    border-bottom: 1px dashed #cbd5e1;
+}
+.preview-live-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #22c55e;
+    padding: 2px 8px;
+    background: rgba(34, 197, 94, 0.1);
+    border-radius: 999px;
+}
+.preview-live + .preview-live { border-top: 1px dashed #cbd5e1; }
+.preview-live h4 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.preview-code {
+    padding: 18px 22px;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+.preview-code-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7da0f6;
+}
+.preview-code pre {
+    margin: 0;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre;
+    color: #e2e8f0;
+}
+
+/* Visual frame for the .zui-scope demo containers so they don't blend
+   into the white preview-component card. */
+.preview-stage {
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f8fafc;
+}
+.preview-stage .zui-scope {
+    min-height: auto;            /* override library 100vh stretch for the stage */
+}
+
+/* Modal demo override — show modal inline by removing the scope's overlay positioning */
+.preview-modal-stage .zui-modal {
+    position: relative;
+    inset: auto;
+    background: transparent;
+    padding: 24px;
+}
+.preview-modal-stage .zui-modal__backdrop {
+    display: none;
+}
+.preview-modal-stage .zui-modal__dialog {
+    position: static;
+    transform: none;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+/* Snackbar demo override — show inline (it is normally fixed-position) */
+.preview-snackbar-stage .zui-snackbar {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    transform: none;
+    margin: 6px 0;
+    display: inline-block;
+}
+
+/* Tooltip demo override — keep bubble visible without hover */
+.preview-tooltip-stage .zui-tooltip__bubble {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+</style>
+</head>
+<body class="preview-doc">
+
+<div class="preview-topbar">
+    <div>
+        <h1>Zorem UI — Components Preview</h1>
+        <small>Visual source of truth · v1.0.0 · every component, every variant</small>
+    </div>
+    <a href="ALL-ZUI-IMPLEMENTATION-GUIDE.md" target="_blank">Implementation Guide</a>
+</div>
+
+<div class="preview-shell">
+
+<aside class="preview-toc">
+    <h3>Foundation</h3>
+    <ul>
+        <li><a href="#cmp-scope">Scope</a></li>
+        <li><a href="#cmp-icon">Icon</a></li>
+    </ul>
+    <h3>Page Chrome</h3>
+    <ul>
+        <li><a href="#cmp-header">Header</a></li>
+        <li><a href="#cmp-tabs">Tabs</a></li>
+        <li><a href="#cmp-tab-panel">Tab Panel</a></li>
+    </ul>
+    <h3>Layout Shell</h3>
+    <ul>
+        <li><a href="#cmp-layout">Layout</a></li>
+        <li><a href="#cmp-content">Content</a></li>
+        <li><a href="#cmp-section">Section</a></li>
+        <li><a href="#cmp-sidebar">Sidebar</a></li>
+        <li><a href="#cmp-quickhelp">Quick Help</a></li>
+    </ul>
+    <h3>Section Banner</h3>
+    <ul>
+        <li><a href="#cmp-section-header">Section Header</a></li>
+        <li><a href="#cmp-savebtn">Save Button</a></li>
+    </ul>
+    <h3>Containers</h3>
+    <ul>
+        <li><a href="#cmp-card">Card</a></li>
+        <li><a href="#cmp-card-grid">Card Grid</a></li>
+    </ul>
+    <h3>Form Patterns</h3>
+    <ul>
+        <li><a href="#cmp-row">Form Row</a></li>
+        <li><a href="#cmp-list-row">List Row</a></li>
+    </ul>
+    <h3>Form Controls</h3>
+    <ul>
+        <li><a href="#cmp-toggle">Toggle</a></li>
+        <li><a href="#cmp-checkbox">Checkbox</a></li>
+        <li><a href="#cmp-input">Input</a></li>
+        <li><a href="#cmp-textarea">Textarea</a></li>
+        <li><a href="#cmp-select">Select</a></li>
+        <li><a href="#cmp-color-input">Color Input</a></li>
+        <li><a href="#cmp-radio-cards">Radio Cards</a></li>
+        <li><a href="#cmp-multiselect">Multi-select</a></li>
+        <li><a href="#cmp-checkgrid">Checkbox Grid</a></li>
+        <li><a href="#cmp-checkcard">Selection Card</a></li>
+    </ul>
+    <h3>Buttons</h3>
+    <ul>
+        <li><a href="#cmp-buttons">Buttons</a></li>
+    </ul>
+    <h3>Modals</h3>
+    <ul>
+        <li><a href="#cmp-modal">Modal</a></li>
+        <li><a href="#cmp-field">Modal Field</a></li>
+        <li><a href="#cmp-upload">Upload Field</a></li>
+    </ul>
+    <h3>Info / Feedback</h3>
+    <ul>
+        <li><a href="#cmp-tipbox">Tipbox</a></li>
+        <li><a href="#cmp-tooltip">Tooltip</a></li>
+        <li><a href="#cmp-note">Note</a></li>
+        <li><a href="#cmp-badge">Badge</a></li>
+    </ul>
+    <h3>Tables</h3>
+    <ul>
+        <li><a href="#cmp-table">Table</a></li>
+        <li><a href="#cmp-filter-bar">Filter Bar</a></li>
+        <li><a href="#cmp-pagination">Pagination</a></li>
+    </ul>
+    <h3>Notifications</h3>
+    <ul>
+        <li><a href="#cmp-snackbar">Snackbar</a></li>
+        <li><a href="#cmp-merge-tags">Merge Tags</a></li>
+    </ul>
+    <h3>License Family</h3>
+    <ul>
+        <li><a href="#cmp-lic">License Container</a></li>
+        <li><a href="#cmp-lic-head">License Header</a></li>
+        <li><a href="#cmp-lic-card">License Card</a></li>
+        <li><a href="#cmp-lic-active">Active State</a></li>
+        <li><a href="#cmp-lic-inactive">Inactive State</a></li>
+        <li><a href="#cmp-lic-help">Help Sidebar</a></li>
+        <li><a href="#cmp-lic-eco">Ecosystem</a></li>
+        <li><a href="#cmp-lic-plugin">Plugin Card</a></li>
+    </ul>
+</aside>
+
+<main class="preview-main">
+
+<!-- ============================================================
+     FOUNDATION
+     ============================================================ -->
+<div class="preview-group">
+    <h2>1. Foundation</h2>
+    <p>The base wrapper that activates the design system. All components must live inside `.zui-scope`.</p>
+</div>
+
+<!-- SCOPE -->
+<section class="preview-component" id="cmp-scope">
+    <div class="preview-component-head">
+        <h3>Scope</h3>
+        <code>.zui-scope</code>
+        <p>Root wrapper for any plugin page that uses ZUI. Carries design tokens, applies the scoped reset, and is the prefix on every component selector.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <p style="margin:0;">Every ZUI component must be a descendant of <strong>.zui-scope</strong>. This box uses the library's Inter font, slate text color, and slate-50 background.</p>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-scope"&gt;
+  &lt;!-- entire ZUI page content --&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- ICON -->
+<section class="preview-component" id="cmp-icon">
+    <div class="preview-component-head">
+        <h3>Icon</h3>
+        <code>.zui-icon</code>
+        <p>Universal SVG icon container. Lucide-style stroke icons inlined as &lt;svg&gt;. Default 18×18 block; parent components override the size.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; gap:16px; align-items:center; color:#3b64d3;">
+                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:32px;height:32px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;
+  &lt;!-- Lucide path data --&gt;
+&lt;/svg&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     PAGE CHROME
+     ============================================================ -->
+<div class="preview-group">
+    <h2>2. Page Chrome</h2>
+    <p>Top brand bar, primary tab navigation, and per-tab panel containers.</p>
+</div>
+
+<!-- HEADER -->
+<section class="preview-component" id="cmp-header">
+    <div class="preview-component-head">
+        <h3>Header</h3>
+        <code>.zui-header</code>
+        <p>Top brand bar of every Zorem admin page. Contains a mobile menu toggle, brand cluster, and actions cluster. Tabs nest inside the header below the bar.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope">
+                <header class="zui-header">
+                    <div class="zui-header__bar">
+                        <div class="zui-header__lead">
+                            <button type="button" class="zui-header__menu-toggle" aria-label="Open menu">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+                            </button>
+                            <div class="zui-brand">
+                                <span class="zui-brand__emblem" aria-hidden="true">Z<span class="zui-brand__emblem-dot"></span></span>
+                                <span class="zui-brand__name">Plugin Name</span>
+                                <span class="zui-brand__badge">PRO</span>
+                                <span class="zui-brand__tagline">Plugin Tagline</span>
+                            </div>
+                        </div>
+                        <div class="zui-header-actions">
+                            <a class="zui-header-action zui-header-action--with-label" href="#" target="_blank" rel="noreferrer noopener">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                <span class="zui-header-action__label">Docs Portal</span>
+                            </a>
+                            <button type="button" class="zui-header-action zui-header-action--icon-only" aria-label="Notifications">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;header class="zui-header"&gt;
+  &lt;div class="zui-header__bar"&gt;
+    &lt;div class="zui-header__lead"&gt;
+      &lt;button type="button" class="zui-header__menu-toggle" aria-label="Open menu"&gt;
+        &lt;svg class="zui-icon"&gt;&lt;!-- menu icon --&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;div class="zui-brand"&gt;
+        &lt;span class="zui-brand__emblem" aria-hidden="true"&gt;Z&lt;span class="zui-brand__emblem-dot"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="zui-brand__name"&gt;Plugin Name&lt;/span&gt;
+        &lt;span class="zui-brand__badge"&gt;PRO&lt;/span&gt;
+        &lt;span class="zui-brand__tagline"&gt;Plugin Tagline&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="zui-header-actions"&gt;
+      &lt;a class="zui-header-action zui-header-action--with-label" href="#" target="_blank"&gt;
+        &lt;svg class="zui-icon"&gt;&lt;!-- book-open --&gt;&lt;/svg&gt;
+        &lt;span class="zui-header-action__label"&gt;Docs Portal&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;button type="button" class="zui-header-action zui-header-action--icon-only" aria-label="Notifications"&gt;
+        &lt;svg class="zui-icon"&gt;&lt;!-- bell --&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- Tabs nav nested inside header — see Tabs component --&gt;
+&lt;/header&gt;</pre>
+    </div>
+</section>
+
+<!-- TABS -->
+<section class="preview-component" id="cmp-tabs">
+    <div class="preview-component-head">
+        <h3>Tabs</h3>
+        <code>.zui-tabs</code>
+        <p>Horizontal primary navigation strip below the brand bar. Each item is an underline-active link with optional count badge.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope">
+                <nav class="zui-tabs" aria-label="Modules">
+                    <a class="zui-tabs__item is-active" href="#" aria-current="page">Settings</a>
+                    <a class="zui-tabs__item" href="#">Shipping Carriers</a>
+                    <a class="zui-tabs__item" href="#">Integrations</a>
+                    <a class="zui-tabs__item" href="#">CSV Import</a>
+                    <a class="zui-tabs__item" href="#">Unfulfilled Orders <span class="zui-tabs__badge">5</span></a>
+                    <a class="zui-tabs__item" href="#">License</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;nav class="zui-tabs" aria-label="Modules"&gt;
+  &lt;a class="zui-tabs__item is-active" href="?tab=settings" aria-current="page"&gt;
+    Settings
+  &lt;/a&gt;
+  &lt;a class="zui-tabs__item" href="?tab=section-b"&gt;
+    Section B
+  &lt;/a&gt;
+  &lt;a class="zui-tabs__item" href="?tab=section-c"&gt;
+    Section C
+    &lt;span class="zui-tabs__badge"&gt;5&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/nav&gt;</pre>
+    </div>
+</section>
+
+<!-- TAB PANEL -->
+<section class="preview-component" id="cmp-tab-panel">
+    <div class="preview-component-head">
+        <h3>Tab Panel</h3>
+        <code>.zui-tab-panel</code>
+        <p>Per-tab container. One panel per top tab. Only the active panel is visible — visibility is driven by the HTML `hidden` attribute.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:16px;">
+                <div class="zui-tab-panel" data-tab="general" style="padding:16px; background:#fff; border:1px dashed #cbd5e1; border-radius:8px;">
+                    <strong>Active tab panel</strong> — content for the currently visible tab renders here.
+                </div>
+                <div class="zui-tab-panel" data-tab="advanced" hidden>
+                    Hidden tab panel (not rendered)
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-tab-panel" data-tab="general"&gt;
+  &lt;!-- Active tab content --&gt;
+&lt;/div&gt;
+
+&lt;div class="zui-tab-panel" data-tab="advanced" hidden&gt;
+  &lt;!-- Hidden tab content --&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     LAYOUT SHELL
+     ============================================================ -->
+<div class="preview-group">
+    <h2>3. Layout Shell</h2>
+    <p>Two-column page body, sidebar nav, content column, sections, and the Quick Help block.</p>
+</div>
+
+<!-- LAYOUT -->
+<section class="preview-component" id="cmp-layout">
+    <div class="preview-component-head">
+        <h3>Layout</h3>
+        <code>.zui-layout</code>
+        <p>2-column page body row inside a tab panel. Sidebar on the left, content on the right. Has a full-width variant for pages with no sidebar.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — default (sidebar + content)</span>
+        <h4>Default</h4>
+        <div class="preview-stage">
+            <div class="zui-scope">
+                <div class="zui-layout">
+                    <aside class="zui-sidebar" style="min-width:220px;">
+                        <nav class="zui-sidebar__nav">
+                            <a class="zui-sidebar__item is-active" href="#" aria-current="true">
+                                <span class="zui-sidebar__label">General</span>
+                            </a>
+                            <a class="zui-sidebar__item" href="#">
+                                <span class="zui-sidebar__label">Advanced</span>
+                            </a>
+                        </nav>
+                    </aside>
+                    <main class="zui-content">
+                        <section class="zui-section">
+                            <div class="zui-card" style="padding:24px;">Right content column</div>
+                        </section>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — full-width (no sidebar)</span>
+        <h4>Full-width</h4>
+        <div class="preview-stage">
+            <div class="zui-scope">
+                <div class="zui-layout zui-layout--full">
+                    <main class="zui-content zui-content--full">
+                        <section class="zui-section">
+                            <div class="zui-card" style="padding:24px;">Module content (full-width)</div>
+                        </section>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — default (sidebar + content)</span>
+        <pre>&lt;div class="zui-layout"&gt;
+  &lt;div class="zui-sidebar__overlay" data-drawer-close&gt;&lt;/div&gt;
+  &lt;aside class="zui-sidebar" id="page-sidebar"&gt;…&lt;/aside&gt;
+  &lt;main class="zui-content" id="page-content"&gt;…&lt;/main&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — full-width</span>
+        <pre>&lt;div class="zui-layout zui-layout--full"&gt;
+  &lt;main class="zui-content zui-content--full"&gt;
+    &lt;!-- module content --&gt;
+  &lt;/main&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- CONTENT -->
+<section class="preview-component" id="cmp-content">
+    <div class="preview-component-head">
+        <h3>Content</h3>
+        <code>.zui-content</code>
+        <p>Main content column. Holds Section panels (one per sidebar nav item) or direct content. Element type is &lt;main&gt;.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:16px;">
+                <main class="zui-content" style="background:#fff; padding:18px; border:1px dashed #cbd5e1; border-radius:8px;">
+                    Content column — wraps one &lt;form&gt; with one or more &lt;section class="zui-section"&gt; cards.
+                </main>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;main class="zui-content" id="page-content"&gt;
+  &lt;form id="page-form" method="post"&gt;
+    &lt;section class="zui-section is-active" data-section="general"&gt;
+      &lt;!-- Section header + cards --&gt;
+    &lt;/section&gt;
+    &lt;section class="zui-section" data-section="advanced" hidden&gt;
+      …
+    &lt;/section&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</pre>
+    </div>
+</section>
+
+<!-- SECTION -->
+<section class="preview-component" id="cmp-section">
+    <div class="preview-component-head">
+        <h3>Section</h3>
+        <code>.zui-section</code>
+        <p>Vertical stack of one section header + one or more cards. One section per sidebar nav item.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:16px;">
+                <section class="zui-section" data-section="general">
+                    <div class="zui-card" style="padding:16px;">Card 1</div>
+                    <div class="zui-card" style="padding:16px;">Card 2</div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;section class="zui-section" data-section="general"&gt;
+  &lt;div class="zui-section-header"&gt;…&lt;/div&gt;
+  &lt;div class="zui-card"&gt;…&lt;/div&gt;
+  &lt;div class="zui-card"&gt;…&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="zui-section" data-section="advanced" hidden&gt;
+  …
+&lt;/section&gt;</pre>
+    </div>
+</section>
+
+<!-- SIDEBAR -->
+<section class="preview-component" id="cmp-sidebar">
+    <div class="preview-component-head">
+        <h3>Sidebar</h3>
+        <code>.zui-sidebar</code>
+        <p>Left column of the page layout. Holds section nav (one item per .zui-section) plus an optional Quick Help block at the bottom.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:16px;">
+                <aside class="zui-sidebar">
+                    <nav class="zui-sidebar__nav" aria-label="Settings sections">
+                        <button type="button" class="zui-sidebar__item is-active" data-section="general" aria-current="true">
+                            <span class="zui-sidebar__icon">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+                            </span>
+                            <span class="zui-sidebar__label">General</span>
+                        </button>
+                        <a class="zui-sidebar__item" href="#" data-section="advanced">
+                            <span class="zui-sidebar__icon">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M9 9h6v6H9z"/></svg>
+                            </span>
+                            <span class="zui-sidebar__label">Advanced</span>
+                            <span class="zui-sidebar__badge">3</span>
+                        </a>
+                        <a class="zui-sidebar__item" href="#" data-section="integrations">
+                            <span class="zui-sidebar__icon">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                            </span>
+                            <span class="zui-sidebar__label">Integrations</span>
+                        </a>
+                    </nav>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;aside class="zui-sidebar" id="page-sidebar"&gt;
+
+  &lt;div class="zui-sidebar__mobile-head"&gt;
+    &lt;span class="zui-sidebar__mobile-title"&gt;Plugin Settings&lt;/span&gt;
+    &lt;button type="button" class="zui-sidebar__close" data-drawer-close aria-label="Close menu"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- x --&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;nav class="zui-sidebar__nav" aria-label="Settings sections"&gt;
+    &lt;button type="button" class="zui-sidebar__item is-active"
+            data-section="general"
+            aria-controls="section-general"
+            aria-current="true"&gt;
+      &lt;span class="zui-sidebar__icon"&gt;&lt;svg class="zui-icon"&gt;…&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="zui-sidebar__label"&gt;General&lt;/span&gt;
+    &lt;/button&gt;
+
+    &lt;a class="zui-sidebar__item" href="?section=advanced" data-section="advanced"&gt;
+      &lt;span class="zui-sidebar__icon"&gt;&lt;svg class="zui-icon"&gt;…&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="zui-sidebar__label"&gt;Advanced&lt;/span&gt;
+      &lt;span class="zui-sidebar__badge"&gt;3&lt;/span&gt;
+    &lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;!-- Quickhelp goes here — see Quick Help component --&gt;
+
+&lt;/aside&gt;</pre>
+    </div>
+</section>
+
+<!-- QUICK HELP -->
+<section class="preview-component" id="cmp-quickhelp">
+    <div class="preview-component-head">
+        <h3>Quick Help</h3>
+        <code>.zui-quickhelp</code>
+        <p>Tinted help block at the bottom of the sidebar. Title, one-line description, 2 documentation links, and a small decorative illustration.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:16px; max-width:320px;">
+                <div class="zui-quickhelp">
+                    <h4 class="zui-quickhelp__title">Quick Help</h4>
+                    <p class="zui-quickhelp__text">Learn how to configure for best results.</p>
+                    <div class="zui-quickhelp__links">
+                        <a class="zui-quickhelp__link" href="#" target="_blank" rel="noreferrer noopener">
+                            <span>View Documentation</span>
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                        <a class="zui-quickhelp__link zui-quickhelp__link--muted" href="#" target="_blank" rel="noreferrer noopener">
+                            <span>Get Support</span>
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                    <div class="zui-quickhelp__art" aria-hidden="true">
+                        <span class="zui-quickhelp__paper zui-quickhelp__paper--1"></span>
+                        <span class="zui-quickhelp__paper zui-quickhelp__paper--2"></span>
+                        <span class="zui-quickhelp__sphere"></span>
+                        <span class="zui-quickhelp__check">&#10003;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-quickhelp"&gt;
+  &lt;h4 class="zui-quickhelp__title"&gt;Quick Help&lt;/h4&gt;
+  &lt;p class="zui-quickhelp__text"&gt;Learn how to configure for best results.&lt;/p&gt;
+
+  &lt;div class="zui-quickhelp__links"&gt;
+    &lt;a class="zui-quickhelp__link" href="…" target="_blank" rel="noreferrer noopener"&gt;
+      &lt;span&gt;View Documentation&lt;/span&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- arrow-right --&gt;&lt;/svg&gt;
+    &lt;/a&gt;
+    &lt;a class="zui-quickhelp__link zui-quickhelp__link--muted" href="…" target="_blank" rel="noreferrer noopener"&gt;
+      &lt;span&gt;Get Support&lt;/span&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- arrow-right --&gt;&lt;/svg&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;div class="zui-quickhelp__art" aria-hidden="true"&gt;
+    &lt;span class="zui-quickhelp__paper zui-quickhelp__paper--1"&gt;&lt;/span&gt;
+    &lt;span class="zui-quickhelp__paper zui-quickhelp__paper--2"&gt;&lt;/span&gt;
+    &lt;span class="zui-quickhelp__sphere"&gt;&lt;/span&gt;
+    &lt;span class="zui-quickhelp__check"&gt;&#10003;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION BANNER
+     ============================================================ -->
+<div class="preview-group">
+    <h2>4. Section Banner</h2>
+    <p>The banner at the top of each section (icon + title + sub + actions + Save button).</p>
+</div>
+
+<!-- SECTION HEADER -->
+<section class="preview-component" id="cmp-section-header">
+    <div class="preview-component-head">
+        <h3>Section Header</h3>
+        <code>.zui-section-header</code>
+        <p>The banner at the top of each section. Left cluster: large icon tile + title + optional badge + sub-description. Right cluster: optional secondary action link + primary Save button.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:16px;">
+                <div class="zui-section-header">
+                    <div class="zui-section-header__main">
+                        <span class="zui-section-header__icon">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+                        </span>
+                        <div class="zui-section-header__text">
+                            <div class="zui-section-header__titlewrap">
+                                <h2 class="zui-section-header__title">General Settings</h2>
+                                <span class="zui-section-header__badge">PRO</span>
+                            </div>
+                            <p class="zui-section-header__sub">Configure display and routing options for your plugin.</p>
+                        </div>
+                    </div>
+                    <div class="zui-section-header__actions">
+                        <a class="zui-section-header__action" href="#">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <span>Preview</span>
+                        </a>
+                        <span class="zui-savebtn-wrap">
+                            <button type="button" class="zui-savebtn">
+                                <span class="zui-savebtn__label">Save Changes</span>
+                                <span class="zui-savebtn__spinner spinner"></span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-section-header"&gt;
+
+  &lt;div class="zui-section-header__main"&gt;
+    &lt;span class="zui-section-header__icon"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- icon --&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;div class="zui-section-header__text"&gt;
+      &lt;div class="zui-section-header__titlewrap"&gt;
+        &lt;h2 class="zui-section-header__title"&gt;Section Title&lt;/h2&gt;
+        &lt;span class="zui-section-header__badge"&gt;PRO&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p class="zui-section-header__sub"&gt;
+        One-line description of the section's purpose.
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="zui-section-header__actions"&gt;
+
+    &lt;a class="zui-section-header__action" href="…"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- eye --&gt;&lt;/svg&gt;
+      &lt;span&gt;Preview&lt;/span&gt;
+    &lt;/a&gt;
+
+    &lt;span class="zui-savebtn-wrap"&gt;
+      &lt;button type="button" class="zui-savebtn woocommerce-save-button" disabled&gt;
+        &lt;span class="zui-savebtn__label"&gt;Save Changes&lt;/span&gt;
+        &lt;span class="zui-savebtn__spinner spinner workflow_spinner"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/span&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- SAVE BUTTON -->
+<section class="preview-component" id="cmp-savebtn">
+    <div class="preview-component-head">
+        <h3>Save Button</h3>
+        <code>.zui-savebtn</code>
+        <p>Primary save button used inside a Section Header banner. Composes with the WC AJAX hook .woocommerce-save-button.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview — default</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-section-header" style="padding:16px;">
+                    <div class="zui-section-header__actions">
+                        <span class="zui-savebtn-wrap">
+                            <button type="button" class="zui-savebtn">
+                                <span class="zui-savebtn__label">Save Changes</span>
+                                <span class="zui-savebtn__spinner spinner"></span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview — disabled</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-section-header" style="padding:16px;">
+                    <div class="zui-section-header__actions">
+                        <span class="zui-savebtn-wrap">
+                            <button type="button" class="zui-savebtn" disabled>
+                                <span class="zui-savebtn__label">Save Changes</span>
+                                <span class="zui-savebtn__spinner spinner"></span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;span class="zui-savebtn-wrap"&gt;
+  &lt;button type="button" class="zui-savebtn woocommerce-save-button" disabled&gt;
+    &lt;span class="zui-savebtn__label"&gt;Save Changes&lt;/span&gt;
+    &lt;span class="zui-savebtn__spinner spinner workflow_spinner"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/span&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTAINERS
+     ============================================================ -->
+<div class="preview-group">
+    <h2>5. Containers</h2>
+    <p>Generic card surface + responsive card grid.</p>
+</div>
+
+<!-- CARD -->
+<section class="preview-component" id="cmp-card">
+    <div class="preview-component-head">
+        <h3>Card</h3>
+        <code>.zui-card</code>
+        <p>Generic content container. White surface with hairline border and subtle shadow. Composes with module modifier classes for per-context styling.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — base</span>
+        <h4>Base</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card">
+                    <div class="zui-row">
+                        <div class="zui-row__head">
+                            <span class="zui-row__label">Field name</span>
+                        </div>
+                        <div class="zui-row__control">
+                            <input type="text" class="zui-input" placeholder="Sample input">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — placeholder (empty state)</span>
+        <h4>Empty state (.zui-placeholder)</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card zui-placeholder">
+                    <p class="zui-placeholder__title">No data yet</p>
+                    <p class="zui-placeholder__text">Description of the empty state goes here. Add your first item to begin.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;!-- Base --&gt;
+&lt;div class="zui-card"&gt;
+  &lt;!-- content --&gt;
+&lt;/div&gt;
+
+&lt;!-- Empty-state variant --&gt;
+&lt;div class="zui-card zui-placeholder"&gt;
+  &lt;p class="zui-placeholder__title"&gt;Section name&lt;/p&gt;
+  &lt;p class="zui-placeholder__text"&gt;Description of the empty state.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Composed with module modifier --&gt;
+&lt;div class="zui-card my-plugin-feature-card" data-id="42"&gt;
+  &lt;!-- module class adds delta-specific layout / states --&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- CARD GRID -->
+<section class="preview-component" id="cmp-card-grid">
+    <div class="preview-component-head">
+        <h3>Card Grid</h3>
+        <code>.zui-card-grid</code>
+        <p>Responsive grid container for equal-width children. Default 5-column responsive grid that drops to 4 / 3 / 2 / 1 columns at 1500 / 1300 / 900 / 600px.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — default (5→4→3→2→1)</span>
+        <h4>Default</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card-grid">
+                    <div class="zui-card" style="padding:16px;">Card 1</div>
+                    <div class="zui-card" style="padding:16px;">Card 2</div>
+                    <div class="zui-card" style="padding:16px;">Card 3</div>
+                    <div class="zui-card" style="padding:16px;">Card 4</div>
+                    <div class="zui-card" style="padding:16px;">Card 5</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — --cols-3 (forced 3-col @ ≥900)</span>
+        <h4>--cols-3</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card-grid zui-card-grid--cols-3">
+                    <div class="zui-card" style="padding:16px;">Card A</div>
+                    <div class="zui-card" style="padding:16px;">Card B</div>
+                    <div class="zui-card" style="padding:16px;">Card C</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — --cols-2 (forced 2-col @ ≥600)</span>
+        <h4>--cols-2</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card-grid zui-card-grid--cols-2">
+                    <div class="zui-card" style="padding:16px;">Card X</div>
+                    <div class="zui-card" style="padding:16px;">Card Y</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-card-grid"&gt;
+  &lt;div class="zui-card"&gt;…&lt;/div&gt;
+  &lt;div class="zui-card"&gt;…&lt;/div&gt;
+  &lt;div class="zui-card"&gt;…&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Force 3 columns at all widths &ge; 900px --&gt;
+&lt;div class="zui-card-grid zui-card-grid--cols-3"&gt;…&lt;/div&gt;
+
+&lt;!-- Force 2 columns at all widths &ge; 600px --&gt;
+&lt;div class="zui-card-grid zui-card-grid--cols-2"&gt;…&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     FORM PATTERNS
+     ============================================================ -->
+<div class="preview-group">
+    <h2>6. Form Patterns</h2>
+    <p>The universal label-and-control row + the reorderable list-row pattern.</p>
+</div>
+
+<!-- FORM ROW -->
+<section class="preview-component" id="cmp-row">
+    <div class="preview-component-head">
+        <h3>Form Row</h3>
+        <code>.zui-row</code>
+        <p>Universal label + control row used inside every settings card. Stacked (default) or inline variant.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — stacked (default)</span>
+        <h4>Stacked</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card">
+                    <div class="zui-row">
+                        <div class="zui-row__head">
+                            <span class="zui-row__label">Tracking provider</span>
+                            <p class="zui-row__desc">Choose the carrier for this shipment.</p>
+                        </div>
+                        <div class="zui-row__control">
+                            <input type="text" class="zui-input" placeholder="e.g. UPS">
+                            <p class="zui-row__hint">Use this format for international shipments. <a href="#">View docs</a></p>
+                            <span class="zui-row__notice"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — inline (toggles / checkboxes)</span>
+        <h4>--inline</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card">
+                    <div class="zui-row zui-row--inline">
+                        <div class="zui-row__head">
+                            <span class="zui-row__label">Auto-detect carrier</span>
+                            <p class="zui-row__desc">Detect provider from tracking number patterns.</p>
+                        </div>
+                        <div class="zui-row__control">
+                            <label class="zui-toggle">
+                                <input type="hidden" name="auto_detect" value="0">
+                                <input type="checkbox" class="zui-toggle__input" name="auto_detect" value="1" checked>
+                                <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — stacked</span>
+        <pre>&lt;div class="zui-row"&gt;
+  &lt;div class="zui-row__head"&gt;
+    &lt;span class="zui-row__label"&gt;
+      Tracking provider
+      &lt;span class="zui-tooltip" …&gt;…&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;p class="zui-row__desc"&gt;Choose the carrier for this shipment.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="zui-row__control"&gt;
+    &lt;input type="text" class="zui-input"&gt;
+    &lt;p class="zui-row__hint"&gt;
+      Use this format for international shipments.
+      &lt;a href="…"&gt;View docs&lt;/a&gt;
+    &lt;/p&gt;
+    &lt;span class="zui-row__notice"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — inline</span>
+        <pre>&lt;div class="zui-row zui-row--inline"&gt;
+  &lt;div class="zui-row__head"&gt;
+    &lt;span class="zui-row__label"&gt;
+      Auto-detect carrier
+      &lt;span class="zui-tooltip" tabindex="0" role="img" aria-label="…"&gt;
+        &lt;svg class="zui-icon"&gt;…&lt;/svg&gt;
+        &lt;span class="zui-tooltip__bubble"&gt;…&lt;span class="zui-tooltip__arrow"&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;p class="zui-row__desc"&gt;Detect provider from tracking number patterns.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="zui-row__control"&gt;
+    &lt;label class="zui-toggle"&gt;…&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- LIST ROW -->
+<section class="preview-component" id="cmp-list-row">
+    <div class="preview-component-head">
+        <h3>List Row</h3>
+        <code>.zui-list-row</code>
+        <p>Reorderable list-row pattern: drag handle + toggle + title + meta + status pill + action icons. Used for repeated list items.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-list-row">
+                    <span class="zui-drag-handle">&#x205E;&#x205E;</span>
+                    <label class="zui-toggle">
+                        <input type="hidden" name="enabled_1" value="0">
+                        <input type="checkbox" class="zui-toggle__input" name="enabled_1" value="1" checked>
+                        <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                    </label>
+                    <div class="zui-list-row-body">
+                        <strong>Rule #1 — Country restriction</strong>
+                        <span>Last updated 3 hours ago</span>
+                    </div>
+                    <span class="zui-badge zui-badge--success">Active</span>
+                    <button type="button" class="zui-btn-ghost" title="Edit">Edit</button>
+                </div>
+                <div class="zui-list-row">
+                    <span class="zui-drag-handle">&#x205E;&#x205E;</span>
+                    <label class="zui-toggle">
+                        <input type="hidden" name="enabled_2" value="0">
+                        <input type="checkbox" class="zui-toggle__input" name="enabled_2" value="1">
+                        <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                    </label>
+                    <div class="zui-list-row-body">
+                        <strong>Rule #2 — Pickup location</strong>
+                        <span>Disabled</span>
+                    </div>
+                    <span class="zui-badge zui-badge--neutral">Off</span>
+                    <button type="button" class="zui-btn-ghost" title="Edit">Edit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-list-row"&gt;
+
+  &lt;span class="zui-drag-handle"&gt;&#x205E;&#x205E;&lt;/span&gt;
+
+  &lt;label class="zui-toggle"&gt;
+    &lt;input type="hidden" name="…" value="0"&gt;
+    &lt;input type="checkbox" class="zui-toggle__input" name="…" value="1"&gt;
+    &lt;span class="zui-toggle__track"&gt;&lt;span class="zui-toggle__thumb"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/label&gt;
+
+  &lt;div class="zui-list-row-body"&gt;
+    &lt;strong&gt;Row title&lt;/strong&gt;
+    &lt;span&gt;Meta line&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;span class="zui-badge zui-badge--success"&gt;Active&lt;/span&gt;
+
+  &lt;button class="zui-btn-ghost" title="Edit"&gt;…&lt;/button&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     FORM CONTROLS
+     ============================================================ -->
+<div class="preview-group">
+    <h2>7. Form Controls</h2>
+    <p>Every input primitive — toggle, checkbox, input, textarea, select, color, radio cards, multi-select, checkgrid, and selection card.</p>
+</div>
+
+<!-- TOGGLE -->
+<section class="preview-component" id="cmp-toggle">
+    <div class="preview-component-head">
+        <h3>Toggle</h3>
+        <code>.zui-toggle</code>
+        <p>On/off switch using a label-wrap pattern with explicit track + thumb spans.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview — off and on</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; gap:24px; align-items:center;">
+                <label class="zui-toggle">
+                    <input type="hidden" name="off_demo" value="0">
+                    <input type="checkbox" class="zui-toggle__input" name="off_demo" value="1">
+                    <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                </label>
+                <label class="zui-toggle">
+                    <input type="hidden" name="on_demo" value="0">
+                    <input type="checkbox" class="zui-toggle__input" name="on_demo" value="1" checked>
+                    <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;label class="zui-toggle"&gt;
+  &lt;input type="hidden" name="field_key" value="0"&gt;
+  &lt;input type="checkbox"
+         id="field_key"
+         name="field_key"
+         value="1"
+         class="zui-toggle__input"
+         checked&gt;
+  &lt;span class="zui-toggle__track"&gt;
+    &lt;span class="zui-toggle__thumb"&gt;&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/label&gt;</pre>
+    </div>
+</section>
+
+<!-- CHECKBOX -->
+<section class="preview-component" id="cmp-checkbox">
+    <div class="preview-component-head">
+        <h3>Checkbox</h3>
+        <code>.zui-checkbox</code>
+        <p>Structural primitive for a single checkbox field. Currently has no own visual rules — relies on browser default. The primitive's purpose is structural-only adoption.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <label class="zui-checkbox">
+                    <input type="hidden" name="cb_demo" value="0">
+                    <input type="checkbox" class="zui-checkbox__input" name="cb_demo" value="1" checked>
+                    <span class="zui-checkbox__box"></span>
+                    <span>Enable feature flag</span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;label class="zui-checkbox"&gt;
+  &lt;input type="hidden" name="field_key" value="0"&gt;
+  &lt;input type="checkbox" class="zui-checkbox__input" name="field_key" value="1"&gt;
+  &lt;span class="zui-checkbox__box"&gt;&lt;/span&gt;
+  &lt;span&gt;Label text&lt;/span&gt;
+&lt;/label&gt;</pre>
+    </div>
+</section>
+
+<!-- INPUT -->
+<section class="preview-component" id="cmp-input">
+    <div class="preview-component-head">
+        <h3>Input</h3>
+        <code>.zui-input</code>
+        <p>Universal text input. Used for text, password, number, email, url types.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; flex-direction:column; gap:14px;">
+                <input type="text" class="zui-input" placeholder="Text input" value="Sample value">
+                <input type="password" class="zui-input" placeholder="Password input" value="secret">
+                <input type="number" class="zui-input" placeholder="Number input" value="42">
+                <input type="email" class="zui-input" placeholder="Email input" value="user@example.com">
+                <input type="text" class="zui-input" placeholder="Disabled" disabled>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;input type="text"
+       id="field_key"
+       name="field_key"
+       value="…"
+       placeholder="…"
+       class="zui-input"&gt;</pre>
+    </div>
+</section>
+
+<!-- TEXTAREA -->
+<section class="preview-component" id="cmp-textarea">
+    <div class="preview-component-head">
+        <h3>Textarea</h3>
+        <code>.zui-textarea</code>
+        <p>Multi-line text input with same border / focus styling as Input but auto-height and vertical resize.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — default</span>
+        <h4>Default</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <textarea class="zui-textarea" rows="3" placeholder="Enter restriction message…">This product cannot be shipped to your country. Please contact support for alternatives.</textarea>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — --code (mono font)</span>
+        <h4>--code</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <textarea class="zui-textarea zui-textarea--code" rows="4">&lt;div class="custom-template"&gt;
+  &lt;h2&gt;{order.id}&lt;/h2&gt;
+  &lt;p&gt;{order.tracking_url}&lt;/p&gt;
+&lt;/div&gt;</textarea>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;textarea class="zui-textarea" name="…" id="…" rows="3"&gt;…&lt;/textarea&gt;
+
+&lt;!-- Code variant (mono font) --&gt;
+&lt;textarea class="zui-textarea zui-textarea--code"&gt;…&lt;/textarea&gt;</pre>
+    </div>
+</section>
+
+<!-- SELECT -->
+<section class="preview-component" id="cmp-select">
+    <div class="preview-component-head">
+        <h3>Select</h3>
+        <code>.zui-select</code>
+        <p>Native single-select with custom chrome — the native browser chevron is suppressed via `appearance: none` and a custom chevron icon is drawn.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-select-wrap">
+                    <select class="zui-select">
+                        <option value="a" selected>Option A</option>
+                        <option value="b">Option B</option>
+                        <option value="c">Option C</option>
+                    </select>
+                    <span class="zui-select-chevron">
+                        <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-select-wrap"&gt;
+  &lt;select id="field_key" name="field_key" class="zui-select"&gt;
+    &lt;option value="a" selected&gt;Option A&lt;/option&gt;
+    &lt;option value="b"&gt;Option B&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;span class="zui-select-chevron"&gt;
+    &lt;svg class="zui-icon"&gt;&lt;!-- chevron-down --&gt;&lt;/svg&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- COLOR INPUT -->
+<section class="preview-component" id="cmp-color-input">
+    <div class="preview-component-head">
+        <h3>Color Input</h3>
+        <code>.zui-color-input</code>
+        <p>Color dot swatch + hex text input combo. Used in status-color rows where each status has a custom color shown as a small dot before the hex value.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; flex-direction:column; gap:12px;">
+                <div class="zui-color-input">
+                    <span class="zui-color-dot" style="--zui-c: #3b64d3;">
+                        <input type="color" value="#3b64d3">
+                    </span>
+                    <input type="text" class="zui-input" value="#3b64d3" maxlength="7">
+                </div>
+                <div class="zui-color-input">
+                    <span class="zui-color-dot" style="--zui-c: #22c55e;">
+                        <input type="color" value="#22c55e">
+                    </span>
+                    <input type="text" class="zui-input" value="#22c55e" maxlength="7">
+                </div>
+                <div class="zui-color-input">
+                    <span class="zui-color-dot" style="--zui-c: #f59e0b;">
+                        <input type="color" value="#f59e0b">
+                    </span>
+                    <input type="text" class="zui-input" value="#f59e0b" maxlength="7">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-color-input"&gt;
+  &lt;span class="zui-color-dot" style="--zui-c: #3b64d3;"&gt;
+    &lt;input type="color" value="#3b64d3"&gt;
+  &lt;/span&gt;
+  &lt;input type="text" class="zui-input" value="#3b64d3" maxlength="7"&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- RADIO CARDS -->
+<section class="preview-component" id="cmp-radio-cards">
+    <div class="preview-component-head">
+        <h3>Radio Cards</h3>
+        <code>.zui-radio-cards</code>
+        <p>2-column grid of clickable radio cards (title + description). Each card is a &lt;label&gt; wrapping the native radio + visible body content.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-radio-cards">
+                    <label class="zui-radio-card is-selected">
+                        <input type="radio" name="rc_demo" value="a" class="zui-radio-card__input" checked>
+                        <span class="zui-radio-card__body">
+                            <span class="zui-radio-card__label">Standard shipping</span>
+                            <span class="zui-radio-card__desc">3–5 business days. Free over $50.</span>
+                        </span>
+                    </label>
+                    <label class="zui-radio-card">
+                        <input type="radio" name="rc_demo" value="b" class="zui-radio-card__input">
+                        <span class="zui-radio-card__body">
+                            <span class="zui-radio-card__label">Express shipping</span>
+                            <span class="zui-radio-card__desc">1–2 business days. $14.99 flat rate.</span>
+                        </span>
+                    </label>
+                    <label class="zui-radio-card">
+                        <input type="radio" name="rc_demo" value="c" class="zui-radio-card__input">
+                        <span class="zui-radio-card__body">
+                            <span class="zui-radio-card__label">Local pickup</span>
+                            <span class="zui-radio-card__desc">Available at 3 store locations.</span>
+                        </span>
+                    </label>
+                    <label class="zui-radio-card">
+                        <input type="radio" name="rc_demo" value="d" class="zui-radio-card__input">
+                        <span class="zui-radio-card__body">
+                            <span class="zui-radio-card__label">International</span>
+                            <span class="zui-radio-card__desc">7–14 days. Country-specific rates.</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-radio-cards"&gt;
+
+  &lt;label class="zui-radio-card is-selected"&gt;
+    &lt;input type="radio" name="field_key" value="a" class="zui-radio-card__input" checked&gt;
+    &lt;span class="zui-radio-card__body"&gt;
+      &lt;span class="zui-radio-card__label"&gt;Title A&lt;/span&gt;
+      &lt;span class="zui-radio-card__desc"&gt;Description for option A.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+
+  &lt;label class="zui-radio-card"&gt;
+    &lt;input type="radio" name="field_key" value="b" class="zui-radio-card__input"&gt;
+    &lt;span class="zui-radio-card__body"&gt;
+      &lt;span class="zui-radio-card__label"&gt;Title B&lt;/span&gt;
+      &lt;span class="zui-radio-card__desc"&gt;Description for option B.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- MULTI-SELECT -->
+<section class="preview-component" id="cmp-multiselect">
+    <div class="preview-component-head">
+        <h3>Multi-select</h3>
+        <code>.zui-ms</code>
+        <p>Custom multi-select widget with hidden native &lt;select multiple&gt; as the source of truth, visible chip-control on top, and JS-rendered dropdown.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-ms" data-zui-multiselect data-placeholder="Select one or more…">
+                    <select multiple class="zui-ms__native" hidden>
+                        <option value="usa" selected>United States</option>
+                        <option value="canada">Canada</option>
+                        <option value="uk" selected>United Kingdom</option>
+                        <option value="au">Australia</option>
+                    </select>
+                    <div class="zui-ms__control" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false">
+                        <div class="zui-ms__chips">
+                            <span class="zui-ms__chip" data-value="usa">
+                                <span class="zui-ms__chip-label">United States</span>
+                                <button type="button" class="zui-ms__chip-remove" aria-label="Remove United States">&times;</button>
+                            </span>
+                            <span class="zui-ms__chip" data-value="uk">
+                                <span class="zui-ms__chip-label">United Kingdom</span>
+                                <button type="button" class="zui-ms__chip-remove" aria-label="Remove United Kingdom">&times;</button>
+                            </span>
+                        </div>
+                        <span class="zui-ms__chevron">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
+                    </div>
+                    <div class="zui-ms__dropdown" role="listbox" hidden></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-ms" data-zui-multiselect data-placeholder="Select one or more…"&gt;
+
+  &lt;!-- Hidden native select — source of truth for saving --&gt;
+  &lt;select multiple id="field_key" name="field_key[]" class="zui-ms__native" hidden&gt;
+    &lt;option value="a" selected&gt;A&lt;/option&gt;
+    &lt;option value="b"&gt;B&lt;/option&gt;
+    &lt;option value="c" selected&gt;C&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;!-- Visible control with chips --&gt;
+  &lt;div class="zui-ms__control" tabindex="0" role="combobox"
+       aria-haspopup="listbox" aria-expanded="false"&gt;
+    &lt;div class="zui-ms__chips"&gt;
+      &lt;span class="zui-ms__chip" data-value="a"&gt;
+        &lt;span class="zui-ms__chip-label"&gt;A&lt;/span&gt;
+        &lt;button type="button" class="zui-ms__chip-remove" aria-label="Remove A"&gt;&times;&lt;/button&gt;
+      &lt;/span&gt;
+      &lt;!-- OR placeholder when nothing selected --&gt;
+      &lt;!-- &lt;span class="zui-ms__placeholder"&gt;Select one or more…&lt;/span&gt; --&gt;
+    &lt;/div&gt;
+    &lt;span class="zui-ms__chevron"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- chevron-down --&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Dropdown — JS-rendered options --&gt;
+  &lt;div class="zui-ms__dropdown" role="listbox" hidden&gt;&lt;/div&gt;
+
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- CHECKBOX GRID -->
+<section class="preview-component" id="cmp-checkgrid">
+    <div class="preview-component-head">
+        <h3>Checkbox Grid</h3>
+        <code>.zui-checkgrid</code>
+        <p>Wrap-flow grid of small inline checkbox + label items. Used for the multiple_checkbox field type — an array of yes/no sub-options under one row.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-checkgrid">
+                    <label class="zui-checkitem">
+                        <input type="hidden" name="cg[a]" value="0">
+                        <input type="checkbox" name="cg[a]" value="1" checked>
+                        <span>Send admin email</span>
+                    </label>
+                    <label class="zui-checkitem">
+                        <input type="hidden" name="cg[b]" value="0">
+                        <input type="checkbox" name="cg[b]" value="1">
+                        <span>Send customer email</span>
+                    </label>
+                    <label class="zui-checkitem">
+                        <input type="hidden" name="cg[c]" value="0">
+                        <input type="checkbox" name="cg[c]" value="1" checked>
+                        <span>Send SMS notification</span>
+                    </label>
+                    <label class="zui-checkitem">
+                        <input type="hidden" name="cg[d]" value="0">
+                        <input type="checkbox" name="cg[d]" value="1">
+                        <span>Send WhatsApp message</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-checkgrid"&gt;
+
+  &lt;label class="zui-checkitem"&gt;
+    &lt;input type="hidden" name="key[a]" value="0"&gt;
+    &lt;input type="checkbox" name="key[a]" value="1" checked&gt;
+    &lt;span&gt;Option A&lt;/span&gt;
+  &lt;/label&gt;
+
+  &lt;label class="zui-checkitem"&gt;
+    &lt;input type="hidden" name="key[b]" value="0"&gt;
+    &lt;input type="checkbox" name="key[b]" value="1"&gt;
+    &lt;span&gt;Option B&lt;/span&gt;
+  &lt;/label&gt;
+
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- CHECKCARD -->
+<section class="preview-component" id="cmp-checkcard">
+    <div class="preview-component-head">
+        <h3>Selection Card / Checkcard</h3>
+        <code>.zui-checkcard</code>
+        <p>Clickable card with a hidden checkbox + visible check box + text cluster. Like radio cards but as checkboxes (multiple can be selected).</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; flex-direction:column; gap:12px; max-width:420px;">
+                <label class="zui-checkcard">
+                    <input type="hidden" name="cc_a" value="0">
+                    <input type="checkbox" name="cc_a" value="1" checked>
+                    <span class="zui-checkcard__box">
+                        <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                    <span class="zui-checkcard__text">
+                        <strong>Auto-complete orders</strong>
+                        <small>When a tracking number is added, mark the order as completed automatically.</small>
+                    </span>
+                </label>
+                <label class="zui-checkcard">
+                    <input type="hidden" name="cc_b" value="0">
+                    <input type="checkbox" name="cc_b" value="1">
+                    <span class="zui-checkcard__box">
+                        <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                    <span class="zui-checkcard__text">
+                        <strong>Enable order notes</strong>
+                        <small>Append tracking number to the order's private notes timeline.</small>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;label class="zui-checkcard"&gt;
+  &lt;input type="hidden" name="…" value="0"&gt;
+  &lt;input type="checkbox" name="…" value="1"&gt;
+  &lt;span class="zui-checkcard__box"&gt;
+    &lt;svg class="zui-icon"&gt;&lt;!-- check --&gt;&lt;/svg&gt;
+  &lt;/span&gt;
+  &lt;span class="zui-checkcard__text"&gt;
+    &lt;strong&gt;Card title&lt;/strong&gt;
+    &lt;small&gt;Card description&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/label&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     BUTTONS
+     ============================================================ -->
+<div class="preview-group">
+    <h2>8. Buttons</h2>
+    <p>Three button variants + block (full-width) modifier.</p>
+</div>
+
+<!-- BUTTONS -->
+<section class="preview-component" id="cmp-buttons">
+    <div class="preview-component-head">
+        <h3>Buttons</h3>
+        <code>.zui-btn-primary · .zui-btn-secondary · .zui-btn-ghost · .zui-btn-block</code>
+        <p>Flat single-class button variants. Three variants: primary (filled blue), secondary (white outline), ghost (transparent outline). Plus a -block modifier for full-width.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — primary</span>
+        <h4>Primary</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; gap:12px; flex-wrap:wrap;">
+                <button type="submit" class="zui-btn-primary">
+                    <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Save Changes</span>
+                </button>
+                <button type="button" class="zui-btn-primary"><span>Activate License</span></button>
+                <button type="button" class="zui-btn-primary" disabled><span>Disabled</span></button>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — secondary</span>
+        <h4>Secondary</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; gap:12px; flex-wrap:wrap;">
+                <button type="button" class="zui-btn-secondary">Test Connection</button>
+                <button type="button" class="zui-btn-secondary">
+                    <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                    <span>Upload</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — ghost</span>
+        <h4>Ghost</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; gap:12px; flex-wrap:wrap;">
+                <button type="button" class="zui-btn-ghost">Cancel</button>
+                <button type="button" class="zui-btn-ghost">Reset</button>
+                <button type="button" class="zui-btn-ghost">Clear filters</button>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Modifier — block (full-width)</span>
+        <h4>--block (composes with any variant)</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; flex-direction:column; gap:10px; max-width:400px;">
+                <button type="button" class="zui-btn-primary zui-btn-block">Sync All</button>
+                <button type="button" class="zui-btn-secondary zui-btn-block">Test Connection</button>
+                <button type="button" class="zui-btn-ghost zui-btn-block">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;!-- Primary --&gt;
+&lt;button type="submit" class="zui-btn-primary"&gt;
+  &lt;svg class="zui-icon"&gt;&lt;!-- optional leading icon --&gt;&lt;/svg&gt;
+  &lt;span&gt;Save Changes&lt;/span&gt;
+  &lt;span class="spinner workflow_spinner"&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Secondary --&gt;
+&lt;button type="button" class="zui-btn-secondary"&gt;
+  Test Connection
+  &lt;span class="spinner workflow_spinner"&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Ghost --&gt;
+&lt;button type="button" class="zui-btn-ghost" data-modal-close&gt;
+  Cancel
+&lt;/button&gt;
+
+&lt;!-- Block modifier — composes with any variant --&gt;
+&lt;button type="button" class="zui-btn-primary zui-btn-block"&gt;
+  Sync All
+&lt;/button&gt;
+
+&lt;!-- As anchor link --&gt;
+&lt;a href="…" class="zui-btn-primary"&gt;
+  &lt;svg class="zui-icon"&gt;&lt;!-- zap --&gt;&lt;/svg&gt;
+  &lt;span&gt;Activate License&lt;/span&gt;
+&lt;/a&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+<div class="preview-group">
+    <h2>9. Modals</h2>
+    <p>Centered dialog overlay + per-modal field primitive + upload picker.</p>
+</div>
+
+<!-- MODAL -->
+<section class="preview-component" id="cmp-modal">
+    <div class="preview-component-head">
+        <h3>Modal</h3>
+        <code>.zui-modal</code>
+        <p>Centered dialog overlay with backdrop. Dialog has slot structure: head (title + sub + close) + body + foot (with actions).</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview (inline render — normally fixed-position)</span>
+        <div class="preview-stage preview-modal-stage">
+            <div class="zui-scope">
+                <div class="zui-modal" id="demo-modal">
+                    <div class="zui-modal__backdrop" data-modal-close></div>
+                    <div class="zui-modal__dialog">
+                        <div class="zui-modal__head">
+                            <div>
+                                <h3 class="zui-modal__title">Add Custom Carrier</h3>
+                                <p class="zui-modal__sub">Provide carrier name and tracking URL pattern.</p>
+                            </div>
+                            <button type="button" class="zui-modal__close" data-modal-close aria-label="Close">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                            </button>
+                        </div>
+                        <div class="zui-modal__body">
+                            <div class="zui-field">
+                                <label class="zui-field__label" for="m-name">Carrier name</label>
+                                <input type="text" id="m-name" class="zui-input zui-field__input" value="My Custom Carrier">
+                            </div>
+                            <div class="zui-field">
+                                <label class="zui-field__label" for="m-url">Tracking URL</label>
+                                <input type="text" id="m-url" class="zui-input zui-field__input" placeholder="https://carrier.com/track/{tracking_number}">
+                            </div>
+                        </div>
+                        <div class="zui-modal__foot">
+                            <div class="zui-modal__actions">
+                                <button type="button" class="zui-btn-ghost" data-modal-close>Cancel</button>
+                                <button type="submit" class="zui-btn-primary">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-modal" id="my-modal" hidden&gt;
+
+  &lt;div class="zui-modal__backdrop" data-modal-close&gt;&lt;/div&gt;
+
+  &lt;div class="zui-modal__dialog"&gt;
+
+    &lt;div class="zui-modal__head"&gt;
+      &lt;div&gt;
+        &lt;h3 class="zui-modal__title"&gt;Title&lt;/h3&gt;
+        &lt;p class="zui-modal__sub"&gt;Subtitle.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button type="button" class="zui-modal__close" data-modal-close aria-label="Close"&gt;
+        &lt;svg class="zui-icon"&gt;&lt;!-- x --&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class="zui-modal__body"&gt;
+      &lt;!-- Form fields (see Modal Field) --&gt;
+    &lt;/div&gt;
+
+    &lt;div class="zui-modal__foot"&gt;
+      &lt;div class="zui-modal__actions"&gt;
+        &lt;button type="button" class="zui-btn-ghost" data-modal-close&gt;Cancel&lt;/button&gt;
+        &lt;button type="submit" class="zui-btn-primary"&gt;Save&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- MODAL FIELD -->
+<section class="preview-component" id="cmp-field">
+    <div class="preview-component-head">
+        <h3>Modal Field</h3>
+        <code>.zui-field</code>
+        <p>Compact form field used inside modal bodies. Vertical stack: label above + input below.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; max-width:420px; display:flex; flex-direction:column; gap:16px;">
+                <div class="zui-field">
+                    <label class="zui-field__label" for="f1">Field name</label>
+                    <input type="text" id="f1" class="zui-input zui-field__input" value="Sample value">
+                </div>
+                <div class="zui-field">
+                    <label class="zui-field__label" for="f2">Country</label>
+                    <div class="zui-select-wrap">
+                        <select id="f2" class="zui-select">
+                            <option>United States</option>
+                            <option>Canada</option>
+                        </select>
+                        <span class="zui-select-chevron">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;!-- Simple field --&gt;
+&lt;div class="zui-field"&gt;
+  &lt;label class="zui-field__label" for="…"&gt;Field name&lt;/label&gt;
+  &lt;input type="text" id="…" class="zui-input zui-field__input"&gt;
+&lt;/div&gt;
+
+&lt;!-- Field with tooltip on label --&gt;
+&lt;div class="zui-field"&gt;
+  &lt;span class="zui-field__label"&gt;
+    Custom name
+    &lt;span class="zui-tooltip" tabindex="0"&gt;…&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;input type="text" class="zui-input zui-field__input"&gt;
+&lt;/div&gt;
+
+&lt;!-- Field with select --&gt;
+&lt;div class="zui-field"&gt;
+  &lt;label class="zui-field__label" for="…"&gt;Country&lt;/label&gt;
+  &lt;div class="zui-select-wrap"&gt;
+    &lt;select id="…" class="zui-select"&gt;…&lt;/select&gt;
+    &lt;span class="zui-select-chevron"&gt;&lt;svg class="zui-icon"&gt;…&lt;/svg&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- UPLOAD FIELD -->
+<section class="preview-component" id="cmp-upload">
+    <div class="preview-component-head">
+        <h3>Upload Field</h3>
+        <code>.zui-upload</code>
+        <p>File picker pattern: text input (path/placeholder) + upload button.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; max-width:520px;">
+                <div class="zui-field">
+                    <label class="zui-field__label">Logo image URL</label>
+                    <div class="zui-upload">
+                        <input type="text" name="thumb_url" class="zui-input zui-field__input" placeholder="Select asset…" readonly>
+                        <button type="button" class="zui-upload__btn" hidden title="Remove">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                        </button>
+                        <button type="button" class="zui-upload__btn">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                            <span>Upload</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-field"&gt;
+  &lt;label class="zui-field__label"&gt;Logo image URL&lt;/label&gt;
+  &lt;div class="zui-upload"&gt;
+    &lt;input type="text" name="thumb_url" class="zui-input zui-field__input" placeholder="Select asset…" readonly&gt;
+    &lt;button type="button" class="zui-upload__btn" hidden title="Remove"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- x --&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="zui-upload__btn"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- upload --&gt;&lt;/svg&gt;
+      &lt;span&gt;Upload&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     INFO / FEEDBACK
+     ============================================================ -->
+<div class="preview-group">
+    <h2>10. Info / Feedback</h2>
+    <p>Inline info callouts, tooltip bubbles, semantic notes, and status pills.</p>
+</div>
+
+<!-- TIPBOX -->
+<section class="preview-component" id="cmp-tipbox">
+    <div class="preview-component-head">
+        <h3>Tipbox</h3>
+        <code>.zui-tipbox</code>
+        <p>Inline info card with icon + title + body text. Used for contextual help inside settings panels.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-tipbox">
+                    <div class="zui-tipbox__head">
+                        <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                        <span>Heads up</span>
+                    </div>
+                    <p class="zui-tipbox__text">
+                        Use <code>%order_id%</code> and <code>%customer_name%</code> placeholders in your message body. <a href="#" target="_blank" rel="noreferrer noopener">View documentation</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-tipbox"&gt;
+  &lt;div class="zui-tipbox__head"&gt;
+    &lt;svg class="zui-icon"&gt;&lt;!-- help-circle --&gt;&lt;/svg&gt;
+    &lt;span&gt;Tip title&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p class="zui-tipbox__text"&gt;
+    Body text with &lt;code&gt;%token%&lt;/code&gt; placeholders and an
+    &lt;a href="…" target="_blank" rel="noreferrer noopener"&gt;inline link&lt;/a&gt;.
+  &lt;/p&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- TOOLTIP -->
+<section class="preview-component" id="cmp-tooltip">
+    <div class="preview-component-head">
+        <h3>Tooltip</h3>
+        <code>.zui-tooltip</code>
+        <p>Question-mark icon trigger + dark bubble on hover/focus. Bubble + arrow are explicit DOM elements.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview (bubble forced visible for preview)</span>
+        <div class="preview-stage preview-tooltip-stage">
+            <div class="zui-scope" style="padding:48px 24px; display:flex; align-items:center; gap:8px;">
+                <span style="font-size:13px; font-weight:600;">Field label</span>
+                <span class="zui-tooltip" tabindex="0" role="img" aria-label="Tooltip text">
+                    <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                    <span class="zui-tooltip__bubble">
+                        This is the tooltip body. It explains what the field does in a concise way.
+                        <span class="zui-tooltip__arrow"></span>
+                    </span>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;span class="zui-tooltip" tabindex="0" role="img" aria-label="Tooltip text"&gt;
+  &lt;svg class="zui-icon"&gt;&lt;!-- help-circle --&gt;&lt;/svg&gt;
+  &lt;span class="zui-tooltip__bubble"&gt;
+    Hover/focus body text
+    &lt;span class="zui-tooltip__arrow"&gt;&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/span&gt;</pre>
+    </div>
+</section>
+
+<!-- NOTE -->
+<section class="preview-component" id="cmp-note">
+    <div class="preview-component-head">
+        <h3>Note</h3>
+        <code>.zui-note</code>
+        <p>Inline informational callout box with semantic color variants.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — --info</span>
+        <h4>--info</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-note zui-note--info">
+                    <span class="dashicons dashicons-info"></span>
+                    <p>Informational message body. This explains a useful piece of context to the user.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — --success</span>
+        <h4>--success</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-note zui-note--success">
+                    <span class="dashicons dashicons-yes"></span>
+                    <p>Success message. Your settings have been saved successfully.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — --warning</span>
+        <h4>--warning</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-note zui-note--warning">
+                    <span class="dashicons dashicons-warning"></span>
+                    <p>Warning message. This action cannot be undone — please review before continuing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — --danger</span>
+        <h4>--danger</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-note zui-note--danger">
+                    <span class="dashicons dashicons-no"></span>
+                    <p>Error message. Failed to connect to the API. Check your credentials.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-note zui-note--info"&gt;
+  &lt;span class="dashicons dashicons-info"&gt;&lt;/span&gt;
+  &lt;p&gt;Informational message body.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="zui-note zui-note--success"&gt;
+  &lt;span class="dashicons dashicons-yes"&gt;&lt;/span&gt;
+  &lt;p&gt;Success message.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="zui-note zui-note--warning"&gt;
+  &lt;span class="dashicons dashicons-warning"&gt;&lt;/span&gt;
+  &lt;p&gt;Warning message.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="zui-note zui-note--danger"&gt;
+  &lt;span class="dashicons dashicons-no"&gt;&lt;/span&gt;
+  &lt;p&gt;Error message.&lt;/p&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- BADGE -->
+<section class="preview-component" id="cmp-badge">
+    <div class="preview-component-head">
+        <h3>Badge</h3>
+        <code>.zui-badge · .zui-status-dot</code>
+        <p>Pill-shaped status indicator with semantic color variants. Two siblings: .zui-badge (pill) and .zui-status-dot (dot + colored label).</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Pill badges — all variants</span>
+        <h4>Pill badge variants</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <span class="zui-badge">Default</span>
+                <span class="zui-badge zui-badge--success">Active</span>
+                <span class="zui-badge zui-badge--info">Info</span>
+                <span class="zui-badge zui-badge--warning">Pending</span>
+                <span class="zui-badge zui-badge--danger">Error</span>
+                <span class="zui-badge zui-badge--neutral">Neutral</span>
+                <span class="zui-badge zui-badge--accent">Featured</span>
+                <span class="zui-badge zui-badge--count">5</span>
+                <span class="zui-badge zui-badge--outline">v1.0.0</span>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Status dots</span>
+        <h4>Status dot</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; flex-wrap:wrap; gap:24px; align-items:center;">
+                <span class="zui-status-dot zui-status-dot--success">Active</span>
+                <span class="zui-status-dot zui-status-dot--warning">Pending</span>
+                <span class="zui-status-dot zui-status-dot--danger">Failed</span>
+                <span class="zui-status-dot zui-status-dot--info">Syncing</span>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — pill badges</span>
+        <pre>&lt;span class="zui-badge"&gt;Default&lt;/span&gt;
+&lt;span class="zui-badge zui-badge--success"&gt;Active&lt;/span&gt;
+&lt;span class="zui-badge zui-badge--info"&gt;Info&lt;/span&gt;
+&lt;span class="zui-badge zui-badge--warning"&gt;Pending&lt;/span&gt;
+&lt;span class="zui-badge zui-badge--danger"&gt;Error&lt;/span&gt;
+&lt;span class="zui-badge zui-badge--neutral"&gt;Neutral&lt;/span&gt;
+&lt;span class="zui-badge zui-badge--accent"&gt;Featured&lt;/span&gt;
+&lt;span class="zui-badge zui-badge--count"&gt;5&lt;/span&gt;
+&lt;span class="zui-badge zui-badge--outline"&gt;v1.0.0&lt;/span&gt;</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — status dot</span>
+        <pre>&lt;span class="zui-status-dot zui-status-dot--success"&gt;Active&lt;/span&gt;
+&lt;span class="zui-status-dot zui-status-dot--warning"&gt;Pending&lt;/span&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     TABLES
+     ============================================================ -->
+<div class="preview-group">
+    <h2>11. Tables</h2>
+    <p>Data table + filter bar toolbar + pagination.</p>
+</div>
+
+<!-- TABLE -->
+<section class="preview-component" id="cmp-table">
+    <div class="preview-component-head">
+        <h3>Table</h3>
+        <code>.zui-table</code>
+        <p>Data table with sortable columns, selectable rows, two-line cell support.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-table-scroll">
+                    <table class="zui-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox"></th>
+                                <th class="zui-sortable" data-zui-sort-dir="asc">Date</th>
+                                <th>Customer</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td><strong>Order #1234</strong><small>2 hours ago</small></td>
+                                <td>Jane Doe</td>
+                                <td><span class="zui-badge zui-badge--success">Active</span></td>
+                                <td><button class="zui-btn-ghost">Edit</button></td>
+                            </tr>
+                            <tr class="is-selected">
+                                <td><input type="checkbox" checked></td>
+                                <td><strong>Order #1235</strong><small>5 hours ago</small></td>
+                                <td>John Smith</td>
+                                <td><span class="zui-badge zui-badge--warning">Pending</span></td>
+                                <td><button class="zui-btn-ghost">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td><strong>Order #1236</strong><small>Yesterday</small></td>
+                                <td>Maria Garcia</td>
+                                <td><span class="zui-badge zui-badge--danger">Failed</span></td>
+                                <td><button class="zui-btn-ghost">Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-table-scroll"&gt;
+  &lt;table class="zui-table"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;&lt;input type="checkbox"&gt;&lt;/th&gt;
+        &lt;th class="zui-sortable" data-zui-sort-dir="asc"&gt;Date&lt;/th&gt;
+        &lt;th&gt;Customer&lt;/th&gt;
+        &lt;th&gt;Status&lt;/th&gt;
+        &lt;th&gt;&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;input type="checkbox"&gt;&lt;/td&gt;
+        &lt;td&gt;
+          &lt;strong&gt;Order #1234&lt;/strong&gt;
+          &lt;small&gt;2 hours ago&lt;/small&gt;
+        &lt;/td&gt;
+        &lt;td&gt;Jane Doe&lt;/td&gt;
+        &lt;td&gt;&lt;span class="zui-badge zui-badge--success"&gt;Active&lt;/span&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;button class="zui-btn-ghost"&gt;Edit&lt;/button&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr class="is-selected"&gt;
+        …
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- FILTER BAR -->
+<section class="preview-component" id="cmp-filter-bar">
+    <div class="preview-component-head">
+        <h3>Filter Bar</h3>
+        <code>.zui-filter-bar</code>
+        <p>Toolbar above data tables: row of &lt;select&gt; filters + search field + right-aligned action buttons.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-filter-bar">
+                    <div class="zui-select-wrap">
+                        <select class="zui-select">
+                            <option>All statuses</option>
+                            <option>Active</option>
+                            <option>Pending</option>
+                        </select>
+                        <span class="zui-select-chevron">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
+                    </div>
+                    <div class="zui-select-wrap">
+                        <select class="zui-select">
+                            <option>All types</option>
+                            <option>Order</option>
+                            <option>Shipment</option>
+                        </select>
+                        <span class="zui-select-chevron">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
+                    </div>
+                    <input type="text" class="zui-input" placeholder="Search…">
+                    <button class="zui-btn-secondary">Apply</button>
+                    <div class="zui-filter-actions">
+                        <button class="zui-btn-ghost">Export CSV</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-filter-bar"&gt;
+
+  &lt;div class="zui-select-wrap"&gt;
+    &lt;select class="zui-select"&gt;
+      &lt;option&gt;All statuses&lt;/option&gt;
+      &lt;option&gt;Active&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;span class="zui-select-chevron"&gt;&lt;svg class="zui-icon"&gt;…&lt;/svg&gt;&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;input type="text" class="zui-input" placeholder="Search…"&gt;
+
+  &lt;button class="zui-btn-secondary"&gt;Apply&lt;/button&gt;
+
+  &lt;div class="zui-filter-actions"&gt;
+    &lt;button class="zui-btn-ghost"&gt;Export CSV&lt;/button&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- PAGINATION -->
+<section class="preview-component" id="cmp-pagination">
+    <div class="preview-component-head">
+        <h3>Pagination</h3>
+        <code>.zui-pagination</code>
+        <p>Pagination control with two variants: numbered pills and simple page indicator.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — numbered (default)</span>
+        <h4>Numbered</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-pagination">
+                    <button class="zui-page-btn" disabled>&larr; Previous</button>
+                    <button class="zui-page-btn is-active">1</button>
+                    <button class="zui-page-btn">2</button>
+                    <button class="zui-page-btn">3</button>
+                    <button class="zui-page-btn">4</button>
+                    <button class="zui-page-btn">5</button>
+                    <button class="zui-page-btn">Next &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — --simple</span>
+        <h4>--simple</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-pagination zui-pagination--simple">
+                    <button class="zui-page-btn">&larr;</button>
+                    <span>Page 1 of 5</span>
+                    <button class="zui-page-btn">&rarr;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — numbered</span>
+        <pre>&lt;div class="zui-pagination"&gt;
+  &lt;button class="zui-page-btn" disabled&gt;&larr; Previous&lt;/button&gt;
+  &lt;button class="zui-page-btn is-active"&gt;1&lt;/button&gt;
+  &lt;button class="zui-page-btn"&gt;2&lt;/button&gt;
+  &lt;button class="zui-page-btn"&gt;3&lt;/button&gt;
+  &lt;button class="zui-page-btn"&gt;Next &rarr;&lt;/button&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — simple</span>
+        <pre>&lt;div class="zui-pagination zui-pagination--simple"&gt;
+  &lt;button class="zui-page-btn"&gt;&larr;&lt;/button&gt;
+  &lt;span&gt;Page 1 of 5&lt;/span&gt;
+  &lt;button class="zui-page-btn"&gt;&rarr;&lt;/button&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     NOTIFICATIONS
+     ============================================================ -->
+<div class="preview-group">
+    <h2>12. Notifications</h2>
+    <p>Top-right toast feedback + clickable template-token chips.</p>
+</div>
+
+<!-- SNACKBAR -->
+<section class="preview-component" id="cmp-snackbar">
+    <div class="preview-component-head">
+        <h3>Snackbar</h3>
+        <code>.zui-snackbar</code>
+        <p>Top-right positioned toast for save feedback (intentionally rendered OUTSIDE .zui-scope). Variants for semantic colors.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">All variants (inline render — normally fixed-position)</span>
+        <div class="preview-stage preview-snackbar-stage" style="padding:18px;">
+            <div class="zui-snackbar zui-snackbar--success">Saved successfully</div>
+            <br>
+            <div class="zui-snackbar zui-snackbar--error">Failed to save</div>
+            <br>
+            <div class="zui-snackbar zui-snackbar--warning">Check your input</div>
+            <br>
+            <div class="zui-snackbar zui-snackbar--info">Info message</div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-snackbar zui-snackbar--success"&gt;Saved successfully&lt;/div&gt;
+&lt;div class="zui-snackbar zui-snackbar--error"&gt;Failed to save&lt;/div&gt;
+&lt;div class="zui-snackbar zui-snackbar--warning"&gt;Check your input&lt;/div&gt;
+&lt;div class="zui-snackbar zui-snackbar--info"&gt;Info message&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- MERGE TAGS -->
+<section class="preview-component" id="cmp-merge-tags">
+    <div class="preview-component-head">
+        <h3>Merge Tags</h3>
+        <code>.zui-merge-tags</code>
+        <p>Row of clickable mono-font chip tags for inserting template tokens (e.g. {customer_first_name}) into a textarea.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-merge-tags">
+                    <span class="zui-merge-tag">{customer_first_name}</span>
+                    <span class="zui-merge-tag">{customer_last_name}</span>
+                    <span class="zui-merge-tag">{order_id}</span>
+                    <span class="zui-merge-tag">{order_total}</span>
+                    <span class="zui-merge-tag">{tracking_number}</span>
+                    <span class="zui-merge-tag">{tracking_url}</span>
+                    <span class="zui-merge-tag">{shop_name}</span>
+                </div>
+                <p class="zui-merge-tags-hint">Click to insert</p>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-merge-tags"&gt;
+  &lt;span class="zui-merge-tag"&gt;{customer_first_name}&lt;/span&gt;
+  &lt;span class="zui-merge-tag"&gt;{order_id}&lt;/span&gt;
+  &lt;span class="zui-merge-tag"&gt;{shop_name}&lt;/span&gt;
+&lt;/div&gt;
+&lt;p class="zui-merge-tags-hint"&gt;Click to insert&lt;/p&gt;</pre>
+    </div>
+</section>
+
+<!-- ============================================================
+     LICENSE FAMILY
+     ============================================================ -->
+<div class="preview-group">
+    <h2>13. License Page Family</h2>
+    <p>Cross-plugin shared template. The License page composes from these dedicated components to produce identical structure across every plugin.</p>
+</div>
+
+<!-- LICENSE CONTAINER -->
+<section class="preview-component" id="cmp-lic">
+    <div class="preview-component-head">
+        <h3>License Container</h3>
+        <code>.zui-lic</code>
+        <p>Outer wrapper for the License & Extensions page. Contains the page header, 2-column grid, and the ecosystem plugin grid.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Skeleton structure</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:16px;">
+                <div class="zui-lic">
+                    <div class="zui-lic-head" style="background:#fff; padding:14px; border:1px dashed #cbd5e1; border-radius:8px;">License header (.zui-lic-head)</div>
+                    <div class="zui-lic-grid" style="background:#fff; padding:14px; border:1px dashed #cbd5e1; border-radius:8px;">License grid (.zui-lic-grid) — 2 columns</div>
+                    <div class="zui-lic-eco" style="background:#fff; padding:14px; border:1px dashed #cbd5e1; border-radius:8px;">Ecosystem (.zui-lic-eco)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-lic" id="zui-lic"&gt;
+  &lt;div class="zui-lic-head"&gt;…&lt;/div&gt;
+  &lt;div class="zui-lic-grid"&gt;…&lt;/div&gt;
+  &lt;div class="zui-lic-eco"&gt;…&lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- LICENSE HEADER -->
+<section class="preview-component" id="cmp-lic-head">
+    <div class="preview-component-head">
+        <h3>License Page Header</h3>
+        <code>.zui-lic-head</code>
+        <p>Top header on the License page: eyebrow + title + sub + connection status pill.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">State — is-on (synchronized)</span>
+        <h4>is-on</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-lic">
+                    <div class="zui-lic-head">
+                        <div>
+                            <span class="zui-lic-eyebrow">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                                <span>Store Ecosystem Management</span>
+                            </span>
+                            <h1 class="zui-lic-title">License &amp; Extensions</h1>
+                            <p class="zui-lic-sub">Manage your secure zorem.com connection parameters.</p>
+                        </div>
+                        <div class="zui-lic-telemetry is-on">
+                            <span class="zui-lic-telemetry__dot"><span></span><span></span></span>
+                            <div>
+                                <div class="zui-lic-telemetry__label">Secure Connection</div>
+                                <div class="zui-lic-telemetry__val">
+                                    <span>Synchronized</span>
+                                    <span class="zui-lic-telemetry__time">(14:22:08)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">State — is-off (unlinked)</span>
+        <h4>is-off</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-lic">
+                    <div class="zui-lic-head">
+                        <div>
+                            <span class="zui-lic-eyebrow">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <span>Store Ecosystem Management</span>
+                            </span>
+                            <h1 class="zui-lic-title">License &amp; Extensions</h1>
+                            <p class="zui-lic-sub">Activate your license to enable updates &amp; support.</p>
+                        </div>
+                        <div class="zui-lic-telemetry is-off">
+                            <span class="zui-lic-telemetry__dot"><span></span><span></span></span>
+                            <div>
+                                <div class="zui-lic-telemetry__label">Secure Connection</div>
+                                <div class="zui-lic-telemetry__val">
+                                    <span>Unlinked</span>
+                                    <span class="zui-lic-telemetry__time">(--:--:--)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-lic-head"&gt;
+  &lt;div&gt;
+    &lt;span class="zui-lic-eyebrow"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- shield-check --&gt;&lt;/svg&gt;
+      &lt;span&gt;Store Ecosystem Management&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;h1 class="zui-lic-title"&gt;License &amp; Extensions&lt;/h1&gt;
+    &lt;p class="zui-lic-sub"&gt;Manage your secure zorem.com connection parameters.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="zui-lic-telemetry is-on"&gt;
+    &lt;span class="zui-lic-telemetry__dot"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;div&gt;
+      &lt;div class="zui-lic-telemetry__label"&gt;Secure Connection&lt;/div&gt;
+      &lt;div class="zui-lic-telemetry__val"&gt;
+        &lt;span&gt;Synchronized&lt;/span&gt;
+        &lt;span class="zui-lic-telemetry__time"&gt;(--:--:--)&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- LICENSE CARD -->
+<section class="preview-component" id="cmp-lic-card">
+    <div class="preview-component-head">
+        <h3>License Card</h3>
+        <code>.zui-card.zui-lic-card</code>
+        <p>Slotted card variant composed with .zui-card. Used to wrap the SSO Gateway section and the Telemetry preferences section.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — default head (with __bar + __title)</span>
+        <h4>Default head</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card zui-lic-card">
+                    <div class="zui-lic-card__head">
+                        <span class="zui-lic-card__bar"></span>
+                        <span class="zui-lic-card__title">Secure Gateway</span>
+                    </div>
+                    <div class="zui-lic-card__body">
+                        <p style="margin:0;">Card body content goes here. (License Active / Inactive state nests here.)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — __head--row (title + actions on right)</span>
+        <h4>__head--row</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card zui-lic-card">
+                    <div class="zui-lic-card__head zui-lic-card__head--row">
+                        <span class="zui-lic-card__title">Telemetry Preferences</span>
+                        <div class="zui-lic-save">
+                            <button type="button" class="zui-btn-primary">Save</button>
+                        </div>
+                    </div>
+                    <div class="zui-lic-card__body">
+                        <p style="margin:0;">Form content for the telemetry preferences card.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-card zui-lic-card"&gt;
+  &lt;div class="zui-lic-card__head"&gt;
+    &lt;span class="zui-lic-card__bar"&gt;&lt;/span&gt;
+    &lt;span class="zui-lic-card__title"&gt;Section Title&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="zui-lic-card__body"&gt;
+    &lt;!-- Active or Inactive state OR Telemetry form --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Head row variant (title + save button on right) --&gt;
+&lt;div class="zui-card zui-lic-card"&gt;
+  &lt;div class="zui-lic-card__head zui-lic-card__head--row"&gt;
+    &lt;span class="zui-lic-card__title"&gt;…&lt;/span&gt;
+    &lt;div class="zui-lic-save"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;form class="zui-lic-telemetry-form"&gt;…&lt;/form&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- LICENSE ACTIVE -->
+<section class="preview-component" id="cmp-lic-active">
+    <div class="preview-component-head">
+        <h3>License Active State</h3>
+        <code>.zui-lic-active</code>
+        <p>Display block inside .zui-lic-card__body for an active license. Shows a green-tinted card with check icon + license name + licensed-domain readout + deactivate row.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card zui-lic-card">
+                    <div class="zui-lic-card__head">
+                        <span class="zui-lic-card__bar"></span>
+                        <span class="zui-lic-card__title">Secure Gateway</span>
+                    </div>
+                    <div class="zui-lic-card__body">
+                        <div class="zui-lic-active">
+                            <div class="zui-lic-active__left">
+                                <span class="zui-lic-active__icon">
+                                    <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="16 10 11 15 8 12"/></svg>
+                                </span>
+                                <div>
+                                    <span class="zui-lic-active__eyebrow">Active Premium License</span>
+                                    <h4 class="zui-lic-active__name">Plugin Name PRO</h4>
+                                </div>
+                            </div>
+                            <div class="zui-lic-active__domain">
+                                <span>Licensed Domain:</span>
+                                <span class="zui-lic-active__domain-val">example.com</span>
+                            </div>
+                        </div>
+                        <div class="zui-lic-deactivate-row">
+                            <p>Want to deactivate the license for any reason?</p>
+                            <form method="post">
+                                <input type="hidden" name="license_key" value="****">
+                                <button class="zui-lic-deactivate">Deactivate License</button>
+                            </form>
+                        </div>
+                        <p class="zui-lic-msg"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-lic-active"&gt;
+  &lt;div class="zui-lic-active__left"&gt;
+    &lt;span class="zui-lic-active__icon"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- check-circle --&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;div&gt;
+      &lt;span class="zui-lic-active__eyebrow"&gt;Active Premium License&lt;/span&gt;
+      &lt;h4 class="zui-lic-active__name"&gt;Plugin Name&lt;/h4&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="zui-lic-active__domain"&gt;
+    &lt;span&gt;Licensed Domain:&lt;/span&gt;
+    &lt;span class="zui-lic-active__domain-val"&gt;example.com&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Below — deactivate row (sibling of .zui-lic-active inside __body) --&gt;
+&lt;div class="zui-lic-deactivate-row"&gt;
+  &lt;p&gt;Want to deactivate the license for any reason?&lt;/p&gt;
+  &lt;form method="post" id="plugin-license-form"&gt;
+    &lt;input type="hidden" name="license_key" value="…"&gt;
+    &lt;input type="hidden" name="action" value="plugin_license_deactivate"&gt;
+    &lt;button class="zui-lic-deactivate"&gt;Deactivate License&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+&lt;p class="zui-lic-msg" id="plugin-license-message"&gt;&lt;/p&gt;</pre>
+    </div>
+</section>
+
+<!-- LICENSE INACTIVE -->
+<section class="preview-component" id="cmp-lic-inactive">
+    <div class="preview-component-head">
+        <h3>License Inactive State</h3>
+        <code>.zui-lic-inactive</code>
+        <p>Display block inside .zui-lic-card__body for an inactive license. Shows an Action Needed badge + title + description + CTA row.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card zui-lic-card">
+                    <div class="zui-lic-card__head">
+                        <span class="zui-lic-card__bar"></span>
+                        <span class="zui-lic-card__title">Secure Gateway</span>
+                    </div>
+                    <div class="zui-lic-card__body">
+                        <div class="zui-lic-inactive">
+                            <span class="zui-lic-inactive__badge">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                                <span>Action Needed</span>
+                            </span>
+                            <h3 class="zui-lic-inactive__title">Activate your license</h3>
+                            <p class="zui-lic-inactive__text">
+                                Securely connect your installation via zorem.com to receive automatic updates and premium support.
+                            </p>
+                            <div class="zui-lic-inactive__action">
+                                <a class="zui-btn-primary zui-lic-activate" href="#">
+                                    <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                    <span>Activate License</span>
+                                </a>
+                                <span class="zui-lic-inactive__note">Redirects safely to the zorem.com gateway.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-lic-inactive"&gt;
+  &lt;span class="zui-lic-inactive__badge"&gt;
+    &lt;svg class="zui-icon"&gt;&lt;!-- alert-circle --&gt;&lt;/svg&gt;
+    &lt;span&gt;Action Needed&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;h3 class="zui-lic-inactive__title"&gt;Activate your license&lt;/h3&gt;
+  &lt;p class="zui-lic-inactive__text"&gt;
+    Securely connect your installation via zorem.com to receive automatic
+    updates and premium support.
+  &lt;/p&gt;
+  &lt;div class="zui-lic-inactive__action"&gt;
+    &lt;a class="zui-btn-primary zui-lic-activate" href="…"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- zap --&gt;&lt;/svg&gt;
+      &lt;span&gt;Activate License&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;span class="zui-lic-inactive__note"&gt;Redirects safely to the zorem.com gateway.&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- LICENSE HELP -->
+<section class="preview-component" id="cmp-lic-help">
+    <div class="preview-component-head">
+        <h3>License Help Sidebar</h3>
+        <code>.zui-lic-help</code>
+        <p>Documentation links sidebar shown in the License page's right column.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; max-width:340px;">
+                <div class="zui-lic-help">
+                    <h3 class="zui-lic-help__title">Documentation &amp; Help</h3>
+                    <ul class="zui-lic-help__list">
+                        <li>
+                            <a href="#" target="_blank" rel="noopener noreferrer">
+                                <span>Knowledge Base</span>
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" target="_blank" rel="noopener noreferrer">
+                                <span>Support Ticket</span>
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" target="_blank" rel="noopener noreferrer">
+                                <span>Account &amp; Billing</span>
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-lic-help"&gt;
+  &lt;h3 class="zui-lic-help__title"&gt;Documentation &amp; Help&lt;/h3&gt;
+  &lt;ul class="zui-lic-help__list"&gt;
+    &lt;li&gt;
+      &lt;a href="…" target="_blank" rel="noopener noreferrer"&gt;
+        &lt;span&gt;Knowledge Base&lt;/span&gt;
+        &lt;svg class="zui-icon"&gt;&lt;!-- external-link --&gt;&lt;/svg&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;a href="…" target="_blank" rel="noopener noreferrer"&gt;
+        &lt;span&gt;Support Ticket&lt;/span&gt;
+        &lt;svg class="zui-icon"&gt;&lt;!-- external-link --&gt;&lt;/svg&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- LICENSE ECOSYSTEM -->
+<section class="preview-component" id="cmp-lic-eco">
+    <div class="preview-component-head">
+        <h3>License Ecosystem Section</h3>
+        <code>.zui-lic-eco</code>
+        <p>Bottom section of the License page: heading + filter pills + search + grid of plugin promo cards.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-lic-eco">
+                    <div class="zui-lic-eco__head">
+                        <div class="zui-lic-eco__heading">
+                            <span class="zui-lic-eco__icon">
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
+                            </span>
+                            <div>
+                                <h3>Ecosystem</h3>
+                                <p>Install complimentary extensions.</p>
+                            </div>
+                        </div>
+                        <div class="zui-lic-eco__filters">
+                            <button class="zui-lic-eco__filter is-active" data-filter="all">All</button>
+                            <button class="zui-lic-eco__filter" data-filter="active">Active</button>
+                            <button class="zui-lic-eco__filter" data-filter="addons">Add-ons</button>
+                        </div>
+                    </div>
+                    <div class="zui-lic-eco__search">
+                        <span class="zui-lic-eco__search-icon">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        </span>
+                        <input type="text" class="zui-input" placeholder="Search&hellip;">
+                    </div>
+                    <div class="zui-lic-eco__grid">
+                        <div class="zui-card zui-lic-plugin">
+                            <div class="zui-lic-plugin__head">
+                                <span class="zui-lic-plugin__logo" style="background: rgba(13, 148, 136, 0.1);">
+                                    <span style="font-weight:700; color:#0d9488;">P1</span>
+                                </span>
+                                <div class="zui-lic-plugin__id">
+                                    <h4 class="zui-lic-plugin__name">Plugin Sample 1</h4>
+                                    <span class="zui-lic-plugin__type">WOO EXTENSION</span>
+                                </div>
+                            </div>
+                            <div class="zui-lic-plugin__body">
+                                <p class="zui-lic-plugin__desc">Description of the plugin and what it does for the store.</p>
+                                <div class="zui-lic-plugin__foot">
+                                    <span class="zui-lic-plugin__active">
+                                        <span class="zui-lic-plugin__dot"></span>
+                                        Active
+                                    </span>
+                                    <span class="zui-lic-plugin__stat">Active in this store</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="zui-card zui-lic-plugin">
+                            <div class="zui-lic-plugin__head">
+                                <span class="zui-lic-plugin__logo" style="background: rgba(245, 158, 11, 0.1);">
+                                    <span style="font-weight:700; color:#f59e0b;">P2</span>
+                                </span>
+                                <div class="zui-lic-plugin__id">
+                                    <h4 class="zui-lic-plugin__name">Plugin Sample 2</h4>
+                                    <span class="zui-lic-plugin__type">WOO EXTENSION</span>
+                                </div>
+                                <span class="zui-lic-plugin__badge">Recommended</span>
+                            </div>
+                            <div class="zui-lic-plugin__body">
+                                <p class="zui-lic-plugin__desc">Description of the plugin and what it does for the store.</p>
+                                <div class="zui-lic-plugin__foot">
+                                    <a class="zui-lic-plugin__get" href="#" target="_blank">
+                                        <span>Get Extension</span>
+                                        <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                    </a>
+                                    <span class="zui-lic-plugin__stat">15k+ active stores</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="zui-card zui-lic-plugin">
+                            <div class="zui-lic-plugin__head">
+                                <span class="zui-lic-plugin__logo" style="background: rgba(59, 100, 211, 0.1);">
+                                    <span style="font-weight:700; color:#3b64d3;">P3</span>
+                                </span>
+                                <div class="zui-lic-plugin__id">
+                                    <h4 class="zui-lic-plugin__name">Plugin Sample 3</h4>
+                                    <span class="zui-lic-plugin__type">WOO EXTENSION</span>
+                                </div>
+                                <span class="zui-lic-plugin__badge">Highly Rated</span>
+                            </div>
+                            <div class="zui-lic-plugin__body">
+                                <p class="zui-lic-plugin__desc">Description of the plugin and what it does for the store.</p>
+                                <div class="zui-lic-plugin__foot">
+                                    <a class="zui-lic-plugin__get" href="#" target="_blank">
+                                        <span>Get Extension</span>
+                                        <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                    </a>
+                                    <span class="zui-lic-plugin__stat">8k+ active stores</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="zui-lic-eco__empty" hidden>No plugins matched.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-lic-eco"&gt;
+
+  &lt;div class="zui-lic-eco__head"&gt;
+    &lt;div class="zui-lic-eco__heading"&gt;
+      &lt;span class="zui-lic-eco__icon"&gt;&lt;svg class="zui-icon"&gt;&lt;!-- sparkles --&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;div&gt;
+        &lt;h3&gt;Ecosystem&lt;/h3&gt;
+        &lt;p&gt;Install complimentary extensions.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="zui-lic-eco__filters"&gt;
+      &lt;button class="zui-lic-eco__filter is-active" data-filter="all"&gt;All&lt;/button&gt;
+      &lt;button class="zui-lic-eco__filter" data-filter="active"&gt;Active&lt;/button&gt;
+      &lt;button class="zui-lic-eco__filter" data-filter="addons"&gt;Add-ons&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="zui-lic-eco__search"&gt;
+    &lt;span class="zui-lic-eco__search-icon"&gt;&lt;svg class="zui-icon"&gt;&lt;!-- search --&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;input type="text" class="zui-input" placeholder="Search…"&gt;
+  &lt;/div&gt;
+
+  &lt;div class="zui-lic-eco__grid"&gt;
+    &lt;!-- Plugin cards (see License Plugin Card) --&gt;
+    &lt;div class="zui-lic-eco__empty" hidden&gt;No plugins matched.&lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- LICENSE PLUGIN CARD -->
+<section class="preview-component" id="cmp-lic-plugin">
+    <div class="preview-component-head">
+        <h3>License Plugin Card</h3>
+        <code>.zui-card.zui-lic-plugin</code>
+        <p>Plugin promo card in the License ecosystem grid. Composes with .zui-card.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — active (installed in store)</span>
+        <h4>Active state</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; max-width:360px;">
+                <div class="zui-card zui-lic-plugin" data-name="Plugin Name" data-active="1">
+                    <div class="zui-lic-plugin__head">
+                        <span class="zui-lic-plugin__logo" style="background: rgba(13, 148, 136, 0.1);">
+                            <span style="font-weight:700; color:#0d9488;">AS</span>
+                        </span>
+                        <div class="zui-lic-plugin__id">
+                            <h4 class="zui-lic-plugin__name">Plugin Sample</h4>
+                            <span class="zui-lic-plugin__type">WOO EXTENSION</span>
+                        </div>
+                    </div>
+                    <div class="zui-lic-plugin__body">
+                        <p class="zui-lic-plugin__desc">Plugin description appears here. Concise sentence describing the plugin.</p>
+                        <div class="zui-lic-plugin__foot">
+                            <span class="zui-lic-plugin__active">
+                                <span class="zui-lic-plugin__dot"></span>
+                                Active
+                            </span>
+                            <span class="zui-lic-plugin__stat">Active in this store</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — inactive (with Get Extension CTA + badge)</span>
+        <h4>Inactive state</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; max-width:360px;">
+                <div class="zui-card zui-lic-plugin" data-name="Plugin Name" data-active="0">
+                    <div class="zui-lic-plugin__head">
+                        <span class="zui-lic-plugin__logo" style="background: rgba(245, 158, 11, 0.1);">
+                            <span style="font-weight:700; color:#f59e0b;">CE</span>
+                        </span>
+                        <div class="zui-lic-plugin__id">
+                            <h4 class="zui-lic-plugin__name">Plugin Sample 2</h4>
+                            <span class="zui-lic-plugin__type">WOO EXTENSION</span>
+                        </div>
+                        <span class="zui-lic-plugin__badge">Recommended</span>
+                    </div>
+                    <div class="zui-lic-plugin__body">
+                        <p class="zui-lic-plugin__desc">Plugin description appears here. Inactive variant shows a Get Extension link and an active-stores stat.</p>
+                        <div class="zui-lic-plugin__foot">
+                            <a class="zui-lic-plugin__get" href="#" target="_blank">
+                                <span>Get Extension</span>
+                                <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                            <span class="zui-lic-plugin__stat">15k+ active stores</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-card zui-lic-plugin" data-name="Plugin Name" data-active="1"&gt;
+
+  &lt;div class="zui-lic-plugin__head"&gt;
+    &lt;span class="zui-lic-plugin__logo" style="background: rgba(13, 148, 136, 0.1);"&gt;
+      &lt;img src="…" alt="…" loading="lazy"&gt;
+    &lt;/span&gt;
+    &lt;div class="zui-lic-plugin__id"&gt;
+      &lt;h4 class="zui-lic-plugin__name"&gt;Plugin Name&lt;/h4&gt;
+      &lt;span class="zui-lic-plugin__type"&gt;WOO EXTENSION&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;span class="zui-lic-plugin__badge"&gt;Recommended&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="zui-lic-plugin__body"&gt;
+    &lt;p class="zui-lic-plugin__desc"&gt;Plugin description.&lt;/p&gt;
+    &lt;div class="zui-lic-plugin__foot"&gt;
+
+      &lt;!-- Active state --&gt;
+      &lt;span class="zui-lic-plugin__active"&gt;
+        &lt;span class="zui-lic-plugin__dot"&gt;&lt;/span&gt;
+        Active
+      &lt;/span&gt;
+      &lt;span class="zui-lic-plugin__stat"&gt;Active in this store&lt;/span&gt;
+
+      &lt;!-- OR Inactive state --&gt;
+      &lt;!--
+      &lt;a class="zui-lic-plugin__get" href="…" target="_blank"&gt;
+        &lt;span&gt;Get Extension&lt;/span&gt;
+        &lt;svg class="zui-icon"&gt;…&lt;/svg&gt;
+      &lt;/a&gt;
+      &lt;span class="zui-lic-plugin__stat"&gt;15k+ active stores&lt;/span&gt;
+      --&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</pre>
+    </div>
+</section>
+
+</main>
+</div>
+
+<footer style="padding:24px; text-align:center; color:#64748b; font-size:12px; border-top:1px solid #e2e8f0; background:#fff;">
+    Zorem UI — Components Preview · v1.0.0 · Visual source of truth for plugin migrations
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* ============================================================
+   Zorem UI — Layout (sidebar + content row)
+   ------------------------------------------------------------
+   Two-column row inside a tab panel: sidebar (Step 6) on the
+   left, main content (content.css) on the right.
+
+   Variants:
+     .zui-layout            default (sidebar + content)
+     .zui-layout--full      full-width (no sidebar)
+
+   Source: AST PRO ast-settings.css lines 289-300.
+   ============================================================ */
+
+.zui-scope .zui-layout {
+	flex: 1 1 auto;
+	display: flex;
+	gap: 16px;
+	padding: 24px;
+	min-height: 0;
+	align-items: flex-start;
+}
+
+.zui-scope .zui-layout--full {
+	/* No additional styling — `.zui-content--full` inside handles the full-width affordance. */
+}
+
+/* Sidebar mobile drawer overlay — hidden by default, shown when
+   `.zui-sidebar-open` is set on the scope root (mobile only). */
+.zui-scope .zui-sidebar__overlay {
+	display: none;
+}
+
+@media (max-width: 782px) {
+	.zui-scope .zui-layout {
+		padding: 16px;
+	}
+
+	.zui-scope.zui-sidebar-open .zui-sidebar__overlay {
+		display: block;
+		position: fixed;
+		inset: 0;
+		z-index: 99999;
+		background: rgba(15, 23, 42, 0.4);
+	}
+}

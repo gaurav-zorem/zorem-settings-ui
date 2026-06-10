@@ -1,0 +1,22 @@
+/* ============================================================
+   Zorem UI — Content column (main settings area)
+   ------------------------------------------------------------
+   The right-hand column inside `.zui-layout`. Holds one or more
+   `.zui-section` panels.
+
+   Variants:
+     .zui-content            default
+     .zui-content--full      full-width (when layout has no sidebar)
+
+   Source: AST PRO ast-settings.css lines 528-531 + 1713.
+   ============================================================ */
+
+.zui-scope .zui-content {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.zui-scope .zui-content--full {
+	flex: 1 1 auto;
+	min-width: 0;
+}

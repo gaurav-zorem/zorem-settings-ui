@@ -1,0 +1,57 @@
+/* ============================================================
+   Zorem UI — Select (native single-select)
+   ------------------------------------------------------------
+   Native <select> with custom chrome. The chevron is a sibling
+   span positioned absolutely; the native browser chevron is
+   suppressed via `appearance: none`.
+
+   Markup:
+     <div class="zui-select-wrap">
+       <select class="zui-select">...</select>
+       <span class="zui-select-chevron"><svg class="zui-icon"/></span>
+     </div>
+
+   Source: AST PRO ast-settings.css lines 1145-1186.
+   ============================================================ */
+
+.zui-scope .zui-select-wrap {
+	position: relative;
+	max-width: 320px;
+}
+
+.zui-scope .zui-select {
+	width: 100%;
+	height: 40px;
+	padding: 0 38px 0 14px;
+	background: var(--zui-bg);
+	border: 1px solid var(--zui-border);
+	border-radius: var(--zui-radius-xl);
+	font-size: 13px;
+	color: var(--zui-text);
+	cursor: pointer;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+}
+
+.zui-scope .zui-select:focus {
+	outline: none;
+	background: #fff;
+	border-color: var(--zui-primary);
+	box-shadow: 0 0 0 3px var(--zui-primary-100);
+}
+
+.zui-scope .zui-select-chevron {
+	position: absolute;
+	inset-inline-end: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--zui-text-muted);
+	pointer-events: none;
+	display: inline-flex;
+}
+
+.zui-scope .zui-select-chevron .zui-icon {
+	width: 16px;
+	height: 16px;
+}

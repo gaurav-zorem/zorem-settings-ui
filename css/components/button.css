@@ -1,0 +1,97 @@
+/* ============================================================
+   Zorem UI — Buttons
+   ------------------------------------------------------------
+   Flat single-class variants (AST PRO convention):
+     .zui-btn-primary    filled primary (Save / Submit / Activate)
+     .zui-btn-secondary  white outline (Customize / Test Connection)
+     .zui-btn-ghost      transparent outline (Cancel / Reset / Clear)
+     .zui-btn-block      width modifier (full-width). Composes with any variant.
+
+   Compose with module modifier classes for context overrides:
+     <button class="zui-btn-primary ast-set-csv-runbtn">
+       Module class adds size/padding override for this context.
+     </button>
+
+   <a>, <button>, <input type="submit"> use the same classes.
+
+   Source: AST PRO ast-settings.css lines 1600-1620, 2581-2619.
+   ============================================================ */
+
+/* ---- Secondary (outline) ---- */
+
+.zui-scope .zui-btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 16px;
+	background: #fff;
+	border: 1px solid #cbd5e1;
+	border-radius: var(--zui-radius-xl);
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--zui-text-soft);
+	cursor: pointer;
+	text-decoration: none;
+	width: auto;
+}
+
+.zui-scope .zui-btn-secondary:hover {
+	background: var(--zui-bg);
+}
+
+/* ---- Primary (filled blue) ---- */
+
+.zui-scope .zui-btn-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	flex: 1 1 0;
+	padding: 10px 16px;
+	background: var(--zui-primary);
+	color: #fff;
+	border: 0;
+	border-radius: var(--zui-radius-xl);
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: var(--zui-shadow-xs);
+}
+
+.zui-scope .zui-btn-primary:hover {
+	background: var(--zui-primary-hover);
+}
+
+.zui-scope .zui-btn-primary .zui-icon {
+	width: 15px;
+	height: 15px;
+}
+
+/* ---- Ghost (outline subtle) ---- */
+
+.zui-scope .zui-btn-ghost {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 1 1 0;
+	padding: 10px 16px;
+	background: var(--zui-surface);
+	color: var(--zui-text-soft);
+	border: 1px solid var(--zui-border);
+	border-radius: var(--zui-radius-xl);
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.zui-scope .zui-btn-ghost:hover {
+	background: var(--zui-bg);
+}
+
+/* ---- Block modifier (full width — composes with any variant) ---- */
+
+.zui-scope .zui-btn-block {
+	width: 100%;
+	flex: none;
+	padding: 12px 16px;
+}

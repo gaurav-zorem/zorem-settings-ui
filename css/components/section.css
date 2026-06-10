@@ -1,0 +1,18 @@
+/* ============================================================
+   Zorem UI — Section (per-section panel inside content)
+   ------------------------------------------------------------
+   Vertical stack of (section-header + cards). One per sidebar
+   item. Hidden when not the active section (via [hidden] attr).
+
+   Source: AST PRO ast-settings.css lines 533-541.
+   ============================================================ */
+
+.zui-scope .zui-section {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.zui-scope .zui-section[hidden] {
+	display: none;
+}
