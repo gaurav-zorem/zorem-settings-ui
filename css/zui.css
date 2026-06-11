@@ -42,6 +42,7 @@
 @import url("./components/checkbox.css");
 @import url("./components/radio.css");
 @import url("./components/checkgrid.css");
+@import url("./components/segmented.css");
 @import url("./components/tooltip.css");
 
 /* ---- Buttons ---- */
@@ -55,6 +56,12 @@
 
 /* ---- Inline info helpers ---- */
 @import url("./components/tipbox.css");
+
+/* ---- Overlays ---- */
+@import url("./components/menu.css");
+
+/* ---- Feedback ---- */
+@import url("./components/snackbar.css");
 
 /* ---- License page (cross-plugin shared template) ---- */
 @import url("./components/lic-page.css");
@@ -78,7 +85,6 @@
    @import url("./components/merge-tags.css");      // mono {token} chips (RETURN/SMS)
    @import url("./components/note.css");            // info/success/warning callouts
    @import url("./components/pagination.css");      // page nav
-   @import url("./components/snackbar.css");        // toast notifications
    @import url("./components/table.css");           // data tables
    @import url("./components/textarea.css");        // multi-line input
    ================================================================ */

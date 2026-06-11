@@ -117,7 +117,7 @@ library defines renders**.
 - May be co-classed with a plugin-specific identifier (`my-plugin-app`) for JS hooks
 - Must NOT be applied to `<body>` — only to a child element
 - Must NOT be applied near a React app's root — would leak library typography into the React tree
-- Snackbar is the only component allowed outside `.zui-scope` (it positions fixed and is shown via JS API)
+- Snackbar appends its `.zui-snackbar-stack` container **inside** `.zui-scope` so tokens resolve (falls back to `<body>` only if no scope exists on the page)
 
 ## 2.2 Component composition
 
@@ -3042,6 +3042,136 @@ Add hidden `value="0"` inputs per option so unchecked state posts 0.
 
 ---
 
+## Segmented Control (`.zui-segmented`)
+
+### Purpose
+
+A compact pill-shaped tab strip used to switch between sibling panels
+**inside** a card / banner / page. Smaller and more "embedded" than the
+top-level `.zui-tabs` page chrome. Used for: CSV Import "Manual / Automation"
+toggle, License page "Active / Inactive" view, integration card
+"Settings / Logs", any in-card view switcher.
+
+### Required Structure
+
+```html
+<div class="zui-segmented" role="tablist">
+  <button type="button"
+          class="zui-segmented__item is-active"
+          role="tab" aria-selected="true"
+          data-…="<your-target-key>">
+    Label A
+  </button>
+  <button type="button"
+          class="zui-segmented__item"
+          role="tab" aria-selected="false"
+          data-…="<your-target-key>">
+    Label B
+  </button>
+</div>
+```
+
+### Required classes
+
+- `.zui-segmented` on the outer container
+- `.zui-segmented__item` on each button
+- `.is-active` on exactly one item
+
+### Optional classes
+
+None.
+
+### Variants
+
+None — same visual for any number of segments (2 is most common, 3 – 4 works).
+
+### Modifiers
+
+None.
+
+### Nested elements
+
+Each `.zui-segmented__item` is a `<button>` with a plain text label inside.
+
+### Parent requirements
+
+Anywhere inside `.zui-scope`. The strip is `display: inline-flex` so it does
+not stretch to fill its parent — put it inside a flex parent if you need to
+align it to a side (e.g. inside a banner's right side via `justify-content`).
+
+### Child requirements
+
+At least two `.zui-segmented__item` buttons. Each must be a real `<button type="button">` for keyboard / focus semantics.
+
+### JS contract
+
+The library does **not** wire `.zui-segmented` automatically — the plugin
+provides the toggle handler (because the data-* contract is plugin-specific:
+CSV Import uses `data-csvtab` ↔ `data-csvsub`; License page might use
+`data-licview` ↔ `data-licpanel`; etc.). Minimum wiring:
+
+```js
+var tabs = root.querySelectorAll('.zui-segmented__item');
+Array.prototype.forEach.call(tabs, function (btn) {
+  btn.addEventListener('click', function () {
+    var key = btn.getAttribute('data-mytab');           // your data attribute
+    Array.prototype.forEach.call(tabs, function (b) {
+      var on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    // …then show the matching panel.
+  });
+});
+```
+
+### Expected visual result
+
+- **Container:** inline-flex, `bg: var(--zui-bg)`, `xl` radius (12 px),
+  **5 px** padding, 4 px gap between items
+- **Item:** transparent bg, `lg` radius (8 px), **8 px × 18 px** padding,
+  12 px font / 800 weight, `--zui-text-muted` color, `1 px solid transparent`
+  border (reserves space so the active border doesn't shift layout),
+  160 ms ease transitions on color / background / shadow / border
+- **Item hover:** color shifts to `--zui-text`
+- **Item active (`.is-active`):** `bg: var(--zui-surface)` (white),
+  `color: var(--zui-primary-600)`, **`border: 1 px solid rgba(15, 23, 42, 0.05)`**
+  (crisp edge so the white pill reads on the light track), **two-layer soft
+  shadow** (`0 1px 2px rgba(15,23,42,0.06), 0 2px 6px -2px rgba(15,23,42,0.08)`)
+  — more refined raised look than a single small shadow
+
+### Common mistakes
+
+- Forgetting to add `aria-selected="true"` on the active item (screen
+  readers won't announce active state)
+- Using `<a>` instead of `<button>` (loses native focus / click semantics)
+- Trying to wire the library's `_wireSegmentedTabs` for a non-CSV use case —
+  it's CSV-specific; provide your own handler with your own data-* attributes
+
+### Correct example
+
+(See Required Structure above.)
+
+### Incorrect example
+
+```html
+<!-- DON'T use links — segmented control is not navigation. -->
+<div class="zui-segmented">
+  <a href="#manual" class="zui-segmented__item is-active">Manual</a>
+  <a href="#automated" class="zui-segmented__item">Automation</a>
+</div>
+```
+
+### Migration notes
+
+In AST PRO the CSV Import sub-tab originally lived as a module-owned
+`.ast-set-csv-subtabs` / `.ast-set-csv-subtab` block in `ast-settings.css`.
+Extracted to this shared primitive (2026-06-11). Any plugin adding an
+in-card view switcher should use `.zui-segmented` rather than introducing a
+parallel class set.
+
+---
+
 ## Selection Card / Checkcard (`.zui-checkcard`)
 
 ### Purpose
@@ -3749,6 +3879,151 @@ plugins keep tipTip in early migration rounds.
 
 ---
 
+## Menu (`.zui-menu`)
+
+### Purpose
+
+Click-to-toggle dropdown / kebab popover. A 36 × 36 trigger button reveals a
+floating action panel anchored to its bottom-end. Items support an optional
+leading icon and an optional accent color (for the primary action). Use it
+for: toolbar overflow ("Enable carriers / Add custom carrier / Sync"),
+per-row actions ("Edit / Duplicate / Delete"), header user menu, etc.
+
+### Required Structure
+
+```html
+<div class="zui-menu">
+  <button type="button" class="zui-menu__btn"
+          aria-haspopup="true" aria-expanded="false"
+          aria-label="Actions">
+    <svg class="zui-icon"><!-- more-vertical --></svg>
+  </button>
+  <div class="zui-menu__list" hidden>
+    <!-- item with icon -->
+    <button type="button" class="zui-menu__item">
+      <svg class="zui-icon"><!-- layers --></svg>
+      <span>Enable Carriers</span>
+    </button>
+    <!-- item without icon — flex/gap collapses naturally -->
+    <button type="button" class="zui-menu__item">
+      <span>Plain action</span>
+    </button>
+    <!-- optional separator between groups -->
+    <div class="zui-menu__sep"></div>
+    <!-- accent (primary) action -->
+    <button type="button" class="zui-menu__item zui-menu__item--accent">
+      <svg class="zui-icon"><!-- refresh-cw --></svg>
+      <span>Sync Carriers</span>
+    </button>
+  </div>
+</div>
+```
+
+### Required classes
+
+- `.zui-menu` — relative-positioning anchor
+- `.zui-menu__btn` — the trigger button
+- `.zui-menu__list` — the floating panel (carries the native `hidden` attribute when closed)
+- `.zui-menu__item` — each action button
+
+### Optional classes
+
+- `.zui-menu__sep` — 1 px horizontal divider between item groups
+- `.zui-menu__item--accent` — paints the item (and its icon) in primary blue
+
+### Variants
+
+None on the container. Per-item variant: `--accent`.
+
+### Modifiers
+
+None.
+
+### Nested elements
+
+- Trigger icon inside `.zui-menu__btn` (typically `more-vertical`)
+- Items inside `.zui-menu__list` — each is `<button>` with optional icon child + `<span>` label
+- `.zui-menu__sep` divs between groups
+
+### Parent requirements
+
+Anywhere inside `.zui-scope`. The container is `position: relative`, so the
+floating `.zui-menu__list` anchors to it via `position: absolute`.
+
+### Child requirements
+
+- The trigger button must be present
+- The list must carry `hidden` when closed (JS toggles)
+- Each item should be a real `<button type="button">` for native keyboard / focus semantics
+
+### JS contract
+
+The library does **not** wire `.zui-menu` automatically — you provide the
+toggle handler in your plugin's JS (so click-outside-to-close behavior
+matches the rest of the page). Minimum wiring:
+
+```js
+btn.addEventListener('click', function (e) {
+  e.stopPropagation();
+  var isOpen = !list.hasAttribute('hidden');
+  if (isOpen) {
+    list.setAttribute('hidden', '');
+    btn.setAttribute('aria-expanded', 'false');
+  } else {
+    list.removeAttribute('hidden');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+});
+document.addEventListener('click', function (e) {
+  if (!menuRoot.contains(e.target)) {
+    list.setAttribute('hidden', '');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+});
+```
+
+### Expected visual result
+
+- Trigger: 36 × 36 surface button, 1 px border, soft xs-shadow, `xl` radius
+- Trigger hover: background shifts to `--zui-bg`
+- Panel: 200 px wide, surface bg, 1 px border, md-shadow, `xl` radius,
+  `inset-inline-end: 0`, `top: calc(100% + 6px)`, z-index 30
+- Item: full-width flex button, `lg` radius, 12 px / 600 weight, soft text
+  color, 8 px / 10 px padding, 8 px gap between icon and label
+- Item icon: 15 × 15 px in `--zui-text-muted`
+- Item hover: bg `--zui-bg`, text strong
+- Accent item: text + icon in `--zui-primary-600`
+- Separator: 1 px `--zui-divider`, 6 px / 4 px margins
+
+### Common mistakes
+
+- Wiring with `display: none` instead of the `hidden` attribute — CSS
+  transitions on the panel may behave inconsistently
+- Forgetting to toggle `aria-expanded` on the trigger — screen readers
+  cannot announce open/closed state
+- Re-implementing the visual with a `<select>` — loses icon + accent + keyboard
+  focus styling
+
+### Correct example
+
+(See Required Structure above.)
+
+### Incorrect example
+
+```html
+<!-- Bare div is not focusable + no aria — keyboard users can't open it. -->
+<div class="zui-menu__btn" onclick="openMenu()">⋮</div>
+```
+
+### Migration notes
+
+In AST PRO the carrier toolbar kebab originally lived as a module-owned
+`.ast-set-carriers-menu*` block in `ast-settings.css`. Extracted to this
+shared primitive (2026-06-11). Any plugin adding a kebab / dropdown should
+use `.zui-menu` rather than introducing a parallel class set.
+
+---
+
 ## Note (`.zui-note`)
 
 ### Purpose
@@ -4313,90 +4588,173 @@ class automatically. To convert: write JS that adds `.zui-pagination` and
 
 # NOTIFICATIONS
 
-## Snackbar (`.zui-snackbar`)
+## Snackbar (`.zui-snackbar`) — Floating Glass Pill
 
 ### Purpose
 
-Top-right positioned toast for save feedback. Variants for semantic colors.
-Shown / hidden via JS API (e.g. `ZUI.snackbar('Saved', { type: 'success' })`).
+Top-right glassmorphic pill toast for save / action feedback. Each toast
+carries a circular icon, message, close button, and a bottom countdown
+bar that drains over the auto-dismiss duration. Hovering pauses the
+countdown so long messages stay readable.
+
+Always shown / hidden via the JS API — never hand-author the markup,
+because the library manages stacking, icons, the close handler, the
+duration custom-prop, and the leave animation.
+
+```js
+ZUI.snackbar('Data saved successfully', { type: 'success' });
+ZUI.snackbar('Failed to save data',     { type: 'error' });
+ZUI.snackbar('License expires in 7 days', { type: 'warning' });
+ZUI.snackbar('Sync started',            { type: 'info', duration: 5000 });
+ZUI.snackbar('<b>Two</b> failed',       { type: 'error', html: true });
+```
+
+### Options
+
+| key          | default      | meaning                                              |
+|--------------|--------------|------------------------------------------------------|
+| `type`       | `'info'`     | `'success'` / `'error'` (alias `'danger'`) / `'warning'` / `'info'` |
+| `duration`   | `3000` (ms)  | how long before auto-dismiss; also drives the progress bar via `--zui-snackbar-duration` |
+| `html`       | `false`      | when `true`, treat `message` as trusted HTML (use sparingly — never with user input) |
+| `closeLabel` | `'Dismiss'`  | accessible label on the close button                 |
 
 ### Required Structure
 
+Built by `ZUI.snackbar()` — documented for reference / SSR fallback only.
+
 ```html
-<div class="zui-snackbar zui-snackbar--success">Saved successfully</div>
-<div class="zui-snackbar zui-snackbar--error">Failed to save</div>
-<div class="zui-snackbar zui-snackbar--warning">Check your input</div>
-<div class="zui-snackbar zui-snackbar--info">Info message</div>
+<div class="zui-snackbar-stack">                              <!-- container, created once -->
+  <div class="zui-snackbar zui-snackbar--success"
+       style="--zui-snackbar-duration: 3000ms">
+    <span class="zui-snackbar__icon">
+      <svg><!-- check / cross / warning / info — picked by variant --></svg>
+    </span>
+    <span class="zui-snackbar__text">Data saved successfully</span>
+    <button class="zui-snackbar__close" aria-label="Dismiss">
+      <svg><!-- × --></svg>
+    </button>
+    <span class="zui-snackbar__progress"></span>
+  </div>
+</div>
 ```
 
 ### Required classes
 
+Wrapper:
+- `.zui-snackbar-stack` (one per page; created lazily by `ZUI.snackbar`)
+
+Each toast:
 - `.zui-snackbar`
-- One variant: `--success` / `--error` (or `--danger`) / `--warning` / `--info`
+- One variant modifier: `--success` / `--error` (or `--danger`) / `--warning` / `--info`
+
+Children:
+- `.zui-snackbar__icon` — 40 × 40 white pill holding the variant SVG
+- `.zui-snackbar__text` — message body
+- `.zui-snackbar__close` — dismiss button with × icon
+- `.zui-snackbar__progress` — bottom countdown bar (`scaleX` animation)
 
 ### Optional classes
 
-(See variants.)
+- `.is-leaving` on `.zui-snackbar` — applied by the JS API right before
+  removal to trigger the slide-out + fade. Internal.
 
 ### Variants
 
-- `--success` (green left border)
-- `--error` / `--danger` (red)
-- `--warning` (amber)
-- `--info` (blue) — default
+| Modifier      | Accent (`--zui-snackbar-accent`) | Icon         |
+|---------------|----------------------------------|--------------|
+| `--success`   | `var(--zui-success)` — green     | ✓ check      |
+| `--error`     | `var(--zui-danger)` — red        | × cross      |
+| `--danger`    | (alias of `--error`)             | × cross      |
+| `--warning`   | `var(--zui-warning)` — amber     | ⚠ triangle   |
+| `--info`      | `var(--zui-info)` — blue (default) | i circle   |
+
+One custom prop drives the **left accent strip**, the **icon stroke color**,
+and the **progress-bar color** — so adding a new variant means defining that
+one prop on a new modifier and nothing else. The pill body stays white.
 
 ### Modifiers
 
-(See variants.)
-
-### Nested elements
-
-Text content directly (and optionally an icon).
+(See variants. `.is-leaving` is internal.)
 
 ### Parent requirements
 
-**Snackbar is intentionally rendered OUTSIDE `.zui-scope`** — it sits at the
-body level with `position: fixed`. Library rules for it do not require
-`.zui-scope` prefix.
+`.zui-snackbar-stack` is appended **inside `.zui-scope`** when available so
+the `--zui-*` tokens resolve. Falls back to `<body>` when no scope is found
+on the page. You do not author this — the JS API handles it.
 
 ### Child requirements
 
-Text body.
+Icon + text + close + progress are all required for the design's visual
+balance. The text element can contain plain text (default) or trusted
+HTML when `{ html: true }` is passed.
 
 ### Expected visual result
 
-- Position fixed at top: 70px (below WP admin bar), right: large
-- Min 260px / max 380px wide
-- Surface background, slate text, semibold body
-- 4px left border in variant color
-- `--zui-radius-md` rounded, large shadow
-- Open animation: slide in from right + opacity 0 → 1 (200ms)
-- z-index: 100001 (above modal but below admin emergency UI)
-- Mobile (≤600px): full-width with small side margins
+- **Stack:** fixed at `top: 56px` (below WP admin bar), `inset-inline-end: 24px`,
+  `gap: 14px`, `pointer-events: none` (toasts re-enable their own)
+- **Pill:** 340 – 440 px wide, ~64 – 72 px tall depending on text length,
+  16 px border-radius, **clean white glass**: `rgba(255,255,255,0.92)`
+  + `backdrop-filter: blur(18px) saturate(160%)` + 1 px slate-200 border
+  + soft inner-highlight + layered drop shadow
+- **Left accent strip:** 5 px wide `::before` pseudo-element, full height,
+  variant accent color, matches the pill's 16 px corner radius on the left
+- **Icon circle:** 40 × 40, white surface with 1 px inner-highlight, holds
+  20 × 20 SVG stroked in the variant accent color, 2.5 stroke-width
+- **Text:** 14 px / 600 weight / line-height 1.4, slate-900
+- **Close button:** 26 × 26 hit area, 8 px radius, muted gray icon →
+  darkens + light gray bg on hover
+- **Progress bar:** 3 px tall, `position:absolute; bottom:0`, full width,
+  variant-accent color, animates `scaleX(1) → scaleX(0)` over `duration`
+  with `transform-origin: left center`; **paused on hover** so the user can
+  finish reading
+- **Open animation:** 280 ms `translateY(-12px) scale(.98) → 0/1` with
+  cubic-bezier(0.16, 1, 0.3, 1)
+- **Leave animation:** `.is-leaving` → fade + `translateX(20px) scale(.96)`
+  over 240 ms; DOM removed after
+- **z-index:** 100001 (above modal, below WP emergency UI)
+- **Mobile (≤ 600 px):** stack hugs both edges with 12 px gutters; pills
+  grow to fill width
+- **Reduced motion:** intro animation collapses to ~1 ms; progress bar
+  jumps straight to empty (no perpetual animation for accessibility)
 
 ### Common mistakes
 
-- Placing snackbar inside `.zui-scope` — works but JS API expects body-level
-- Forgetting variant class — defaults to info (blue)
-- Showing multiple snackbars at once without z-index management
+- Hand-authoring `.zui-snackbar` markup instead of calling `ZUI.snackbar()` —
+  you lose the icon, close handler, progress bar, and `--zui-snackbar-duration`
+  custom-prop wiring
+- Forgetting the variant modifier — falls back to info (blue), which is
+  semantically wrong for save failures
+- Passing user-controlled strings with `{ html: true }` — XSS risk; pass
+  plain text instead
+- Calling `ZUI.snackbar()` before library CSS is loaded — the toast still
+  appears but the glass effect / progress bar look unstyled
 
 ### Correct example
 
-```html
-<div class="zui-snackbar zui-snackbar--success">Saved successfully</div>
+```js
+// Save handler:
+jQuery.post(ajaxurl, form.serialize(), function () {
+  ZUI.snackbar('Settings saved', { type: 'success' });
+});
 ```
 
 ### Incorrect example
 
 ```html
-<div class="zui-snackbar">Saved</div>  <!-- no variant -->
+<!-- DO NOT hand-render — call ZUI.snackbar() instead. -->
+<div class="zui-snackbar zui-snackbar--success">Saved</div>
 ```
 
 ### Migration notes
 
-Replace any plugin-specific toast/notice mechanism with `.zui-snackbar`.
-Build a small JS helper that injects the snackbar element into `<body>`,
-shows it, and removes it after a timeout.
+Replace plugin-specific toast / notice mechanisms with `ZUI.snackbar()`.
+In AST PRO the legacy jQuery plugin `$.fn.ast_snackbar` delegates to
+`ZUI.snackbar()` when `window.ZUI` is available, so all 12 existing
+callsites automatically inherit the new glass-pill design with zero
+rename churn. The legacy `.ast-snackbar-logs` / `.snackbar-log` markup
+in `admin.css` remains as a safety fallback for screens that don't load
+the library (e.g. the license page). New code should call
+`ZUI.snackbar()` directly.
 
 ---
 
@@ -5346,6 +5704,7 @@ Scope (.zui-scope)  [foundation]
 │                        │         ├── Radio Cards (.zui-radio-cards)
 │                        │         ├── Multi-select (.zui-ms)
 │                        │         ├── Checkbox Grid (.zui-checkgrid)
+│                        │         ├── Segmented Control (.zui-segmented)  [in-card view switcher]
 │                        │         └── Selection Card (.zui-checkcard)
 │                        │
 │                        └── Card variants:
@@ -5393,6 +5752,9 @@ Scope (.zui-scope)  [foundation]
 │    ├── Note (.zui-note)         [callout box]
 │    └── Badge / Status Dot       [inline status indicators]
 │
+├── Overlays:
+│    └── Menu (.zui-menu)         [kebab/dropdown popover, JS-toggled]
+│
 ├── Icon (.zui-icon)              [universal SVG container]
 │
 ├── Merge Tags (.zui-merge-tags)  [near a textarea]
@@ -5423,7 +5785,12 @@ Scope (.zui-scope)  [foundation]
                └── Grid of License Plugin Cards (.zui-lic-eco__grid)
                     └── License Plugin Card (.zui-card.zui-lic-plugin)
 
-Snackbar (.zui-snackbar) [intentionally outside .zui-scope — fixed-position toast]
+Snackbar Stack (.zui-snackbar-stack) [appended inside .zui-scope by ZUI.snackbar()]
+└── Snackbar (.zui-snackbar.zui-snackbar--{success|error|warning|info})  [glass pill]
+     ├── Icon circle (.zui-snackbar__icon)        — variant SVG
+     ├── Text (.zui-snackbar__text)               — message body
+     ├── Close button (.zui-snackbar__close)      — × dismiss
+     └── Progress bar (.zui-snackbar__progress)   — bottom countdown
 ```
 
 ---

@@ -36,17 +36,74 @@
 			var type = opts.type || 'info';
 			var duration = opts.duration || 3000;
 
+			// Variant icon paths — checkmark / cross / warning / info — all
+			// inline so the JS bundle stays self-contained (no SVG sprite).
+			var ICONS = {
+				success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+				error:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+				warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9"  x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+				info:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8"  x2="12.01" y2="8"/></svg>'
+			};
+			ICONS.danger = ICONS.error;
+
+			// Stack container — created once per page; lives inside .zui-scope
+			// so the --zui-* tokens resolve. Falls back to <body>.
+			var host = document.querySelector( '.zui-scope' ) || document.body;
+			var stack = host.querySelector( ':scope > .zui-snackbar-stack' );
+			if ( ! stack ) {
+				stack = document.createElement( 'div' );
+				stack.className = 'zui-snackbar-stack';
+				host.appendChild( stack );
+			}
+
 			var el = document.createElement( 'div' );
 			el.className = 'zui-snackbar zui-snackbar--' + type;
-			el.textContent = message;
-			// Append inside .zui-scope so the --zui-* tokens resolve (they are
-			// scoped to .zui-scope, not :root). Fall back to <body>.
-			( document.querySelector( '.zui-scope' ) || document.body ).appendChild( el );
+			// Feed the CSS progress-bar animation duration.
+			el.style.setProperty( '--zui-snackbar-duration', duration + 'ms' );
 
-			window.setTimeout( function () {
-				el.style.opacity = '0';
-				window.setTimeout( function () { el.remove(); }, 280 );
-			}, duration );
+			// Icon circle.
+			var icon = document.createElement( 'span' );
+			icon.className = 'zui-snackbar__icon';
+			icon.innerHTML = ICONS[ type ] || ICONS.info;
+			el.appendChild( icon );
+
+			// Message text.
+			var text = document.createElement( 'span' );
+			text.className = 'zui-snackbar__text';
+			// Preserve legacy HTML support (ast_snackbar_warning passed .html()).
+			if ( opts.html ) { text.innerHTML = message; }
+			else { text.textContent = message; }
+			el.appendChild( text );
+
+			// Close button — dismisses immediately.
+			var close = document.createElement( 'button' );
+			close.type = 'button';
+			close.className = 'zui-snackbar__close';
+			close.setAttribute( 'aria-label', opts.closeLabel || 'Dismiss' );
+			close.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+			// Bottom progress bar (countdown).
+			var progress = document.createElement( 'span' );
+			progress.className = 'zui-snackbar__progress';
+
+			var dismissed = false;
+			function dismiss() {
+				if ( dismissed ) { return; }
+				dismissed = true;
+				el.classList.add( 'is-leaving' );
+				window.setTimeout( function () { el.remove(); }, 260 );
+			}
+
+			close.addEventListener( 'click', dismiss );
+			el.appendChild( close );
+			el.appendChild( progress );
+
+			stack.appendChild( el );
+
+			var timer = window.setTimeout( dismiss, duration );
+			// Pause auto-dismiss on hover (matches the CSS progress-bar pause).
+			el.addEventListener( 'mouseenter', function () { window.clearTimeout( timer ); } );
+			el.addEventListener( 'mouseleave', function () { timer = window.setTimeout( dismiss, duration ); } );
 
 			return el;
 		},

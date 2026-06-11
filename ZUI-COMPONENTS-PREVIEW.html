@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="css/components/checkbox.css">
 <link rel="stylesheet" href="css/components/radio.css">
 <link rel="stylesheet" href="css/components/checkgrid.css">
+<link rel="stylesheet" href="css/components/segmented.css">
 <link rel="stylesheet" href="css/components/checkcard.css">
 <link rel="stylesheet" href="css/components/color-input.css">
 <link rel="stylesheet" href="css/components/tooltip.css">
@@ -50,6 +51,7 @@
 <link rel="stylesheet" href="css/components/table.css">
 <link rel="stylesheet" href="css/components/filter-bar.css">
 <link rel="stylesheet" href="css/components/pagination.css">
+<link rel="stylesheet" href="css/components/menu.css">
 <link rel="stylesheet" href="css/components/snackbar.css">
 <link rel="stylesheet" href="css/components/merge-tags.css">
 <link rel="stylesheet" href="css/components/lic-page.css">
@@ -304,7 +306,7 @@ body.preview-doc {
 <div class="preview-topbar">
     <div>
         <h1>Zorem UI — Components Preview</h1>
-        <small>Visual source of truth · v1.1.0 · every component, every variant</small>
+        <small>Visual source of truth · v1.2.0 · every component, every variant</small>
     </div>
     <a href="ALL-ZUI-IMPLEMENTATION-GUIDE.md" target="_blank">Implementation Guide</a>
 </div>
@@ -357,6 +359,7 @@ body.preview-doc {
         <li><a href="#cmp-radio-cards">Radio Cards</a></li>
         <li><a href="#cmp-multiselect">Multi-select</a></li>
         <li><a href="#cmp-checkgrid">Checkbox Grid</a></li>
+        <li><a href="#cmp-segmented">Segmented Control</a></li>
         <li><a href="#cmp-checkcard">Selection Card</a></li>
     </ul>
     <h3>Buttons</h3>
@@ -375,6 +378,10 @@ body.preview-doc {
         <li><a href="#cmp-tooltip">Tooltip</a></li>
         <li><a href="#cmp-note">Note</a></li>
         <li><a href="#cmp-badge">Badge</a></li>
+    </ul>
+    <h3>Overlays</h3>
+    <ul>
+        <li><a href="#cmp-menu">Menu (dropdown / kebab)</a></li>
     </ul>
     <h3>Tables</h3>
     <ul>
@@ -1903,6 +1910,56 @@ body.preview-doc {
     </div>
 </section>
 
+<!-- SEGMENTED -->
+<section class="preview-component" id="cmp-segmented">
+    <div class="preview-component-head">
+        <h3>Segmented Control (pill sub-tabs)</h3>
+        <code>.zui-segmented</code>
+        <p>Compact pill-shaped tab strip for switching between sibling panels inside a card / banner / page. Smaller than top-level <code>.zui-tabs</code>. Wiring (data attribute → panel toggle) is plugin-defined; the library ships only the visual + <code>.is-active</code> convention.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview — click to toggle state (rendered on a white surface, matching real-world card placement)</span>
+        <div class="preview-stage" style="padding:24px; background:#ffffff;">
+            <div class="zui-scope" style="display:inline-block; min-height:0;">
+                <div class="zui-segmented" role="tablist" onclick="(function(t){var btn=event.target.closest('.zui-segmented__item');if(!btn)return;t.querySelectorAll('.zui-segmented__item').forEach(function(b){var on=b===btn;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on?'true':'false');});})(this)">
+                    <button type="button" class="zui-segmented__item is-active" role="tab" aria-selected="true">Manual CSV Form</button>
+                    <button type="button" class="zui-segmented__item" role="tab" aria-selected="false">SFTP/FTP Automation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-segmented" role="tablist"&gt;
+  &lt;button type="button"
+          class="zui-segmented__item is-active"
+          role="tab" aria-selected="true"
+          data-mytab="manual"&gt;
+    Manual CSV Form
+  &lt;/button&gt;
+  &lt;button type="button"
+          class="zui-segmented__item"
+          role="tab" aria-selected="false"
+          data-mytab="automated"&gt;
+    SFTP/FTP Automation
+  &lt;/button&gt;
+&lt;/div&gt;</pre>
+        <span class="preview-code-label">JS contract (plugin-defined data-*)</span>
+        <pre>var tabs = root.querySelectorAll('.zui-segmented__item');
+tabs.forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var key = btn.getAttribute('data-mytab');
+    tabs.forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    // …then show the matching panel keyed off `key`.
+  });
+});</pre>
+    </div>
+</section>
+
 <!-- CHECKCARD -->
 <section class="preview-component" id="cmp-checkcard">
     <div class="preview-component-head">
@@ -2355,6 +2412,112 @@ body.preview-doc {
     </div>
 </section>
 
+<!-- ============================================================
+     OVERLAYS
+     ============================================================ -->
+<div class="preview-group">
+    <h2>10b. Overlays</h2>
+    <p>Click-toggled popovers anchored to a trigger button.</p>
+</div>
+
+<!-- MENU -->
+<section class="preview-component" id="cmp-menu">
+    <div class="preview-component-head">
+        <h3>Menu (dropdown / kebab)</h3>
+        <code>.zui-menu</code>
+        <p>36 × 36 trigger button + floating action panel. Items support optional leading icon and an optional accent color. Open / close wired by the consuming plugin's JS — library only ships the visual.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview — panel forced open</span>
+        <div class="preview-stage" style="min-height:300px;">
+            <div class="zui-scope" style="padding:24px; display:flex; justify-content:flex-end;">
+                <div class="zui-menu" style="position:relative;">
+                    <button type="button" class="zui-menu__btn" aria-haspopup="true" aria-expanded="true" aria-label="Carrier actions">
+                        <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                    </button>
+                    <div class="zui-menu__list">
+                        <button type="button" class="zui-menu__item">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            <span>Enable Carriers</span>
+                        </button>
+                        <button type="button" class="zui-menu__item">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span>Add Custom Carrier</span>
+                        </button>
+                        <div class="zui-menu__sep"></div>
+                        <button type="button" class="zui-menu__item">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Select All</span>
+                        </button>
+                        <button type="button" class="zui-menu__item">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            <span>Deselect All</span>
+                        </button>
+                        <div class="zui-menu__sep"></div>
+                        <button type="button" class="zui-menu__item zui-menu__item--accent">
+                            <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg>
+                            <span>Sync Carriers</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span class="preview-live-label" style="margin-top:16px;">Variants — item with icon vs. text-only, with vs. without separator</span>
+        <div class="preview-stage" style="min-height:260px;">
+            <div class="zui-scope" style="padding:24px; display:flex; gap:48px; justify-content:flex-end;">
+                <div class="zui-menu" style="position:relative;">
+                    <button type="button" class="zui-menu__btn" aria-haspopup="true" aria-expanded="true" aria-label="Plain items">
+                        <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                    </button>
+                    <div class="zui-menu__list">
+                        <button type="button" class="zui-menu__item"><span>Edit</span></button>
+                        <button type="button" class="zui-menu__item"><span>Duplicate</span></button>
+                        <button type="button" class="zui-menu__item"><span>Delete</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-menu"&gt;
+  &lt;button type="button" class="zui-menu__btn"
+          aria-haspopup="true" aria-expanded="false"
+          aria-label="Actions"&gt;
+    &lt;svg class="zui-icon"&gt;&lt;!-- more-vertical --&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="zui-menu__list" hidden&gt;
+    &lt;!-- item with icon --&gt;
+    &lt;button type="button" class="zui-menu__item"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- layers --&gt;&lt;/svg&gt;&lt;span&gt;Enable&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;!-- item without icon --&gt;
+    &lt;button type="button" class="zui-menu__item"&gt;&lt;span&gt;Plain&lt;/span&gt;&lt;/button&gt;
+    &lt;!-- optional separator --&gt;
+    &lt;div class="zui-menu__sep"&gt;&lt;/div&gt;
+    &lt;!-- accent (primary) action --&gt;
+    &lt;button type="button" class="zui-menu__item zui-menu__item--accent"&gt;
+      &lt;svg class="zui-icon"&gt;&lt;!-- refresh-cw --&gt;&lt;/svg&gt;&lt;span&gt;Sync&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        <span class="preview-code-label">JS contract</span>
+        <pre>// Library does NOT auto-wire — provide your own toggle.
+btn.addEventListener('click', function (e) {
+  e.stopPropagation();
+  var open = list.hasAttribute('hidden');
+  list.toggleAttribute('hidden');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+document.addEventListener('click', function (e) {
+  if (!menu.contains(e.target)) {
+    list.setAttribute('hidden', '');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+});</pre>
+    </div>
+</section>
+
 <!-- NOTE -->
 <section class="preview-component" id="cmp-note">
     <div class="preview-component-head">
@@ -2713,28 +2876,71 @@ body.preview-doc {
 <!-- SNACKBAR -->
 <section class="preview-component" id="cmp-snackbar">
     <div class="preview-component-head">
-        <h3>Snackbar</h3>
+        <h3>Snackbar — Floating Glass Pill</h3>
         <code>.zui-snackbar</code>
-        <p>Top-right positioned toast for save feedback (intentionally rendered OUTSIDE .zui-scope). Variants for semantic colors.</p>
+        <p>Glassmorphic pill toast for save / action feedback. Each toast carries a circular icon, message, close button, and a bottom progress bar that animates from full to empty over the duration. Hover pauses the countdown. Always shown via <code>ZUI.snackbar()</code> — the JS builds the markup, stacks toasts, and auto-dismisses. Variants share one CSS file via <code>--zui-snackbar-accent</code> + <code>--zui-snackbar-tint</code> custom props.</p>
     </div>
     <div class="preview-live">
-        <span class="preview-live-label">All variants (inline render — normally fixed-position)</span>
-        <div class="preview-stage preview-snackbar-stage" style="padding:18px;">
-            <div class="zui-snackbar zui-snackbar--success">Saved successfully</div>
-            <br>
-            <div class="zui-snackbar zui-snackbar--error">Failed to save</div>
-            <br>
-            <div class="zui-snackbar zui-snackbar--warning">Check your input</div>
-            <br>
-            <div class="zui-snackbar zui-snackbar--info">Info message</div>
+        <span class="preview-live-label">Try it — click to trigger a live toast (top-right)</span>
+        <div class="preview-stage" style="padding:18px; display:flex; gap:10px; flex-wrap:wrap;">
+            <div class="zui-scope" style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="zui-btn-primary" onclick="ZUI.snackbar('Data saved successfully', { type: 'success' })">Trigger success</button>
+                <button type="button" class="zui-btn-secondary" onclick="ZUI.snackbar('Failed to save data', { type: 'error' })">Trigger error</button>
+                <button type="button" class="zui-btn-secondary" onclick="ZUI.snackbar('License expires in 7 days', { type: 'warning' })">Trigger warning</button>
+                <button type="button" class="zui-btn-secondary" onclick="ZUI.snackbar('Sync started in the background', { type: 'info', duration: 5000 })">Trigger info (5s)</button>
+            </div>
+        </div>
+        <span class="preview-live-label" style="margin-top:16px;">All four variants — rendered statically inside the stack for reference</span>
+        <div class="preview-stage" style="padding:24px; background:linear-gradient(135deg,#f1f5f9 0%,#e2e8f0 100%);">
+            <div class="zui-scope">
+                <div class="zui-snackbar-stack" style="position:static; pointer-events:auto;">
+                    <div class="zui-snackbar zui-snackbar--success" style="animation:none;">
+                        <span class="zui-snackbar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span class="zui-snackbar__text">Data saved successfully</span>
+                        <button type="button" class="zui-snackbar__close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                        <span class="zui-snackbar__progress" style="animation:none; transform:scaleX(0.65);"></span>
+                    </div>
+                    <div class="zui-snackbar zui-snackbar--error" style="animation:none;">
+                        <span class="zui-snackbar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                        <span class="zui-snackbar__text">Failed to save data</span>
+                        <button type="button" class="zui-snackbar__close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                        <span class="zui-snackbar__progress" style="animation:none; transform:scaleX(0.5);"></span>
+                    </div>
+                    <div class="zui-snackbar zui-snackbar--warning" style="animation:none;">
+                        <span class="zui-snackbar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+                        <span class="zui-snackbar__text">License expires in 7 days</span>
+                        <button type="button" class="zui-snackbar__close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                        <span class="zui-snackbar__progress" style="animation:none; transform:scaleX(0.4);"></span>
+                    </div>
+                    <div class="zui-snackbar zui-snackbar--info" style="animation:none;">
+                        <span class="zui-snackbar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+                        <span class="zui-snackbar__text">Sync started in the background</span>
+                        <button type="button" class="zui-snackbar__close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                        <span class="zui-snackbar__progress" style="animation:none; transform:scaleX(0.25);"></span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <div class="preview-code">
-        <span class="preview-code-label">HTML</span>
-        <pre>&lt;div class="zui-snackbar zui-snackbar--success"&gt;Saved successfully&lt;/div&gt;
-&lt;div class="zui-snackbar zui-snackbar--error"&gt;Failed to save&lt;/div&gt;
-&lt;div class="zui-snackbar zui-snackbar--warning"&gt;Check your input&lt;/div&gt;
-&lt;div class="zui-snackbar zui-snackbar--info"&gt;Info message&lt;/div&gt;</pre>
+        <span class="preview-code-label">JS API (preferred — always use this)</span>
+        <pre>ZUI.snackbar('Data saved successfully', { type: 'success' });
+ZUI.snackbar('Failed to save data',     { type: 'error' });
+ZUI.snackbar('Expires in 7 days',       { type: 'warning' });
+ZUI.snackbar('Sync started',            { type: 'info', duration: 5000 });
+ZUI.snackbar('&lt;b&gt;Two&lt;/b&gt; failed',         { type: 'error', html: true });</pre>
+        <span class="preview-code-label">Markup built by the API (reference only)</span>
+        <pre>&lt;div class="zui-snackbar-stack"&gt;
+  &lt;div class="zui-snackbar zui-snackbar--success"
+       style="--zui-snackbar-duration:3000ms"&gt;
+    &lt;span class="zui-snackbar__icon"&gt;&lt;svg&gt;&lt;!-- ✓ --&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;span class="zui-snackbar__text"&gt;Data saved successfully&lt;/span&gt;
+    &lt;button class="zui-snackbar__close" aria-label="Dismiss"&gt;
+      &lt;svg&gt;&lt;!-- × --&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;span class="zui-snackbar__progress"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
     </div>
 </section>
 
@@ -3548,8 +3754,11 @@ Events emitted on the scope/nav:
 </div>
 
 <footer style="padding:24px; text-align:center; color:#64748b; font-size:12px; border-top:1px solid #e2e8f0; background:#fff;">
-    Zorem UI — Components Preview · v1.1.0 · Visual source of truth for plugin migrations
+    Zorem UI — Components Preview · v1.2.0 · Visual source of truth for plugin migrations
 </footer>
+
+<!-- ZUI JS bundle — powers the live "Try it" buttons in the Snackbar preview. -->
+<script src="js/zui.js"></script>
 
 </body>
 </html>
