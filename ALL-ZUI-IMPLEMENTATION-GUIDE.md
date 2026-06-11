@@ -635,6 +635,23 @@ the page uses tabs.
 - Action cluster on the right: outlined pill buttons (`--with-label`) and square icon buttons (`--icon-only`)
 - On mobile (max-width 782px): menu toggle visible, tagline + action labels hide
 
+### Auto-wiring (JS) — mobile drawer
+
+The `__menu-toggle` button is wired by `_wireShell` when it carries `data-zui-drawer-toggle`. The sidebar's overlay and close button carry the matching `data-zui-drawer-close`:
+
+- Click on `[data-zui-drawer-toggle]` → toggles `.zui-sidebar-open` on `.zui-scope` (slides the sidebar in on mobile)
+- Click on `[data-zui-drawer-close]` → removes `.zui-sidebar-open` from `.zui-scope`
+
+```html
+<button type="button" class="zui-header__menu-toggle" data-zui-drawer-toggle aria-label="Open menu">
+  <svg class="zui-icon">…</svg>
+</button>
+
+<!-- elsewhere in the layout: -->
+<div class="zui-sidebar__overlay" data-zui-drawer-close></div>
+<button class="zui-sidebar__close" data-zui-drawer-close aria-label="Close menu">…</button>
+```
+
 ### Common mistakes
 
 - Using `<div>` instead of `<header>` — semantic + library expects `<header>`
@@ -725,6 +742,7 @@ underline-active link. Optional count badge sits at the right end of an item.
 ### Optional classes
 
 - `.zui-tabs__badge` on a count badge inside an item
+- `data-zui-tab="key"` on `__item` — enables auto client-side switching via the library JS (`_wireShell`). Matches a sibling `.zui-tab-panel[data-zui-tab="key"]`.
 
 ### Variants
 
@@ -738,6 +756,26 @@ None.
 
 - `__item` per tab (required)
 - `__badge` per item (optional)
+
+### Auto-wiring (JS)
+
+When `__item` carries `data-zui-tab="key"`, the library's `_wireShell` (registered by `ZUI.scan()`) handles the activation client-side:
+
+- Click on a `__item[data-zui-tab]` → adds `.is-active` + `aria-current="page"` to it, removes them from siblings
+- Sets `hidden` on every `.zui-tab-panel[data-zui-tab]` whose key does NOT match
+- Dispatches a `zui:tab` `CustomEvent` (detail: `{ tab: key }`) on the scope — plugin JS can listen for analytics / dirty-state tracking
+
+If `__item` is an `<a>` with a non-hash `href`, the link follows normally (navigation, not client-side switch).
+
+```html
+<nav class="zui-tabs">
+  <button class="zui-tabs__item is-active" data-zui-tab="general" aria-current="page">General</button>
+  <button class="zui-tabs__item" data-zui-tab="advanced">Advanced</button>
+</nav>
+
+<div class="zui-tab-panel" data-zui-tab="general">…</div>
+<div class="zui-tab-panel" data-zui-tab="advanced" hidden>…</div>
+```
 
 ### Parent requirements
 
@@ -1245,6 +1283,29 @@ At least one `__item`. May also contain a Quick Help block as a sibling of
 - Hover: soft gray background
 - Mobile (782px): becomes a fixed-position drawer translated off-screen; `.zui-sidebar-open` on `.zui-scope` slides it in
 
+### Auto-wiring (JS)
+
+When `__item` carries `data-zui-section="key"`, the library's `_wireShell` (registered by `ZUI.scan()`) handles the activation client-side:
+
+- Click on a `__item[data-zui-section]` → adds `.is-active` + `aria-current="true"` to it, removes them from siblings
+- Toggles `.is-active` + `hidden` on every `.zui-section[data-zui-section]` based on whether its key matches
+- Auto-closes the mobile drawer (`.zui-sidebar-open` removed from scope)
+- Dispatches a `zui:section` `CustomEvent` (detail: `{ section: key }`) on the nav
+
+```html
+<aside class="zui-sidebar">
+  <nav class="zui-sidebar__nav">
+    <button class="zui-sidebar__item is-active" data-zui-section="general" aria-current="true">…</button>
+    <button class="zui-sidebar__item" data-zui-section="advanced">…</button>
+  </nav>
+</aside>
+
+<main class="zui-content">
+  <section class="zui-section is-active" data-zui-section="general">…</section>
+  <section class="zui-section" data-zui-section="advanced" hidden>…</section>
+</main>
+```
+
 ### Common mistakes
 
 - Using `<div>` instead of `<aside>` — semantic deviation
@@ -1666,6 +1727,24 @@ shadow. Composes with module modifier classes to add per-context styling
   <p class="zui-placeholder__text">Description of the empty state.</p>
 </div>
 
+<!-- Slotted card (for cards with their own title + body + footer) -->
+<div class="zui-card">
+  <div class="zui-card__head">
+    <h4 class="zui-card__title">Section Title</h4>
+    <p class="zui-card__sub">One-line description.</p>
+  </div>
+  <div class="zui-card__body">
+    <!-- Free-content region (use this when not a list of .zui-row) -->
+  </div>
+  <div class="zui-card__foot">
+    <span class="zui-card__foot-note">Last updated 2 min ago</span>
+    <div class="zui-card__foot-actions">
+      <button class="zui-btn-ghost">Cancel</button>
+      <button class="zui-btn-primary">Save</button>
+    </div>
+  </div>
+</div>
+
 <!-- Composed with module modifier -->
 <div class="zui-card my-plugin-feature-card" data-id="42">
   <!-- module class adds delta-specific layout / states -->
@@ -1679,12 +1758,20 @@ shadow. Composes with module modifier classes to add per-context styling
 ### Optional classes
 
 - `.zui-placeholder` (empty-state composer with `__title` + `__text` slots)
+- `.zui-card__head` — light in-card header (`__title` + `__sub` inside)
+- `.zui-card__title` — 16px bold strong heading inside `__head`
+- `.zui-card__sub` — 12px muted sub-description inside `__head`
+- `.zui-card__body` — padded free-content region (use when card isn't a list of `.zui-row`)
+- `.zui-card__foot` — bottom footer row with divider on top
+- `.zui-card__foot-note` — small muted note on the left of `__foot`
+- `.zui-card__foot-actions` — action button cluster on the right of `__foot`
 - Module-specific modifier classes for per-context deltas
 
 ### Variants
 
 - Default
 - `.zui-card.zui-placeholder` (empty / coming-soon)
+- Slotted (with `__head` / `__body` / `__foot` chain)
 - Composition: `.zui-card.zui-lic-card`, `.zui-card.zui-lic-plugin`, etc. (license family)
 
 ### Modifiers
@@ -1693,7 +1780,7 @@ None on the block itself. Compose with module classes.
 
 ### Nested elements
 
-None required on the base. Variants add their own (`__title`, `__text` for `.zui-placeholder`).
+None required on the base. Slot variants add `__head` (with `__title` + `__sub`), `__body`, `__foot` (with `__foot-note` + `__foot-actions`). Placeholder variant adds `__title` + `__text`.
 
 ### Parent requirements
 
@@ -1709,6 +1796,14 @@ Any plugin content.
 - 1px solid border (`--zui-border`)
 - `--zui-radius-2xl` rounded corners (16px)
 - Soft shadow (`--zui-shadow-sm`)
+- **Slot variants:**
+  - `__head`: 24px top/inline padding (no bottom padding)
+  - `__title`: 16px bold strong text
+  - `__sub`: 12px muted text, 4px top margin
+  - `__body`: 24px padding (free-content region); when sits directly under `__head`, top padding shrinks to 16px to avoid double-pad
+  - `__foot`: flex row, space-between, 20×24 padding, top divider hairline
+  - `__foot-note`: small muted note (left aligned)
+  - `__foot-actions`: flex cluster of buttons (right aligned)
 
 ### Common mistakes
 
@@ -1905,9 +2000,13 @@ variants: stacked (default — label/desc above, control below) and inline
 ### Optional classes
 
 - `.zui-row--inline` modifier (label-left + control-right)
+- `.zui-row--flush` modifier (drops the row's bottom divider — for grouped rows with explicit separators)
+- `.zui-row--highlight` modifier (tinted edge-bleed band — for emphasised dependent rows)
 - `.zui-row__desc` (one-line description under label)
 - `.zui-row__hint` (small hint text below the control)
 - `.zui-row__notice` (feedback area for inline messages)
+- `.zui-row-divider` (single hairline between flush rows — sibling element, not a `.zui-row`)
+- `.zui-control-group` (side-by-side controls inside one `__control` — e.g. input + select pair)
 - `.zui-row.multiple_checkbox_label` (legacy schema modifier — block layout)
 - `.zui-row.button` (legacy schema modifier — block layout for button-only rows)
 
@@ -1915,11 +2014,45 @@ variants: stacked (default — label/desc above, control below) and inline
 
 - Default (stacked)
 - `--inline` (horizontal)
+- `--flush` (no bottom divider — pair with `.zui-row-divider` for grouped sections)
+- `--highlight` (tinted band — bleeds to card edge for emphasised sub-panel)
 
 ### Modifiers
 
 - `--inline`
+- `--flush`
+- `--highlight`
 - Two legacy schema modifiers on the block (`.multiple_checkbox_label`, `.button`) for compatibility
+
+### Grouping with explicit dividers
+
+When a schema groups several fields under a single visual separator (instead of a divider after every row), use `.zui-row--flush` to suppress each row's bottom divider and insert a `.zui-row-divider` element between groups:
+
+```html
+<div class="zui-card">
+  <div class="zui-row zui-row--flush">…</div>
+  <div class="zui-row zui-row--flush">…</div>
+  <div class="zui-row-divider"></div>
+  <div class="zui-row zui-row--flush">…</div>
+  <div class="zui-row zui-row--flush">…</div>
+</div>
+```
+
+### Side-by-side controls
+
+When a single `__control` slot needs two adjacent controls (e.g. amount + comparator, input + copy button), wrap them in `.zui-control-group`:
+
+```html
+<div class="zui-row__control">
+  <div class="zui-control-group">
+    <input type="number" class="zui-input">
+    <div class="zui-select-wrap">
+      <select class="zui-select">…</select>
+      <span class="zui-select-chevron">…</span>
+    </div>
+  </div>
+</div>
+```
 
 ### Nested elements
 
@@ -2188,10 +2321,10 @@ the canonical rebuild requires structural change:
 
 ### Purpose
 
-Structural primitive for a single checkbox field. The library currently has
-no own visual rules for this primitive — it relies on browser-default
-checkbox rendering plus the surrounding row's spacing. The primitive's
-purpose is structural-only adoption; visual rules may be added later.
+Custom-styled checkbox using a label-wrap pattern with the native input
+visually hidden and a visible `__box` span as the rendered checkbox. Clicking
+the label toggles the native input; the box reflects checked / focus / hover
+state via CSS.
 
 ### Required Structure
 
@@ -2224,9 +2357,9 @@ None.
 
 ### Nested elements
 
-- Hidden `value="0"` input
-- Checkbox with `__input` class
-- Empty `__box` span (placeholder for future custom box visual)
+- Hidden `value="0"` input (so unchecked state posts `0`)
+- Native checkbox with `__input` class (visually hidden — bulletproof against WordPress core's `input[type=checkbox]:disabled { opacity:.7 }` leak)
+- Visible `__box` span (the rendered checkbox — 18×18, slate-300 border, primary fill + white check-mark icon when checked)
 - Label text (often wrapped in `<span>`)
 
 ### Parent requirements
@@ -2239,14 +2372,19 @@ Per the structure above.
 
 ### Expected visual result
 
-The library defines no own visual rules — the checkbox renders with browser
-default styling. The structural primitive is in place for future visual
-enhancement.
+- 18×18 box with slate-300 border, `--zui-radius-md` rounded corners
+- Hover: border darkens to slate-400 (`--zui-text-muted`)
+- Checked: primary-blue fill + white check-mark icon
+- Focus: 3px primary-100 ring on the box
+- Disabled: 50% opacity, not-allowed cursor
+- The native input is hidden via absolute positioning + `opacity:0 !important` (beats WordPress core's `input[type=checkbox]:disabled { opacity:.7 }` rule); clicks + keyboard focus still work because the `<label>` wraps the input
 
 ### Common mistakes
 
 - Treating Checkbox like Toggle — they have different DOM contracts
 - Forgetting the hidden `value="0"` input — unchecked state doesn't post `0`
+- Skipping the `__box` span — native input is hidden but no visible checkbox renders → invisible control
+- Putting the label text without a `<span>` wrap — fine but inconsistent across the codebase
 
 ### Correct example
 
@@ -2260,10 +2398,10 @@ enhancement.
 
 ### Migration notes
 
-Wrap each plain checkbox in `<label class="zui-checkbox">` and add the empty
+Wrap each plain checkbox in `<label class="zui-checkbox">` and add the
 `<span class="zui-checkbox__box"></span>` between the input and the text
-label. This primitive is purely structural today — no visual change, but it
-prepares the DOM for future visual rules.
+label. The library hides the native input and renders the box span as the
+visible control — skipping the box leaves an invisible checkbox.
 
 ---
 
@@ -2998,9 +3136,10 @@ canonical `.zui-checkcard`. Preserve JS hook classes on the checkbox.
 
 ### Purpose
 
-Flat single-class button variants. Three variants: primary (filled blue),
-secondary (white outline), ghost (transparent outline). Plus a `-block`
-modifier for full-width that composes with any variant.
+Flat single-class button variants. Five variants: primary (filled blue),
+secondary (white outline), ghost (transparent outline), soft (tonal light
+primary fill), danger (destructive). Plus a `-block` modifier for full-width
+that composes with any variant.
 
 ### Required Structure
 
@@ -3023,6 +3162,16 @@ modifier for full-width that composes with any variant.
   Cancel
 </button>
 
+<!-- Soft (tonal — Apply / Export / Run / Send test) -->
+<button type="button" class="zui-btn-soft">
+  Apply
+</button>
+
+<!-- Danger (destructive — Turn off 2FA / Deactivate License) -->
+<button type="button" class="zui-btn-danger">
+  Deactivate License
+</button>
+
 <!-- Block modifier — composes with any variant -->
 <button type="button" class="zui-btn-primary zui-btn-block">
   Sync All
@@ -3037,7 +3186,7 @@ modifier for full-width that composes with any variant.
 
 ### Required classes
 
-- One of `.zui-btn-primary` / `.zui-btn-secondary` / `.zui-btn-ghost` — variant class is mandatory
+- One of `.zui-btn-primary` / `.zui-btn-secondary` / `.zui-btn-ghost` / `.zui-btn-soft` / `.zui-btn-danger` — variant class is mandatory
 
 ### Optional classes
 
@@ -3050,6 +3199,8 @@ modifier for full-width that composes with any variant.
 - `-primary` (filled blue)
 - `-secondary` (white outline)
 - `-ghost` (transparent outline)
+- `-soft` (tonal — light primary-50 fill, primary-600 text — Apply / Export / Run / Send test)
+- `-danger` (destructive — white bg, red text + red-100 border — Deactivate / Turn off 2FA)
 
 ### Modifiers
 
@@ -3074,6 +3225,8 @@ At minimum a text label (in `<span>` or directly).
 - **Primary:** primary-blue fill, white text, 10×16 padding, semibold 12px, soft shadow, `--zui-radius-xl` rounded
 - **Secondary:** white background, 1px slate-300 border, soft text, slate hover
 - **Ghost:** surface background, soft text, slate-200 border, soft hover
+- **Soft:** primary-50 background, primary-600 text, primary-100 border, primary-100 hover (lighter than ghost, hints at action)
+- **Danger:** white background, red (#e11d48) text, red-100 border, danger-bg hover (destructive intent)
 - **Block:** `width: 100%` + extra vertical padding
 - Icon variants render with 15px icons inside
 

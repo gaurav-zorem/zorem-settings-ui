@@ -88,6 +88,62 @@
 	background: var(--zui-bg);
 }
 
+/* ---- Soft / tonal (light primary fill — Apply / Export / Run / Send test) ---- */
+
+.zui-scope .zui-btn-soft {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 9px 16px;
+	background: var(--zui-primary-50);
+	color: var(--zui-primary-600);
+	border: 1px solid var(--zui-primary-100);
+	border-radius: var(--zui-radius-xl);
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.zui-scope .zui-btn-soft:hover {
+	background: var(--zui-primary-100);
+}
+
+.zui-scope .zui-btn-soft:disabled,
+.zui-scope .zui-btn-soft[disabled] {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* ---- Danger (destructive — Turn off 2FA / Deactivate License) ---- */
+
+.zui-scope .zui-btn-danger {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 9px 16px;
+	background: #fff;
+	color: #e11d48;
+	border: 1px solid #fecdd3;
+	border-radius: var(--zui-radius-xl);
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.zui-scope .zui-btn-danger:hover {
+	background: var(--zui-danger-bg);
+}
+
+.zui-scope .zui-btn-soft .zui-icon,
+.zui-scope .zui-btn-danger .zui-icon {
+	width: 15px;
+	height: 15px;
+}
+
 /* ---- Block modifier (full width — composes with any variant) ---- */
 
 .zui-scope .zui-btn-block {

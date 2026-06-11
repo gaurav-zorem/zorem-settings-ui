@@ -304,7 +304,7 @@ body.preview-doc {
 <div class="preview-topbar">
     <div>
         <h1>Zorem UI — Components Preview</h1>
-        <small>Visual source of truth · v1.0.0 · every component, every variant</small>
+        <small>Visual source of truth · v1.1.0 · every component, every variant</small>
     </div>
     <a href="ALL-ZUI-IMPLEMENTATION-GUIDE.md" target="_blank">Implementation Guide</a>
 </div>
@@ -397,6 +397,13 @@ body.preview-doc {
         <li><a href="#cmp-lic-help">Help Sidebar</a></li>
         <li><a href="#cmp-lic-eco">Ecosystem</a></li>
         <li><a href="#cmp-lic-plugin">Plugin Card</a></li>
+    </ul>
+    <h3>Auto-wiring (JS)</h3>
+    <ul>
+        <li><a href="#cmp-wire-tabs">Top-tab switching</a></li>
+        <li><a href="#cmp-wire-sections">Sidebar-section switching</a></li>
+        <li><a href="#cmp-wire-drawer">Mobile drawer toggle</a></li>
+        <li><a href="#cmp-wire-attrs">Attribute summary</a></li>
     </ul>
 </aside>
 
@@ -1059,6 +1066,30 @@ body.preview-doc {
             </div>
         </div>
     </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — slotted (with __head / __body / __foot)</span>
+        <h4>Slotted card</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card">
+                    <div class="zui-card__head">
+                        <h4 class="zui-card__title">Two-factor authentication</h4>
+                        <p class="zui-card__sub">Add an extra layer of security to your account.</p>
+                    </div>
+                    <div class="zui-card__body">
+                        <p style="margin:0; font-size:13px;">Free-content region (not a list of .zui-row). Use this when the card has its own internal layout — e.g. an enrolment flow, an info panel, or a chart.</p>
+                    </div>
+                    <div class="zui-card__foot">
+                        <span class="zui-card__foot-note">Last updated 2 minutes ago</span>
+                        <div class="zui-card__foot-actions">
+                            <button type="button" class="zui-btn-ghost">Cancel</button>
+                            <button type="button" class="zui-btn-primary">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="preview-code">
         <span class="preview-code-label">HTML</span>
         <pre>&lt;!-- Base --&gt;
@@ -1070,6 +1101,24 @@ body.preview-doc {
 &lt;div class="zui-card zui-placeholder"&gt;
   &lt;p class="zui-placeholder__title"&gt;Section name&lt;/p&gt;
   &lt;p class="zui-placeholder__text"&gt;Description of the empty state.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Slotted variant (with __head / __body / __foot) --&gt;
+&lt;div class="zui-card"&gt;
+  &lt;div class="zui-card__head"&gt;
+    &lt;h4 class="zui-card__title"&gt;Section Title&lt;/h4&gt;
+    &lt;p class="zui-card__sub"&gt;One-line description.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="zui-card__body"&gt;
+    &lt;!-- Free-content region (use when not a list of .zui-row) --&gt;
+  &lt;/div&gt;
+  &lt;div class="zui-card__foot"&gt;
+    &lt;span class="zui-card__foot-note"&gt;Last updated 2 min ago&lt;/span&gt;
+    &lt;div class="zui-card__foot-actions"&gt;
+      &lt;button class="zui-btn-ghost"&gt;Cancel&lt;/button&gt;
+      &lt;button class="zui-btn-primary"&gt;Save&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- Composed with module modifier --&gt;
@@ -1239,6 +1288,129 @@ body.preview-doc {
   &lt;/div&gt;
 &lt;/div&gt;</pre>
     </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — --highlight (tinted edge-bleed band)</span>
+        <h4>--highlight</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card">
+                    <div class="zui-row">
+                        <div class="zui-row__head">
+                            <span class="zui-row__label">Apply restriction by cart amount</span>
+                            <p class="zui-row__desc">Toggle below to enable amount-based rules.</p>
+                        </div>
+                        <div class="zui-row__control">
+                            <label class="zui-toggle">
+                                <input type="hidden" name="hl_demo" value="0">
+                                <input type="checkbox" class="zui-toggle__input" name="hl_demo" value="1" checked>
+                                <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="zui-row zui-row--highlight">
+                        <div class="zui-row__head">
+                            <span class="zui-row__label">Minimum cart amount</span>
+                            <p class="zui-row__desc">Dependent on the toggle above. Bleeds to the card edge for emphasis.</p>
+                        </div>
+                        <div class="zui-row__control">
+                            <input type="number" class="zui-input" value="100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — --flush + .zui-row-divider (grouped sections)</span>
+        <h4>--flush + .zui-row-divider</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card">
+                    <div class="zui-row zui-row--flush">
+                        <div class="zui-row__head"><span class="zui-row__label">Email subject</span></div>
+                        <div class="zui-row__control"><input type="text" class="zui-input" value="Your order has shipped"></div>
+                    </div>
+                    <div class="zui-row zui-row--flush">
+                        <div class="zui-row__head"><span class="zui-row__label">From name</span></div>
+                        <div class="zui-row__control"><input type="text" class="zui-input" value="Acme Shop"></div>
+                    </div>
+                    <div class="zui-row-divider"></div>
+                    <div class="zui-row zui-row--flush">
+                        <div class="zui-row__head"><span class="zui-row__label">Reply-to address</span></div>
+                        <div class="zui-row__control"><input type="email" class="zui-input" value="support@acme.com"></div>
+                    </div>
+                    <div class="zui-row zui-row--flush">
+                        <div class="zui-row__head"><span class="zui-row__label">CC address</span></div>
+                        <div class="zui-row__control"><input type="email" class="zui-input" placeholder="optional"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">.zui-control-group — side-by-side controls</span>
+        <h4>.zui-control-group</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-card">
+                    <div class="zui-row">
+                        <div class="zui-row__head">
+                            <span class="zui-row__label">Threshold</span>
+                            <p class="zui-row__desc">Amount + comparator pair inside a single control slot.</p>
+                        </div>
+                        <div class="zui-row__control">
+                            <div class="zui-control-group">
+                                <input type="number" class="zui-input" style="max-width:140px;" value="50">
+                                <div class="zui-select-wrap">
+                                    <select class="zui-select">
+                                        <option>USD</option>
+                                        <option>EUR</option>
+                                        <option>INR</option>
+                                    </select>
+                                    <span class="zui-select-chevron">
+                                        <svg class="zui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                    </span>
+                                </div>
+                                <button type="button" class="zui-btn-secondary">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — --highlight</span>
+        <pre>&lt;div class="zui-card"&gt;
+  &lt;div class="zui-row zui-row--highlight"&gt;
+    &lt;div class="zui-row__head"&gt;...&lt;/div&gt;
+    &lt;div class="zui-row__control"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — --flush + .zui-row-divider (grouped)</span>
+        <pre>&lt;div class="zui-card"&gt;
+  &lt;div class="zui-row zui-row--flush"&gt;...&lt;/div&gt;
+  &lt;div class="zui-row zui-row--flush"&gt;...&lt;/div&gt;
+  &lt;div class="zui-row-divider"&gt;&lt;/div&gt;
+  &lt;div class="zui-row zui-row--flush"&gt;...&lt;/div&gt;
+  &lt;div class="zui-row zui-row--flush"&gt;...&lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — .zui-control-group (side-by-side)</span>
+        <pre>&lt;div class="zui-row__control"&gt;
+  &lt;div class="zui-control-group"&gt;
+    &lt;input type="number" class="zui-input"&gt;
+    &lt;div class="zui-select-wrap"&gt;
+      &lt;select class="zui-select"&gt;...&lt;/select&gt;
+      &lt;span class="zui-select-chevron"&gt;...&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;button class="zui-btn-secondary"&gt;Apply&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
 </section>
 
 <!-- LIST ROW -->
@@ -1361,7 +1533,7 @@ body.preview-doc {
     <div class="preview-component-head">
         <h3>Checkbox</h3>
         <code>.zui-checkbox</code>
-        <p>Structural primitive for a single checkbox field. Currently has no own visual rules — relies on browser default. The primitive's purpose is structural-only adoption.</p>
+        <p>Custom-styled checkbox. Native input visually hidden (bulletproof against WordPress core's `input[type=checkbox]:disabled { opacity:.7 }` leak); the visible `__box` span renders the 18×18 checkbox with primary-blue fill + white check icon when checked.</p>
     </div>
     <div class="preview-live">
         <span class="preview-live-label">Live preview</span>
@@ -1837,6 +2009,29 @@ body.preview-doc {
         </div>
     </div>
     <div class="preview-live">
+        <span class="preview-live-label">Variant — soft (tonal)</span>
+        <h4>Soft</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; gap:12px; flex-wrap:wrap;">
+                <button type="button" class="zui-btn-soft">Apply</button>
+                <button type="button" class="zui-btn-soft">Export CSV</button>
+                <button type="button" class="zui-btn-soft">Send Test</button>
+                <button type="button" class="zui-btn-soft" disabled>Disabled</button>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Variant — danger (destructive)</span>
+        <h4>Danger</h4>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px; display:flex; gap:12px; flex-wrap:wrap;">
+                <button type="button" class="zui-btn-danger">Deactivate License</button>
+                <button type="button" class="zui-btn-danger">Turn off 2FA</button>
+                <button type="button" class="zui-btn-danger">Delete account</button>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
         <span class="preview-live-label">Modifier — block (full-width)</span>
         <h4>--block (composes with any variant)</h4>
         <div class="preview-stage">
@@ -1865,6 +2060,16 @@ body.preview-doc {
 &lt;!-- Ghost --&gt;
 &lt;button type="button" class="zui-btn-ghost" data-modal-close&gt;
   Cancel
+&lt;/button&gt;
+
+&lt;!-- Soft (tonal — Apply / Export / Run / Send test) --&gt;
+&lt;button type="button" class="zui-btn-soft"&gt;
+  Apply
+&lt;/button&gt;
+
+&lt;!-- Danger (destructive — Turn off 2FA / Deactivate License) --&gt;
+&lt;button type="button" class="zui-btn-danger"&gt;
+  Deactivate License
 &lt;/button&gt;
 
 &lt;!-- Block modifier — composes with any variant --&gt;
@@ -3207,11 +3412,143 @@ body.preview-doc {
     </div>
 </section>
 
+<!-- ============================================================
+     AUTO-WIRING (data attributes)
+     ============================================================ -->
+<div class="preview-group">
+    <h2>14. Auto-wiring (data attributes)</h2>
+    <p>Markup-driven JS — add these data attributes to canonical markup and `_wireShell` (auto-registered by `ZUI.scan()`) handles tab/section switching + mobile drawer client-side. No per-plugin JS needed.</p>
+</div>
+
+<section class="preview-component" id="cmp-wire-tabs">
+    <div class="preview-component-head">
+        <h3>Top-tab switching</h3>
+        <code>data-zui-tab="key"</code>
+        <p>Add the attribute to every <code>.zui-tabs__item</code> and to every matching <code>.zui-tab-panel</code>. Click on an item → shows its panel, hides others. Active item gets <code>.is-active</code> + <code>aria-current="page"</code> automatically. A <code>zui:tab</code> CustomEvent fires on the scope.</p>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;nav class="zui-tabs"&gt;
+  &lt;button class="zui-tabs__item is-active"
+          data-zui-tab="general"
+          aria-current="page"&gt;General&lt;/button&gt;
+  &lt;button class="zui-tabs__item" data-zui-tab="advanced"&gt;Advanced&lt;/button&gt;
+&lt;/nav&gt;
+
+&lt;div class="zui-tab-panel" data-zui-tab="general"&gt;...&lt;/div&gt;
+&lt;div class="zui-tab-panel" data-zui-tab="advanced" hidden&gt;...&lt;/div&gt;</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">JS — optional listener</span>
+        <pre>document.addEventListener('zui:tab', function (e) {
+  console.log('Tab changed to:', e.detail.tab);
+  // e.g. analytics tracking, dirty-form warning
+});</pre>
+    </div>
+</section>
+
+<section class="preview-component" id="cmp-wire-sections">
+    <div class="preview-component-head">
+        <h3>Sidebar-section switching</h3>
+        <code>data-zui-section="key"</code>
+        <p>Add the attribute to every <code>.zui-sidebar__item</code> and to every matching <code>.zui-section</code>. Click on an item → shows its section, hides others. Mobile drawer auto-closes. A <code>zui:section</code> CustomEvent fires on the nav.</p>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;aside class="zui-sidebar"&gt;
+  &lt;nav class="zui-sidebar__nav"&gt;
+    &lt;button class="zui-sidebar__item is-active"
+            data-zui-section="general"
+            aria-current="true"&gt;General&lt;/button&gt;
+    &lt;button class="zui-sidebar__item"
+            data-zui-section="advanced"&gt;Advanced&lt;/button&gt;
+  &lt;/nav&gt;
+&lt;/aside&gt;
+
+&lt;main class="zui-content"&gt;
+  &lt;section class="zui-section is-active"
+           data-zui-section="general"&gt;...&lt;/section&gt;
+  &lt;section class="zui-section"
+           data-zui-section="advanced" hidden&gt;...&lt;/section&gt;
+&lt;/main&gt;</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">JS — optional listener</span>
+        <pre>document.addEventListener('zui:section', function (e) {
+  console.log('Section changed to:', e.detail.section);
+});</pre>
+    </div>
+</section>
+
+<section class="preview-component" id="cmp-wire-drawer">
+    <div class="preview-component-head">
+        <h3>Mobile drawer toggle</h3>
+        <code>data-zui-drawer-toggle · data-zui-drawer-close</code>
+        <p>Add <code>data-zui-drawer-toggle</code> to the hamburger button in the header. Add <code>data-zui-drawer-close</code> to the sidebar overlay backdrop + the close (X) button. Library toggles <code>.zui-sidebar-open</code> on the scope element, which slides the sidebar in/out on mobile.</p>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;!-- Header hamburger (opens drawer) --&gt;
+&lt;button type="button"
+        class="zui-header__menu-toggle"
+        data-zui-drawer-toggle
+        aria-label="Open menu"&gt;
+  &lt;svg class="zui-icon"&gt;...&lt;/svg&gt;
+&lt;/button&gt;
+
+&lt;!-- Inside .zui-layout: --&gt;
+&lt;div class="zui-sidebar__overlay" data-zui-drawer-close&gt;&lt;/div&gt;
+
+&lt;aside class="zui-sidebar"&gt;
+  &lt;div class="zui-sidebar__mobile-head"&gt;
+    &lt;span class="zui-sidebar__mobile-title"&gt;Settings&lt;/span&gt;
+    &lt;button type="button"
+            class="zui-sidebar__close"
+            data-zui-drawer-close
+            aria-label="Close menu"&gt;
+      &lt;svg class="zui-icon"&gt;...&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;nav class="zui-sidebar__nav"&gt;...&lt;/nav&gt;
+&lt;/aside&gt;</pre>
+    </div>
+</section>
+
+<section class="preview-component" id="cmp-wire-attrs">
+    <div class="preview-component-head">
+        <h3>Attribute summary</h3>
+        <code>_wireShell</code>
+        <p>All data attributes the library's shell wirer listens for.</p>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">Reference</span>
+        <pre>data-zui-tab="key"
+  On .zui-tabs__item AND matching .zui-tab-panel.
+  Click → shows matching panel, hides others.
+
+data-zui-section="key"
+  On .zui-sidebar__item AND matching .zui-section.
+  Click → shows matching section, hides others.
+
+data-zui-drawer-toggle
+  On any button (typically .zui-header__menu-toggle).
+  Click → toggles .zui-sidebar-open on .zui-scope.
+
+data-zui-drawer-close
+  On overlay backdrop + close button.
+  Click → removes .zui-sidebar-open from .zui-scope.
+
+Events emitted on the scope/nav:
+  zui:tab     { tab: 'key' }
+  zui:section { section: 'key' }</pre>
+    </div>
+</section>
+
 </main>
 </div>
 
 <footer style="padding:24px; text-align:center; color:#64748b; font-size:12px; border-top:1px solid #e2e8f0; background:#fff;">
-    Zorem UI — Components Preview · v1.0.0 · Visual source of truth for plugin migrations
+    Zorem UI — Components Preview · v1.1.0 · Visual source of truth for plugin migrations
 </footer>
 
 </body>

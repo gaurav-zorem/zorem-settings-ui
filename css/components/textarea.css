@@ -25,7 +25,7 @@
 }
 
 .zui-scope .zui-textarea::placeholder {
-	color: var(--zui-text-faint);
+	color: var(--zui-text-muted);
 }
 
 .zui-scope .zui-textarea:focus {

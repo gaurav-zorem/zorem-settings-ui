@@ -9,7 +9,18 @@
    ============================================================ */
 
 .zui-scope .zui-tab-panel {
-	/* no own visual chrome — pure wrapper that participates in
-	   the .zui-scope flex column. Visibility is driven by
-	   the [hidden] attribute. */
+	/* Page gutter for every tab's content — aligns with the header's
+	   24px inline padding. Tabs that use .zui-layout get their gutter
+	   here (layout itself adds none), and tabs without a layout
+	   (License, Analytics) get the same gutter. Grows to fill the
+	   scope's flex column; visibility is driven by [hidden]. */
+	flex: 1 1 auto;
+	min-height: 0;
+	padding: 24px;
+}
+
+@media (max-width: 782px) {
+	.zui-scope .zui-tab-panel {
+		padding: 16px;
+	}
 }

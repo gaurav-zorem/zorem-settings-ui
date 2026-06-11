@@ -27,3 +27,7 @@
 	border-color: var(--zui-primary);
 	box-shadow: 0 0 0 3px var(--zui-primary-100);
 }
+
+.zui-scope .zui-input::placeholder {
+	color: var(--zui-text-muted);
+}

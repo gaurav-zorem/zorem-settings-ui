@@ -28,6 +28,7 @@
 			this._wireDropzones( root );
 			this._wireSortableTables( root );
 			this._wireSegmentedTabs( root );
+			this._wireShell( root );
 		},
 
 		snackbar: function ( message, opts ) {
@@ -38,7 +39,9 @@
 			var el = document.createElement( 'div' );
 			el.className = 'zui-snackbar zui-snackbar--' + type;
 			el.textContent = message;
-			document.body.appendChild( el );
+			// Append inside .zui-scope so the --zui-* tokens resolve (they are
+			// scoped to .zui-scope, not :root). Fall back to <body>.
+			( document.querySelector( '.zui-scope' ) || document.body ).appendChild( el );
 
 			window.setTimeout( function () {
 				el.style.opacity = '0';
@@ -173,6 +176,67 @@
 				} ) );
 			} );
 		},
+
+		_wireShell: function ( root ) {
+			// Generic admin-shell switching — top tabs, sidebar sections, and
+			// the mobile drawer. Markup contract:
+			//   Top tabs:  .zui-tabs__item[data-zui-tab="x"]  ↔  .zui-tab-panel[data-zui-tab="x"]
+			//   Sections:  .zui-sidebar__item[data-zui-section="x"]  ↔  .zui-section[data-zui-section="x"]
+			//   Drawer:    [data-zui-drawer-toggle] / [data-zui-drawer-close] → .zui-sidebar-open on .zui-scope
+			// The active item carries .is-active; inactive panels carry [hidden].
+
+			_delegateClick( root, '.zui-tabs__item[data-zui-tab]', function ( el, ev ) {
+				// A real link tab (href to another page) navigates normally.
+				var href = el.getAttribute( 'href' );
+				if ( el.tagName === 'A' && href && href.charAt( 0 ) !== '#' ) { return; }
+				ev.preventDefault();
+				var key   = el.getAttribute( 'data-zui-tab' );
+				var tabs  = el.closest( '.zui-tabs' );
+				var scope = el.closest( '.zui-scope' ) || document;
+				if ( tabs ) {
+					tabs.querySelectorAll( '.zui-tabs__item[data-zui-tab]' ).forEach( function ( t ) {
+						var on = t === el;
+						t.classList.toggle( 'is-active', on );
+						if ( on ) { t.setAttribute( 'aria-current', 'page' ); } else { t.removeAttribute( 'aria-current' ); }
+					} );
+				}
+				scope.querySelectorAll( '.zui-tab-panel[data-zui-tab]' ).forEach( function ( p ) {
+					p.hidden = p.getAttribute( 'data-zui-tab' ) !== key;
+				} );
+				scope.dispatchEvent( new CustomEvent( 'zui:tab', { bubbles: true, detail: { tab: key } } ) );
+			} );
+
+			_delegateClick( root, '.zui-sidebar__item[data-zui-section]', function ( el, ev ) {
+				ev.preventDefault();
+				var key       = el.getAttribute( 'data-zui-section' );
+				var nav       = el.closest( '.zui-sidebar' );
+				var container = el.closest( '.zui-layout' ) || el.closest( '.zui-tab-panel' ) || el.closest( '.zui-scope' ) || document;
+				if ( nav ) {
+					nav.querySelectorAll( '.zui-sidebar__item[data-zui-section]' ).forEach( function ( t ) {
+						var on = t === el;
+						t.classList.toggle( 'is-active', on );
+						if ( on ) { t.setAttribute( 'aria-current', 'true' ); } else { t.removeAttribute( 'aria-current' ); }
+					} );
+				}
+				container.querySelectorAll( '.zui-section[data-zui-section]' ).forEach( function ( s ) {
+					var on = s.getAttribute( 'data-zui-section' ) === key;
+					s.hidden = ! on;
+					s.classList.toggle( 'is-active', on );
+				} );
+				var scope = el.closest( '.zui-scope' );
+				if ( scope ) { scope.classList.remove( 'zui-sidebar-open' ); }
+				( nav || document ).dispatchEvent( new CustomEvent( 'zui:section', { bubbles: true, detail: { section: key } } ) );
+			} );
+
+			_delegateClick( root, '[data-zui-drawer-toggle]', function ( el ) {
+				var scope = el.closest( '.zui-scope' );
+				if ( scope ) { scope.classList.toggle( 'zui-sidebar-open' ); }
+			} );
+			_delegateClick( root, '[data-zui-drawer-close]', function ( el ) {
+				var scope = el.closest( '.zui-scope' );
+				if ( scope ) { scope.classList.remove( 'zui-sidebar-open' ); }
+			} );
+		},
 	};
 
 	/* ----------------------------------------------------------------
@@ -200,16 +264,23 @@
 
 	function _delegateClick ( root, selector, handler ) {
 		root = root || document;
-		// Use root.addEventListener but mark to avoid double-binding when scan re-runs
-		if ( root._zuiClickBound ) {
-			// Already attached on this root; nothing to do — delegation handles new nodes.
-			return;
+		// Keep a per-root registry of (selector, handler) pairs dispatched by a
+		// single click listener, so MANY selectors can be delegated on one root.
+		// (The previous one-listener-per-root design silently dropped every
+		// selector after the first.)
+		if ( ! root._zuiClickHandlers ) {
+			root._zuiClickHandlers = [];
+			root.addEventListener( 'click', function ( ev ) {
+				root._zuiClickHandlers.forEach( function ( pair ) {
+					var el = ev.target.closest( pair.selector );
+					if ( el ) { pair.handler( el, ev ); }
+				} );
+			} );
 		}
-		root._zuiClickBound = true;
-		root.addEventListener( 'click', function ( ev ) {
-			var el = ev.target.closest( selector );
-			if ( el ) { handler( el, ev ); }
-		} );
+		// Avoid registering the same selector twice when scan() re-runs.
+		var dup = root._zuiClickHandlers.some( function ( p ) { return p.selector === selector; } );
+		if ( dup ) { return; }
+		root._zuiClickHandlers.push( { selector: selector, handler: handler } );
 	}
 
 	function _closeAllActionsMenus () {
