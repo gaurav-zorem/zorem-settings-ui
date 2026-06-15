@@ -308,7 +308,7 @@ body.preview-doc {
 <div class="preview-topbar">
     <div>
         <h1>Zorem UI — Components Preview</h1>
-        <small>Visual source of truth · v1.2.0 · every component, every variant</small>
+        <small>Visual source of truth · v1.5.0 · every component, every variant</small>
     </div>
     <a href="ALL-ZUI-IMPLEMENTATION-GUIDE.md" target="_blank">Implementation Guide</a>
 </div>
@@ -857,9 +857,21 @@ body.preview-doc {
                         </a>
                     </div>
                     <div class="zui-quickhelp__art" aria-hidden="true">
-                        <span class="zui-quickhelp__paper zui-quickhelp__paper--1"></span>
-                        <span class="zui-quickhelp__paper zui-quickhelp__paper--2"></span>
+                        <span class="zui-quickhelp__glow"></span>
                         <span class="zui-quickhelp__sphere"></span>
+
+                        <span class="zui-quickhelp__paper zui-quickhelp__paper--1">
+                            <span class="zui-quickhelp__line zui-quickhelp__line--brand"></span>
+                            <span class="zui-quickhelp__line zui-quickhelp__line--mid"></span>
+                            <span class="zui-quickhelp__line zui-quickhelp__line--short"></span>
+                        </span>
+                        <span class="zui-quickhelp__paper zui-quickhelp__paper--2">
+                            <span class="zui-quickhelp__line zui-quickhelp__line--accent"></span>
+                            <span class="zui-quickhelp__line zui-quickhelp__line--mid"></span>
+                            <span class="zui-quickhelp__line zui-quickhelp__line--mid"></span>
+                            <span class="zui-quickhelp__line zui-quickhelp__line--short"></span>
+                        </span>
+
                         <span class="zui-quickhelp__check">&#10003;</span>
                     </div>
                 </div>
@@ -884,9 +896,19 @@ body.preview-doc {
   &lt;/div&gt;
 
   &lt;div class="zui-quickhelp__art" aria-hidden="true"&gt;
-    &lt;span class="zui-quickhelp__paper zui-quickhelp__paper--1"&gt;&lt;/span&gt;
-    &lt;span class="zui-quickhelp__paper zui-quickhelp__paper--2"&gt;&lt;/span&gt;
+    &lt;span class="zui-quickhelp__glow"&gt;&lt;/span&gt;
     &lt;span class="zui-quickhelp__sphere"&gt;&lt;/span&gt;
+    &lt;span class="zui-quickhelp__paper zui-quickhelp__paper--1"&gt;
+      &lt;span class="zui-quickhelp__line zui-quickhelp__line--brand"&gt;&lt;/span&gt;
+      &lt;span class="zui-quickhelp__line zui-quickhelp__line--mid"&gt;&lt;/span&gt;
+      &lt;span class="zui-quickhelp__line zui-quickhelp__line--short"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="zui-quickhelp__paper zui-quickhelp__paper--2"&gt;
+      &lt;span class="zui-quickhelp__line zui-quickhelp__line--accent"&gt;&lt;/span&gt;
+      &lt;span class="zui-quickhelp__line zui-quickhelp__line--mid"&gt;&lt;/span&gt;
+      &lt;span class="zui-quickhelp__line zui-quickhelp__line--mid"&gt;&lt;/span&gt;
+      &lt;span class="zui-quickhelp__line zui-quickhelp__line--short"&gt;&lt;/span&gt;
+    &lt;/span&gt;
     &lt;span class="zui-quickhelp__check"&gt;&#10003;&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</pre>
@@ -3925,7 +3947,7 @@ Events emitted on the scope/nav:
 </div>
 
 <footer style="padding:24px; text-align:center; color:#64748b; font-size:12px; border-top:1px solid #e2e8f0; background:#fff;">
-    Zorem UI — Components Preview · v1.2.0 · Visual source of truth for plugin migrations
+    Zorem UI — Components Preview · v1.5.0 · Visual source of truth for plugin migrations
 </footer>
 
 <!-- ZUI JS bundle — powers the live "Try it" buttons in the Snackbar preview. -->
