@@ -4758,6 +4758,274 @@ the library (e.g. the license page). New code should call
 
 ---
 
+## Loader Overlay (`.zui-loader-overlay`)
+
+### Purpose
+
+A translucent (or solid) overlay + centered spinner shown while a panel,
+modal body, drawer, card, or section is fetching data. Pair with
+`aria-busy="true"` on the parent so screen readers announce the loading
+state. Used by: integration modal open (waits for slideout AJAX),
+FTP test-connection, sync details fetch, edit-carrier modal, any
+AJAX-populated container.
+
+### Required Structure
+
+```html
+<!-- The parent container MUST be position: relative (or absolute). -->
+<div class="some-panel" style="position: relative;">
+
+  <!-- Real content -->
+  <div class="some-content">…</div>
+
+  <!-- Overlay — hidden by default, JS toggles `hidden` attribute -->
+  <div class="zui-loader-overlay" hidden>
+    <div class="zui-loader-spinner" aria-hidden="true"></div>
+    <span class="zui-loader-label">Loading…</span>
+  </div>
+
+</div>
+```
+
+### Required classes
+
+- `.zui-loader-overlay` on the overlay container
+- `.zui-loader-spinner` on the rotating circle
+
+### Optional classes
+
+- `.zui-loader-label` — small muted text below the spinner (e.g. "Loading…")
+- `.zui-loader-overlay--solid` — fully opaque white background instead of translucent
+- `.zui-loader-overlay--fade` — adds a 200 ms opacity transition for fade-out
+- `.zui-loader-spinner--sm` — 18 × 18 px small spinner
+- `.zui-loader-spinner--lg` — 48 × 48 px large spinner
+
+### Variants
+
+Two size modifiers on the spinner (`--sm` / `--lg`) and two bg modifiers
+on the overlay (`--solid` / `--fade`).
+
+### Modifiers
+
+(See optional classes.)
+
+### Nested elements
+
+- `.zui-loader-spinner` (required) — pure CSS circular arc rotation
+- `.zui-loader-label` (optional) — text label below spinner
+
+### Parent requirements
+
+The parent **must be `position: relative`** (or `absolute`) so the overlay
+anchors to its bounding box. `.zui-modal__body` already sets
+`position: relative` for this reason. For other consumers (card body,
+custom panel), add `position: relative` on the immediate parent.
+
+### Child requirements
+
+Spinner is required; label is optional.
+
+### JS contract
+
+The library does **not** wire `.zui-loader-overlay` automatically — the
+consumer toggles the `hidden` attribute on the overlay element and
+mirrors the state in `aria-busy` on the parent:
+
+```js
+function showLoader(overlay, parent) {
+  parent.setAttribute('aria-busy', 'true');
+  overlay.removeAttribute('hidden');
+}
+function hideLoader(overlay, parent) {
+  parent.setAttribute('aria-busy', 'false');
+  overlay.setAttribute('hidden', '');
+}
+
+// Example: integration modal AJAX
+showLoader(loaderEl, formEl);
+fetch(ajaxUrl, …)
+  .then(r => r.json())
+  .then(populateModal)
+  .finally(() => hideLoader(loaderEl, formEl));
+```
+
+### Expected visual result
+
+- **Overlay:** fills parent (`inset: 0`), translucent white
+  (`rgba(255,255,255,0.72)`) + 2 px backdrop blur, flex-centered children
+  vertically, 10 px gap, `pointer-events: auto` (blocks clicks while busy)
+- **Spinner:** 32 × 32 px circle, 3 px border in `--zui-border` with the
+  top color in `--zui-primary`, 0.8 s linear spin animation
+- **Label:** 12 px / 600 weight muted slate text
+- **`--solid` variant:** opaque white background, no blur — use when the
+  content behind is sensitive/unfinished and should be fully masked
+- **`--sm` / `--lg`:** 18 × 18 px (2 px border) / 48 × 48 px (4 px border)
+- **Reduced-motion:** spin slows to 3 s per rotation instead of 0.8 s
+
+### Common mistakes
+
+- Forgetting to set `position: relative` on the parent → overlay anchors
+  to the nearest positioned ancestor (often the viewport) and covers
+  the whole page
+- Skipping `aria-busy` on the parent → screen readers don't announce the
+  loading state
+- Leaving the overlay visible after AJAX error → user is stuck looking
+  at a spinner forever; always hide in `.catch()` / `.finally()`
+
+### Correct example
+
+(See Required Structure above.)
+
+### Incorrect example
+
+```html
+<!-- DON'T: parent has no `position: relative` so the overlay covers the whole page -->
+<div class="some-panel">
+  <div class="zui-loader-overlay"><div class="zui-loader-spinner"></div></div>
+</div>
+```
+
+### Migration notes
+
+A brand-new primitive (no `.ast-set-*` predecessor). In AST PRO the
+integration "Edit Integration" modal now uses it to mask the body while
+the `ast_integration_details` AJAX populates the toggle states. Any
+plugin loading data into a panel/modal/section asynchronously should
+adopt this primitive instead of inventing its own loader.
+
+---
+
+## Notice (`.zui-notice`)
+
+### Purpose
+
+Persistent inline status banner — survives until the user dismisses it
+or the page reloads. Pair with `.zui-snackbar` (transient toast) when
+the message is important enough that a 3 s toast isn't enough: the
+snackbar gets attention, the notice gives the user time to read and
+act. Used by: license activation failure, settings save errors with
+recovery hints, post-action warnings.
+
+### Required Structure
+
+```html
+<div class="zui-notice zui-notice--error" role="alert">
+  <span class="zui-notice__icon">
+    <svg><!-- alert-circle / check-circle / info / triangle --></svg>
+  </span>
+  <div class="zui-notice__body">
+    <strong class="zui-notice__title">Activation failed</strong>
+    <p class="zui-notice__text">Cannot activate License. This license key
+      is already active on another site.</p>
+  </div>
+  <button type="button" class="zui-notice__close" aria-label="Dismiss">×</button>
+</div>
+```
+
+### Required classes
+
+- `.zui-notice` on the outer container
+- One variant: `--error` / `--warning` / `--success` / `--info` (or alias `--danger`)
+- `.zui-notice__icon` (with an SVG inside)
+- `.zui-notice__body` wrapping the title and text
+- `.zui-notice__text` for the message paragraph
+
+### Optional classes
+
+- `.zui-notice__title` — bold first line above the message text
+- `.zui-notice__close` — × dismiss button
+
+### Variants
+
+| Modifier      | Accent (`--zui-notice-accent`) | Background (`--zui-notice-bg`) |
+|---------------|--------------------------------|-------------------------------|
+| `--error`     | `var(--zui-danger)` — red      | light red                     |
+| `--danger`    | (alias of `--error`)           | light red                     |
+| `--warning`   | `var(--zui-warning)` — amber   | light amber                   |
+| `--success`   | `var(--zui-success)` — green   | light green                   |
+| `--info`      | `var(--zui-info)` — blue       | light blue                    |
+
+Two custom props drive everything — adding a new variant is just two
+property assignments on a new modifier.
+
+### Modifiers
+
+(See variants.)
+
+### Nested elements
+
+- `.zui-notice__icon` (with SVG, 20 × 20 px)
+- `.zui-notice__body` (flex 1 container for title + text)
+- `.zui-notice__title` (optional bold first line)
+- `.zui-notice__text` (message paragraph)
+- `.zui-notice__close` (optional × button)
+
+### Parent requirements
+
+Anywhere inside `.zui-scope`. The notice is a block-level flex
+container, so it stretches to its parent's width.
+
+### Child requirements
+
+Icon + body are required. Title is optional (omit if the message is one
+short line). Close button is optional (omit if the notice is meant to
+be permanent until next page reload).
+
+### JS contract
+
+The library does **not** wire the close button automatically. Consuming
+plugins decide whether dismiss is:
+- Local (just hide the element): `<button onclick="this.closest('.zui-notice').setAttribute('hidden','')">`
+- Persistent (option / cookie): send an AJAX call when clicking, store dismissed state, suppress on next render
+- Removed from DOM entirely: `this.closest('.zui-notice').remove()`
+
+### Expected visual result
+
+- **Container:** flex row with 12 px gap, 14 × 16 px padding, `xl` (12 px) radius
+- **Left accent:** 4 px `border-inline-start` in the variant accent color
+- **Background:** tinted variant background (`--zui-{variant}-bg`)
+- **Icon:** 20 × 20 px in the variant accent color, top-aligned
+- **Title:** 700 weight, slate-900
+- **Text:** 13 px / 1.5 line-height, slate-600
+- **Close:** 24 × 24 px hit area, 6 px radius, muted gray → darkens on hover
+
+### Common mistakes
+
+- Using `<div role="alert">` without a `.zui-notice__title` for very long
+  messages — screen readers announce the whole block; a short bold title
+  gives context fast
+- Forgetting the variant modifier — the default uses the `--error` accent
+  via the custom-prop fallback; explicit is better
+- Mixing transient (`.zui-snackbar`) and persistent (`.zui-notice`)
+  patterns randomly — pick one based on whether the message needs to
+  persist for reading or just confirm an action
+
+### Correct example
+
+(See Required Structure above.)
+
+### Incorrect example
+
+```html
+<!-- DON'T put the close button outside the body — flex layout breaks. -->
+<div class="zui-notice zui-notice--error">
+  <button class="zui-notice__close">×</button>
+  <p>Error message</p>
+</div>
+```
+
+### Migration notes
+
+A brand-new primitive (no `.ast-set-*` predecessor). In AST PRO the
+license-activation redirect flow now uses it to render the actual
+server error reason persistently inside the License tab when activation
+fails — paired with a red snackbar toast (8 s) for immediate attention.
+On success the page reloads after 1.5 s (snackbar visible); on error,
+the page does NOT auto-reload — the notice + cleaned URL let the user
+retry without losing context.
+
+---
+
 ## Merge Tags (`.zui-merge-tags`)
 
 ### Purpose

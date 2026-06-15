@@ -62,6 +62,8 @@
 
 /* ---- Feedback ---- */
 @import url("./components/snackbar.css");
+@import url("./components/loader.css");
+@import url("./components/notice.css");
 
 /* ---- License page (cross-plugin shared template) ---- */
 @import url("./components/lic-page.css");

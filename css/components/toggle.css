@@ -76,3 +76,18 @@
 .zui-scope .zui-toggle__input:focus-visible + .zui-toggle__track {
 	box-shadow: 0 0 0 3px var(--zui-primary-100);
 }
+
+/* Disabled — when the input is :disabled, gray-out the track + thumb and
+   show a not-allowed cursor so the user gets visual feedback that the
+   toggle is locked. Used by AST PRO when "Rename Completed" forces the
+   Shipped toggle to stay off (mutual exclusion). */
+.zui-scope .zui-toggle__input:disabled + .zui-toggle__track {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+.zui-scope .zui-toggle__input:disabled {
+	cursor: not-allowed;
+}
+.zui-scope .zui-toggle:has(.zui-toggle__input:disabled) {
+	cursor: not-allowed;
+}

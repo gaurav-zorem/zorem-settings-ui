@@ -53,6 +53,8 @@
 <link rel="stylesheet" href="css/components/pagination.css">
 <link rel="stylesheet" href="css/components/menu.css">
 <link rel="stylesheet" href="css/components/snackbar.css">
+<link rel="stylesheet" href="css/components/loader.css">
+<link rel="stylesheet" href="css/components/notice.css">
 <link rel="stylesheet" href="css/components/merge-tags.css">
 <link rel="stylesheet" href="css/components/lic-page.css">
 <link rel="stylesheet" href="css/components/lic-card.css">
@@ -392,6 +394,8 @@ body.preview-doc {
     <h3>Notifications</h3>
     <ul>
         <li><a href="#cmp-snackbar">Snackbar</a></li>
+        <li><a href="#cmp-loader">Loader Overlay</a></li>
+        <li><a href="#cmp-notice">Notice</a></li>
         <li><a href="#cmp-merge-tags">Merge Tags</a></li>
     </ul>
     <h3>License Family</h3>
@@ -2941,6 +2945,173 @@ ZUI.snackbar('&lt;b&gt;Two&lt;/b&gt; failed',         { type: 'error', html: tru
     &lt;span class="zui-snackbar__progress"&gt;&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- LOADER OVERLAY -->
+<section class="preview-component" id="cmp-loader">
+    <div class="preview-component-head">
+        <h3>Loader Overlay</h3>
+        <code>.zui-loader-overlay</code>
+        <p>Translucent overlay + centered spinner shown while a panel / modal body / drawer / card is fetching data via AJAX. Parent must be <code>position: relative</code>. Pair with <code>aria-busy</code> on the parent for screen reader announcements.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Default — translucent overlay over content</span>
+        <div class="preview-stage" style="padding:24px; background:#fff;">
+            <div class="zui-scope" style="display:block; min-height:0;">
+                <div style="position:relative; padding:20px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; min-height:200px;">
+                    <h4 style="margin:0 0 8px;">Edit Integration</h4>
+                    <p style="margin:0 0 12px; font-size:12px; color:#94a3b8;">Customize display preferences for eShipper</p>
+                    <div style="font-size:13px; color:#475569;">Enable Integration · AutoComplete Orders · Integration features…</div>
+                    <div class="zui-loader-overlay">
+                        <div class="zui-loader-spinner" aria-hidden="true"></div>
+                        <span class="zui-loader-label">Loading…</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span class="preview-live-label" style="margin-top:16px;">Variants — small / default / large spinner</span>
+        <div class="preview-stage" style="padding:24px; background:#fff;">
+            <div class="zui-scope" style="display:block; min-height:0;">
+                <div style="display:flex; gap:32px; align-items:center; justify-content:center; padding:24px;">
+                    <div style="text-align:center;">
+                        <div class="zui-loader-spinner zui-loader-spinner--sm"></div>
+                        <div style="font-size:11px; color:#94a3b8; margin-top:8px;">--sm (18px)</div>
+                    </div>
+                    <div style="text-align:center;">
+                        <div class="zui-loader-spinner"></div>
+                        <div style="font-size:11px; color:#94a3b8; margin-top:8px;">default (32px)</div>
+                    </div>
+                    <div style="text-align:center;">
+                        <div class="zui-loader-spinner zui-loader-spinner--lg"></div>
+                        <div style="font-size:11px; color:#94a3b8; margin-top:8px;">--lg (48px)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span class="preview-live-label" style="margin-top:16px;">Variant — solid white overlay (masks sensitive content completely)</span>
+        <div class="preview-stage" style="padding:24px; background:#fff;">
+            <div class="zui-scope" style="display:block; min-height:0;">
+                <div style="position:relative; padding:20px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; min-height:140px;">
+                    <div style="font-size:13px; color:#475569;">Sensitive data behind the overlay…</div>
+                    <div class="zui-loader-overlay zui-loader-overlay--solid">
+                        <div class="zui-loader-spinner" aria-hidden="true"></div>
+                        <span class="zui-loader-label">Saving…</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;!-- Parent MUST be position:relative --&gt;
+&lt;div class="some-panel" style="position:relative;"&gt;
+  &lt;!-- real content --&gt;
+  &lt;div class="some-content"&gt;…&lt;/div&gt;
+
+  &lt;!-- Loader (hidden by default) --&gt;
+  &lt;div class="zui-loader-overlay" hidden&gt;
+    &lt;div class="zui-loader-spinner" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;span class="zui-loader-label"&gt;Loading…&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        <span class="preview-code-label">JS contract</span>
+        <pre>function showLoader(overlay, parent) {
+  parent.setAttribute('aria-busy', 'true');
+  overlay.removeAttribute('hidden');
+}
+function hideLoader(overlay, parent) {
+  parent.setAttribute('aria-busy', 'false');
+  overlay.setAttribute('hidden', '');
+}
+
+showLoader(loaderEl, formEl);
+fetch(ajaxUrl, …)
+  .then(r =&gt; r.json())
+  .then(populate)
+  .finally(() =&gt; hideLoader(loaderEl, formEl));</pre>
+    </div>
+</section>
+
+<!-- NOTICE -->
+<section class="preview-component" id="cmp-notice">
+    <div class="preview-component-head">
+        <h3>Notice (persistent inline banner)</h3>
+        <code>.zui-notice</code>
+        <p>Persistent inline status banner — survives until the user dismisses it or the page reloads. Pair with <code>.zui-snackbar</code> (transient) when a 3 s toast isn't enough for the user to read & act on the message.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">All four variants</span>
+        <div class="preview-stage" style="padding:24px; background:#fff;">
+            <div class="zui-scope" style="display:block; min-height:0;">
+                <div style="display:flex; flex-direction:column; gap:14px;">
+
+                    <div class="zui-notice zui-notice--error" role="alert">
+                        <span class="zui-notice__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        </span>
+                        <div class="zui-notice__body">
+                            <strong class="zui-notice__title">License activation failed</strong>
+                            <p class="zui-notice__text">Cannot activate License. This license key is already active on another site.</p>
+                        </div>
+                        <button type="button" class="zui-notice__close" aria-label="Dismiss" onclick="this.closest('.zui-notice').setAttribute('hidden','')">&times;</button>
+                    </div>
+
+                    <div class="zui-notice zui-notice--warning" role="status">
+                        <span class="zui-notice__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </span>
+                        <div class="zui-notice__body">
+                            <strong class="zui-notice__title">License expires soon</strong>
+                            <p class="zui-notice__text">Your license expires in 7 days. Renew now to continue receiving automatic updates and premium support.</p>
+                        </div>
+                        <button type="button" class="zui-notice__close" aria-label="Dismiss" onclick="this.closest('.zui-notice').setAttribute('hidden','')">&times;</button>
+                    </div>
+
+                    <div class="zui-notice zui-notice--success" role="status">
+                        <span class="zui-notice__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </span>
+                        <div class="zui-notice__body">
+                            <p class="zui-notice__text">Database successfully synchronized. 0 carriers added, 3 updated, 0 deleted.</p>
+                        </div>
+                        <button type="button" class="zui-notice__close" aria-label="Dismiss" onclick="this.closest('.zui-notice').setAttribute('hidden','')">&times;</button>
+                    </div>
+
+                    <div class="zui-notice zui-notice--info" role="status">
+                        <span class="zui-notice__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        </span>
+                        <div class="zui-notice__body">
+                            <p class="zui-notice__text">CSV import runs nightly at 02:00. Last successful run: yesterday at 02:13.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-notice zui-notice--error" role="alert"&gt;
+  &lt;span class="zui-notice__icon"&gt;
+    &lt;svg&gt;&lt;!-- alert-circle --&gt;&lt;/svg&gt;
+  &lt;/span&gt;
+  &lt;div class="zui-notice__body"&gt;
+    &lt;strong class="zui-notice__title"&gt;Activation failed&lt;/strong&gt;
+    &lt;p class="zui-notice__text"&gt;
+      Cannot activate License. …
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;button type="button" class="zui-notice__close"
+          aria-label="Dismiss"&gt;&amp;times;&lt;/button&gt;
+&lt;/div&gt;</pre>
+        <span class="preview-code-label">JS — local dismiss</span>
+        <pre>// Simplest: hide the notice on close click.
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('.zui-notice__close');
+  if (btn) btn.closest('.zui-notice').setAttribute('hidden', '');
+});</pre>
     </div>
 </section>
 
