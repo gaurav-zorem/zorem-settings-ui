@@ -5257,7 +5257,7 @@ Per the structure above.
 ### Expected visual result
 
 - Flex row with `justify-content: space-between` and 16px gap, items wrap on narrow viewports
-- Bottom border (`--zui-divider`), 20px bottom padding
+- Bottom border (`--zui-border`), 20px bottom padding
 - Eyebrow: 11px uppercase letter-spacing bold primary-600 text + icon
 - Title: 22px extra-bold strong text
 - Sub: 12px muted

@@ -70,6 +70,11 @@
 	padding: 8px;
 }
 
+.zui-scope .zui-lic-plugin__logo .zui-icon {
+	width: 22px;
+	height: 22px;
+}
+
 .zui-scope .zui-lic-plugin__id {
 	min-width: 0;
 	flex: 1 1 auto;

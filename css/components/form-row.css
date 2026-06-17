@@ -50,6 +50,13 @@
 	color: inherit;
 	text-shadow: none;
 	cursor: default;
+	white-space: normal;
+}
+/* The `display: block !important` above would otherwise override the [hidden]
+   attribute (display:none), so JS-driven master-toggle visibility would fail
+   on rows with class="button". Re-assert hidden semantics. */
+.zui-scope .zui-card .zui-row.button[hidden] {
+	display: none !important;
 }
 
 /* ---- Row sub-elements ---- */

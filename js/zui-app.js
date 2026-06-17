@@ -400,7 +400,7 @@
 		/* ---------- 3-dot menu ---------- */
 		var menu = document.getElementById('ast-carriers-menu');
 		var menuBtn = document.getElementById('ast-carriers-menu-btn');
-		var menuList = menu ? menu.querySelector('.zui-set-carriers-menu__list') : null;
+		var menuList = menu ? menu.querySelector('.zui-menu__list') : null;
 		function closeMenu() {
 			if (menuList) { menuList.setAttribute('hidden', ''); }
 			if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); }
@@ -1252,12 +1252,12 @@
 		if (!root || root.dataset.csvInit) { return; }
 		root.dataset.csvInit = '1';
 
-		var tabs = root.querySelectorAll('.zui-set-csv-subtab');
+		var tabs = root.querySelectorAll('.zui-segmented__item');
 		var subs = root.querySelectorAll('.zui-set-csv-sub');
 
 		Array.prototype.forEach.call(tabs, function (btn) {
 			btn.addEventListener('click', function () {
-				var key = btn.getAttribute('data-csvtab');
+				var key = btn.getAttribute('data-csvtab');  // module-specific JS hook preserved
 				Array.prototype.forEach.call(tabs, function (b) {
 					var on = b === btn;
 					b.classList.toggle('is-active', on);

@@ -9,6 +9,22 @@ Versioning follows [SemVer](https://semver.org/):
 
 ---
 
+## [1.5.1] — 2026-06-17
+
+### Changed
+
+- `lic-page.css` — `.zui-lic-head` bottom border now uses `--zui-border` (`#e2e8f0`)
+  instead of `--zui-divider` (`#f1f5f9`). The divider token was nearly invisible on the
+  `--zui-bg` page background; the slightly darker border token gives the section
+  separator a visible (but still subtle) treatment.
+
+### Synced from AST PRO (drift fixes)
+
+- `js/zui-app.js` — carriers 3-dot menu now queries `.zui-menu__list` (was the legacy
+  `.zui-set-carriers-menu__list`), and the CSV-import sub-tabs query
+  `.zui-segmented__item` (was `.zui-set-csv-subtab`). Markup contracts already used the
+  new class names; the JS was lagging.
+
 ## [1.0.0] — 2026-06-08 (AST PRO rebase)
 
 Full rebase of the library against the AST PRO implementation. AST PRO is now

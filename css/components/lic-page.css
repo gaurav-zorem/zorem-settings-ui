@@ -25,7 +25,7 @@
 	gap: 16px;
 	flex-wrap: wrap;
 	padding-block-end: 20px;
-	border-block-end: 1px solid var(--zui-divider);
+	border-block-end: 1px solid var(--zui-border);
 }
 
 .zui-scope .zui-lic-eyebrow {
