@@ -14,7 +14,6 @@
        </span>
      </label>
 
-   Source: AST PRO ast-settings.css lines 815-871.
    ============================================================ */
 
 .zui-scope .zui-toggle {
@@ -79,7 +78,7 @@
 
 /* Disabled — when the input is :disabled, gray-out the track + thumb and
    show a not-allowed cursor so the user gets visual feedback that the
-   toggle is locked. Used by AST PRO when "Rename Completed" forces the
+   toggle is locked. Used when a parent setting forces the
    Shipped toggle to stay off (mutual exclusion). */
 .zui-scope .zui-toggle__input:disabled + .zui-toggle__track {
 	opacity: 0.55;

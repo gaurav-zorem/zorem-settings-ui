@@ -14,9 +14,8 @@
      </svg>
 
    The PHP/JS helper that emits these lives in the consumer plugin
-   (e.g. AST PRO `includes/settings/partials/icons.php`).
+   (included by the consumer plugin).
 
-   Source: AST PRO ast-settings.css lines 80-86 (byte-identical).
    ============================================================ */
 
 .zui-scope .zui-icon {

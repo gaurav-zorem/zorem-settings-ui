@@ -5,7 +5,6 @@
    is visible (use `hidden` attribute on the inactive ones —
    reset.css ensures `[hidden]` is honored).
 
-   Source: AST PRO — emitted by layout-app.php per top tab.
    ============================================================ */
 
 .zui-scope .zui-tab-panel {

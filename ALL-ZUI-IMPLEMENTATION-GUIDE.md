@@ -261,7 +261,7 @@ Note exactly:
 - All required nested elements with their classes
 - All optional modifiers
 - Any parent the component depends on (e.g. `.zui-card` for form rows)
-- Any JS hook the canonical contract expects (e.g. `data-modal-close`)
+- Any JS hook the canonical contract expects (e.g. `data-zui-modal-close`)
 
 ## Step 3 — Build canonical structure
 
@@ -284,7 +284,7 @@ Move into the new canonical structure:
 - The original `name=`, `id=`, `value=` attributes
 - The original JS hook classes (alongside the canonical class)
 - The original `<form>` wrappers, hidden inputs, nonces
-- Any data attributes (`data-modal-close`, `data-section`, etc.)
+- Any data attributes (`data-zui-modal-close`, `data-section`, etc.)
 - Any conditional PHP echoes / states
 
 ## Step 5 — Verify styling
@@ -312,6 +312,33 @@ Trigger every interaction:
 
 This section documents every component file present in
 `assets/zui/css/components/`. The components are organized by role.
+
+> ### ⚠ Phase 1 (production) vs. Phase 2 (deferred)
+>
+> Not every documented component is loaded by the default `css/zui.css`
+> aggregator. The aggregator only `@import`s **Phase 1** components — the
+> ones currently in use across consumer plugins. The following components
+> have full documentation but their CSS is **commented out in `css/zui.css`**
+> until a plugin actually needs them:
+>
+> | Component | Status | To enable |
+> |---|---|---|
+> | `.zui-badge` | Phase 2 | Uncomment `@import "components/badge.css"` in `css/zui.css` |
+> | `.zui-card-grid` | Phase 2 | Uncomment `@import "components/card-grid.css"` |
+> | `.zui-color-input` | Phase 2 | Uncomment `@import "components/color-input.css"` |
+> | `.zui-filter-bar` | Phase 2 | Uncomment `@import "components/filter-bar.css"` |
+> | `.zui-list-row` | Phase 2 | Uncomment `@import "components/list-row.css"` |
+> | `.zui-merge-tags` | Phase 2 | Uncomment `@import "components/merge-tags.css"` |
+> | `.zui-note` | Phase 2 | Uncomment `@import "components/note.css"` |
+> | `.zui-pagination` | Phase 2 | Uncomment `@import "components/pagination.css"` |
+> | `.zui-table` | Phase 2 | Uncomment `@import "components/table.css"` |
+> | `.zui-textarea` | Phase 2 | Uncomment `@import "components/textarea.css"` |
+>
+> Everything else (header, tabs, layout, sidebar, card, row, toggle, checkbox,
+> input, select, multi-select, radio cards, segmented, checkcard, buttons,
+> modal, slideout, upload, tipbox, tooltip, menu, actions, icon, snackbar,
+> loader, notice, sections, savebtn, scope, tokens, license family) is Phase 1
+> and works out of the box.
 
 For each component:
 
@@ -3164,11 +3191,9 @@ Array.prototype.forEach.call(tabs, function (btn) {
 
 ### Migration notes
 
-In AST PRO the CSV Import sub-tab originally lived as a module-owned
-`.ast-set-csv-subtabs` / `.ast-set-csv-subtab` block in `ast-settings.css`.
-Extracted to this shared primitive (2026-06-11). Any plugin adding an
-in-card view switcher should use `.zui-segmented` rather than introducing a
-parallel class set.
+This primitive was extracted from a consumer-plugin CSV-import sub-tab pattern.
+Any plugin adding an in-card view switcher should use `.zui-segmented` rather
+than introducing a parallel class set.
 
 ---
 
@@ -3288,7 +3313,7 @@ that composes with any variant.
 </button>
 
 <!-- Ghost -->
-<button type="button" class="zui-btn-ghost" data-modal-close>
+<button type="button" class="zui-btn-ghost" data-zui-modal-close>
   Cancel
 </button>
 
@@ -3404,7 +3429,7 @@ Centered dialog overlay with backdrop. Dialog has slot structure: head (title
 ```html
 <div class="zui-modal" id="my-modal" hidden>
 
-  <div class="zui-modal__backdrop" data-modal-close></div>
+  <div class="zui-modal__backdrop" data-zui-modal-close></div>
 
   <div class="zui-modal__dialog">
 
@@ -3413,7 +3438,7 @@ Centered dialog overlay with backdrop. Dialog has slot structure: head (title
         <h3 class="zui-modal__title">Title</h3>
         <p class="zui-modal__sub">Subtitle.</p>
       </div>
-      <button type="button" class="zui-modal__close" data-modal-close aria-label="Close">
+      <button type="button" class="zui-modal__close" data-zui-modal-close aria-label="Close">
         <svg class="zui-icon"><!-- x --></svg>
       </button>
     </div>
@@ -3424,7 +3449,7 @@ Centered dialog overlay with backdrop. Dialog has slot structure: head (title
 
     <div class="zui-modal__foot">
       <div class="zui-modal__actions">
-        <button type="button" class="zui-btn-ghost" data-modal-close>Cancel</button>
+        <button type="button" class="zui-btn-ghost" data-zui-modal-close>Cancel</button>
         <button type="submit" class="zui-btn-primary">Save</button>
       </div>
     </div>
@@ -3455,7 +3480,7 @@ Centered dialog overlay with backdrop. Dialog has slot structure: head (title
 - `.zui-modal__search` (search field strip at top of body)
 - `.zui-modal__search-icon`
 - `.zui-modal__loading` (loading state)
-- `data-modal-close` JS hook attribute on close triggers
+- `data-zui-modal-close` JS hook attribute on close triggers
 
 ### Variants
 
@@ -3496,7 +3521,7 @@ Backdrop + dialog (with head/body/foot inside dialog).
 - Skipping `__backdrop` — no dim overlay
 - Skipping `__dialog` — the modal renders fullscreen instead of as a centered card
 - Using inline `style="display:none"` instead of `hidden` attribute — works but inconsistent
-- Missing `data-modal-close` on backdrop or close button — clicks don't dismiss
+- Missing `data-zui-modal-close` on backdrop or close button — clicks don't dismiss
 
 ### Correct example
 
@@ -3516,7 +3541,7 @@ Backdrop + dialog (with head/body/foot inside dialog).
 
 Replace legacy modal markup (e.g. positioned absolute popup wrappers without
 backdrop) with the canonical `.zui-modal` structure. JS that toggles visibility
-should switch to setting/removing the `hidden` attribute. Add `data-modal-close`
+should switch to setting/removing the `hidden` attribute. Add `data-zui-modal-close`
 to backdrop + close button + Cancel button so a single JS handler can dismiss
 from any of those triggers.
 
@@ -4017,10 +4042,185 @@ document.addEventListener('click', function (e) {
 
 ### Migration notes
 
-In AST PRO the carrier toolbar kebab originally lived as a module-owned
-`.ast-set-carriers-menu*` block in `ast-settings.css`. Extracted to this
-shared primitive (2026-06-11). Any plugin adding a kebab / dropdown should
-use `.zui-menu` rather than introducing a parallel class set.
+This primitive was extracted from a consumer-plugin toolbar kebab pattern.
+Any plugin adding a kebab / dropdown should use `.zui-menu` rather than
+introducing a parallel class set.
+
+---
+
+## Actions Menu (`.zui-actions`)
+
+### Purpose
+
+Three-dot / kebab toggle button + dropdown menu pair. The lightweight cousin of
+`.zui-menu` — use it for **row-level / card-level action lists** (Edit /
+Duplicate / Delete) where the trigger is an icon button and the menu attaches
+directly to it. The library auto-wires open / close / outside-click via
+`data-zui-*` attributes; no plugin JS is needed.
+
+### Required Structure
+
+```html
+<div class="zui-actions">
+    <button class="zui-actions-toggle" aria-haspopup="true" aria-expanded="false">
+        <svg class="zui-icon"><!-- more-vertical --></svg>
+    </button>
+    <ul class="zui-actions-menu" hidden role="menu">
+        <li><a href="#" role="menuitem">Edit</a></li>
+        <li><a href="#" role="menuitem">Delete</a></li>
+    </ul>
+</div>
+```
+
+### Required classes
+
+- `.zui-actions` on the wrapper
+- `.zui-actions-toggle` on the trigger button
+- `.zui-actions-menu` on the dropdown `<ul>` (starts with the `hidden` attribute)
+
+### Variants / Modifiers
+
+None.
+
+### Parent requirements
+
+Anywhere inside `.zui-scope`. Common parents: `.zui-card__head`, `.zui-list-row`,
+table cell, toolbar end.
+
+### Child requirements
+
+- `<button class="zui-actions-toggle">` — typically wraps a single `.zui-icon`
+  (`more-vertical` is the convention).
+- `<ul class="zui-actions-menu" hidden>` — list of `<li>` with `<a>` or
+  `<button>` items.
+
+### Behaviour
+
+Auto-wired in `js/zui.js`. Click the toggle to flip the menu's `hidden`
+attribute and `aria-expanded` on the button. Clicking outside the actions
+wrapper or pressing ESC closes the menu. No CustomEvent is emitted — listen on
+the menu items themselves.
+
+### Expected visual result
+
+- Toggle: square 32×32 icon button, transparent background, hover = subtle
+  background
+- Menu: anchored to the toggle's right edge, white surface, 1 px border, 8 px
+  radius, shadow-sm
+- Items: 8×12 px padding, 13 px text, hover = `--zui-primary-50` background
+
+### Common mistakes
+
+- Forgetting `hidden` on the menu — it'll be visible on initial render
+- Putting the toggle outside `.zui-actions` — the wiring won't reach it
+- Reaching for `.zui-menu` for row actions — that primitive is for toolbar
+  filters; `.zui-actions` is the lighter version
+
+### Correct example
+
+(See Required Structure above.)
+
+---
+
+## Slideout (`.zui-slideout`)
+
+### Purpose
+
+Right-edge drawer that overlays the page from the side. Use for **contextual
+editors** where the surrounding page context should remain visible (Edit
+Carrier, Integration config, Sync results). The mechanical inverse of
+`.zui-modal`: modals interrupt, slideouts complement.
+
+### Required Structure
+
+```html
+<button data-zui-slideout-toggle="edit-carrier">Edit</button>
+
+<div class="zui-slideout" id="edit-carrier" hidden>
+    <div class="zui-slideout__backdrop" data-zui-slideout-close></div>
+    <div class="zui-slideout__panel" role="dialog" aria-modal="true"
+         aria-labelledby="edit-carrier-title">
+        <header class="zui-slideout__header">
+            <h3 class="zui-slideout__title" id="edit-carrier-title">Edit Carrier</h3>
+            <button class="zui-slideout__close" data-zui-slideout-close
+                    aria-label="Close">
+                <svg class="zui-icon"><!-- x --></svg>
+            </button>
+        </header>
+        <div class="zui-slideout__body">
+            <!-- form / content -->
+        </div>
+        <footer class="zui-slideout__footer">
+            <button class="zui-btn zui-btn--ghost"
+                    data-zui-slideout-close>Cancel</button>
+            <button class="zui-btn zui-btn--primary" type="submit">Save</button>
+        </footer>
+    </div>
+</div>
+```
+
+### Required classes
+
+- `.zui-slideout` (block, starts with `hidden` attribute + unique `id`)
+- `.zui-slideout__backdrop` (clickable to close)
+- `.zui-slideout__panel` (the actual drawer)
+- `.zui-slideout__header` + `.zui-slideout__title` + `.zui-slideout__close`
+- `.zui-slideout__body`
+- `.zui-slideout__footer` (optional — for actions row)
+
+### Variants / Modifiers
+
+None in v1.5.x. Width is fixed at 480 px (responsive: 100 % below 600 px).
+
+### Data attributes (wiring)
+
+| Attribute | Where | What it does |
+|---|---|---|
+| `data-zui-slideout-toggle="<id>"` | trigger button | Opens the slideout with that `id` |
+| `data-zui-slideout-close` | inside the slideout (no value) | Closes the parent slideout |
+
+### Parent requirements
+
+Place the slideout markup near the bottom of `.zui-scope` (it's a fixed-position
+overlay, position in the DOM doesn't affect placement, but late-in-document
+keeps tab order sensible).
+
+### Child requirements
+
+`__header` + `__body` are required. `__footer` is optional.
+
+### Programmatic API
+
+```js
+ZUI.slideout.open('edit-carrier');
+ZUI.slideout.close('edit-carrier');
+```
+
+### Expected visual result
+
+- Right-anchored panel slides in over 220 ms
+- Backdrop: black at 30 % opacity, fades in over the same duration
+- Panel: white surface, 480 px wide, full viewport height, subtle left shadow
+- Header: 60 px tall with bottom border, title 16 px bold, close icon 14×14
+- Body: flex-grow with internal scroll if content exceeds viewport
+- Footer (optional): right-aligned action buttons, top border separator
+
+### Custom events
+
+- `zui:slideoutopen` fires on the slideout element after open
+- `zui:slideoutclose` fires on the slideout element after close
+
+### Common mistakes
+
+- Forgetting `hidden` on the slideout root — it renders open on page load
+- Multiple slideouts sharing the same `id` — only the first will open
+- Forgetting `data-zui-slideout-close` on the backdrop — users can't dismiss
+  by clicking outside
+- Using `.zui-modal` markup for a side-drawer — they're separate components
+
+### Correct example
+
+(See Required Structure above.)
 
 ---
 
@@ -4278,6 +4478,56 @@ SVG geometry.
 ```html
 <i class="dashicons dashicons-yes"></i>  <!-- dashicons is OK as a fallback but not .zui-icon -->
 ```
+
+### PHP helper — `zui_icon( $name )` / `zui_get_icon( $name )`
+
+The library ships an inline-SVG icon resolver at `assets/zui/icons.php` so consumer
+plugins don't have to copy-paste raw SVG markup. Include the file once during your
+plugin bootstrap (typically inside an `admin_init` hook or at the top of any view
+that renders icons):
+
+```php
+require_once plugin_dir_path( __FILE__ ) . 'assets/zui/icons.php';
+```
+
+Then anywhere in your markup:
+
+```php
+<button class="zui-btn zui-btn--primary">
+    <?php zui_icon( 'upload' ); ?>
+    <span><?php esc_html_e( 'Upload', 'your-plugin' ); ?></span>
+</button>
+```
+
+Both helpers exist and behave identically; pick by usage:
+
+| Function | Behaviour | When to use |
+|---|---|---|
+| `zui_icon( $name )` | **Echoes** the SVG immediately | Inside view templates (most common) |
+| `zui_get_icon( $name )` | **Returns** the SVG as a string | When you need to assign / concatenate / cache the markup |
+
+If a name doesn't exist, the resolver falls back to the `sliders` icon (so a typo
+never produces a hard error or a blank space).
+
+### Available icon names (v1.5.1 — 42 icons)
+
+All icons are Lucide-style strokes, 24×24 viewBox, stroke-width 2, rounded caps.
+Pass any of these names to `zui_icon()`:
+
+| Group | Names |
+|---|---|
+| Navigation | `menu`, `x`, `arrow-left`, `arrow-right`, `chevron-down`, `external-link` |
+| Status | `check`, `check-circle`, `alert-circle`, `info`, `help-circle` |
+| Actions | `plus`, `edit`, `search`, `download`, `upload`, `refresh-cw`, `more-vertical`, `settings` |
+| Communication | `bell`, `mail`, `message-square`, `phone` |
+| Commerce / fulfilment | `package`, `truck`, `store`, `credit-card`, `globe` |
+| Data / layout | `database`, `server`, `app-window`, `layers`, `clipboard-list`, `sliders`, `sliders-horizontal` |
+| Decorative | `eye`, `star`, `sparkles`, `zap`, `shield-check`, `book`, `book-open` |
+
+To add a new icon: append a `'name' => '<path .../>'` row inside the `$paths` array
+in `assets/zui/icons.php`. Bump the library version (it's an additive change — patch
+bump unless you ship breaking renames). All consumer plugins pick it up on next
+sync.
 
 ### Migration notes
 
@@ -4748,12 +4998,10 @@ jQuery.post(ajaxurl, form.serialize(), function () {
 ### Migration notes
 
 Replace plugin-specific toast / notice mechanisms with `ZUI.snackbar()`.
-In AST PRO the legacy jQuery plugin `$.fn.ast_snackbar` delegates to
-`ZUI.snackbar()` when `window.ZUI` is available, so all 12 existing
-callsites automatically inherit the new glass-pill design with zero
-rename churn. The legacy `.ast-snackbar-logs` / `.snackbar-log` markup
-in `admin.css` remains as a safety fallback for screens that don't load
-the library (e.g. the license page). New code should call
+A consumer plugin that already ships its own jQuery snackbar helper can keep
+the old helper as a thin shim that delegates to `ZUI.snackbar()` when
+`window.ZUI` is available — that way existing callsites pick up the new
+glass-pill design with zero rename churn. New code should call
 `ZUI.snackbar()` directly.
 
 ---
@@ -4887,11 +5135,10 @@ fetch(ajaxUrl, …)
 
 ### Migration notes
 
-A brand-new primitive (no `.ast-set-*` predecessor). In AST PRO the
-integration "Edit Integration" modal now uses it to mask the body while
-the `ast_integration_details` AJAX populates the toggle states. Any
-plugin loading data into a panel/modal/section asynchronously should
-adopt this primitive instead of inventing its own loader.
+A new primitive with no plugin-side predecessor. Use it to mask any panel /
+modal / section body while an async fetch populates its contents. Any plugin
+loading data into a region asynchronously should adopt this primitive
+instead of inventing its own loader.
 
 ---
 
@@ -5016,10 +5263,10 @@ plugins decide whether dismiss is:
 
 ### Migration notes
 
-A brand-new primitive (no `.ast-set-*` predecessor). In AST PRO the
-license-activation redirect flow now uses it to render the actual
-server error reason persistently inside the License tab when activation
-fails — paired with a red snackbar toast (8 s) for immediate attention.
+A new primitive with no plugin-side predecessor. Use it to render persistent
+inline notices alongside transient snackbar toasts — typical pattern: red
+snackbar (8 s) for immediate attention + this notice for the durable copy of
+the error reason inside the page body.
 On success the page reloads after 1.5 s (snackbar visible); on error,
 the page does NOT auto-reload — the notice + cleaned URL let the user
 retry without losing context.
@@ -5101,6 +5348,349 @@ Chip text.
 Replace existing template-token chip patterns with `.zui-merge-tags` + chips.
 Bind click on `.zui-merge-tag` to insert the tag text into the related
 textarea at cursor position.
+
+---
+
+# APP-LEVEL WIRING & DATA ATTRIBUTES
+
+Every interactive behaviour ZUI ships is wired automatically by `js/zui.js` and
+`js/zui-app.js` when those scripts run. Consumer plugins do **not** need to write
+event handlers — they only need to emit the right markup with the right
+`data-zui-*` attributes. The wiring is idempotent: each component is initialised
+at most once, even if `js/zui.js` is loaded multiple times.
+
+> **Phase status:** This entire reference is **Phase 1 (production)**. Every
+> attribute below ships in the canonical `js/zui.js` and is safe to rely on.
+
+## Tab switching — `data-zui-tab`
+
+```html
+<nav class="zui-tabs">
+    <a class="zui-tabs__item is-active" href="#"
+       data-zui-tab="general">General</a>
+    <a class="zui-tabs__item" href="#"
+       data-zui-tab="advanced">Advanced</a>
+</nav>
+
+<div class="zui-tab-panel" data-zui-tab-panel="general">…</div>
+<div class="zui-tab-panel" data-zui-tab-panel="advanced" hidden>…</div>
+```
+
+- Click a `.zui-tabs__item[data-zui-tab=X]` → show the panel where
+  `data-zui-tab-panel=X`, hide every other panel in the same `.zui-tabs` group.
+- Emits `zui:tabswapped` on `document` with `detail = { tab: 'X' }` so plugin
+  scripts can re-initialise per-tab widgets (DataTables column adjust, etc.).
+
+## Section switching inside a sidebar — `data-zui-section`
+
+```html
+<a class="zui-sidebar__item" href="#" data-zui-section="general">General</a>
+<a class="zui-sidebar__item" href="#" data-zui-section="emails">Emails</a>
+
+<section class="zui-section" data-zui-section-panel="general">…</section>
+<section class="zui-section" data-zui-section-panel="emails" hidden>…</section>
+```
+
+Identical mechanics to tab switching but scoped to a sidebar. Same `is-active`
+toggle on the trigger, same `hidden` attribute on the inactive panels.
+
+## Sidebar drawer — `data-zui-drawer-toggle`
+
+```html
+<button data-zui-drawer-toggle aria-label="Open menu"><svg …></svg></button>
+<aside class="zui-sidebar">…</aside>
+```
+
+Clicking the toggle adds `.zui-sidebar-open` to `<body>`. The overlay
+`.zui-sidebar__overlay` and the close button `.zui-sidebar__close` remove it.
+ESC also closes. Only fires below 1100 px (above that the sidebar is permanently
+visible).
+
+## Modal — `data-zui-modal-toggle` / `data-zui-modal-close`
+
+```html
+<button data-zui-modal-toggle="confirm-delete">Delete…</button>
+
+<div class="zui-modal" id="confirm-delete" hidden>
+    <div class="zui-modal__backdrop" data-zui-modal-close></div>
+    <div class="zui-modal__panel">
+        <button class="zui-modal__close" data-zui-modal-close>×</button>
+        …
+    </div>
+</div>
+```
+
+- `data-zui-modal-toggle="<id>"` opens the modal with that `id`. Removes
+  `hidden` and adds `.is-open`. Locks `<body>` scroll.
+- `data-zui-modal-close` (anywhere inside the modal, **no value**) closes it.
+  Use it on the backdrop and on the explicit close button.
+- ESC closes the topmost open modal.
+
+## Slideout (side drawer) — `data-zui-slideout-toggle` / `data-zui-slideout-close`
+
+Mechanically identical to Modal — same attribute pattern, same auto-wiring —
+but renders as a right-edge drawer instead of a centred dialog. Use for
+contextual settings (carrier edit, integration config) where the page context
+should stay visible.
+
+```html
+<button data-zui-slideout-toggle="edit-carrier">Edit</button>
+
+<div class="zui-slideout" id="edit-carrier" hidden>
+    <div class="zui-slideout__backdrop" data-zui-slideout-close></div>
+    <div class="zui-slideout__panel">
+        <header class="zui-slideout__header">
+            <h3 class="zui-slideout__title">Edit Carrier</h3>
+            <button class="zui-slideout__close" data-zui-slideout-close>×</button>
+        </header>
+        <div class="zui-slideout__body">…</div>
+    </div>
+</div>
+```
+
+Programmatic API: `ZUI.slideout.open('edit-carrier')` /
+`ZUI.slideout.close('edit-carrier')`.
+
+## File dropzone — `data-zui-dropzone`
+
+```html
+<div class="zui-upload" data-zui-dropzone>
+    <input type="file" name="csv" accept=".csv">
+    <p>Drag &amp; drop a CSV here, or click to choose</p>
+</div>
+```
+
+- During drag-over, `.is-dragover` is added to the dropzone (style this with a
+  highlighted border / background — the library does **not** provide a default).
+- On drop, the dropped `FileList` is assigned to the **first** descendant
+  `<input type="file">`, then a `change` event is fired on it so any plugin JS
+  listening to the input still runs.
+- Click anywhere on the dropzone delegates to the file input.
+
+## Auto-submit filter form — `data-zui-filter-form`
+
+```html
+<form class="zui-filter-bar" data-zui-filter-form action="" method="get">
+    <input class="zui-input" name="search" placeholder="Search…">
+    <select class="zui-select" name="status">…</select>
+</form>
+```
+
+Any change on a control inside the form triggers `form.submit()` after a
+**250 ms debounce** (so typing in the search box doesn't fire a request per
+keystroke). The plugin server still owns the response — the library only handles
+the trigger.
+
+## Sortable table — `data-zui-sort` / `data-zui-sort-dir`
+
+```html
+<table class="zui-table">
+    <thead>
+        <tr>
+            <th class="zui-sortable" data-zui-sort="order_date" data-zui-sort-dir="desc">
+                Date
+            </th>
+            <th class="zui-sortable" data-zui-sort="order_id">Order #</th>
+            <th>Status</th>  <!-- no data-zui-sort = not sortable -->
+        </tr>
+    </thead>
+    …
+</table>
+```
+
+- Click on any `.zui-sortable` `<th>` toggles `data-zui-sort-dir` between
+  `asc` and `desc` (defaults to `asc` if unset).
+- Other `<th>` in the same table get `data-zui-sort-dir` cleared.
+- Emits `zui:sort` on the `<table>` with
+  `detail = { column: 'order_date', dir: 'asc' }`. The plugin owns the actual
+  re-sort — typically a re-query AJAX, or `DataTable.order()` if using DataTables.
+
+## Kebab / actions menu — `.zui-actions` + `.zui-actions-toggle`
+
+```html
+<div class="zui-actions">
+    <button class="zui-actions-toggle" aria-haspopup="true" aria-expanded="false">
+        <svg class="zui-icon"><!-- more-vertical --></svg>
+    </button>
+    <ul class="zui-actions-menu" hidden role="menu">
+        <li><a href="#" role="menuitem">Edit</a></li>
+        <li><a href="#" role="menuitem">Duplicate</a></li>
+        <li><a href="#" role="menuitem">Delete</a></li>
+    </ul>
+</div>
+```
+
+Click the toggle → unhides `.zui-actions-menu` and flips `aria-expanded`.
+Outside-click / ESC closes. Use for row actions, card actions, anywhere a
+three-dot menu is needed.
+
+## Custom events emitted by the library
+
+| Event | Target | When | `event.detail` |
+|---|---|---|---|
+| `zui:tabswapped` | `document` | After a `data-zui-tab` click swaps panels | `{ tab: <slug> }` |
+| `zui:sort` | the `<table>` | After a `.zui-sortable` click | `{ column, dir }` |
+| `zui:modalopen` | the modal element | After a modal opens | `{}` |
+| `zui:modalclose` | the modal element | After a modal closes | `{}` |
+| `zui:slideoutopen` | the slideout element | After a slideout opens | `{}` |
+| `zui:slideoutclose` | the slideout element | After a slideout closes | `{}` |
+
+Listen with `document.addEventListener('zui:tabswapped', fn)` (bubbling) for
+broad hooks, or scope to a specific element where useful.
+
+---
+
+# PLUGIN CHROME REGISTRY
+
+Two library-level PHP registries let every Zorem consumer plugin render the
+same header brand cluster and the same License-tab ecosystem grid without
+duplicating the data. A new plugin joining the family adds one entry per
+registry; its `header.php` and `license.php` then read from the registry
+rather than hardcoding the chrome inline.
+
+Both registries are pure PHP — no markup, no CSS, no enqueue. Include the
+file once per request and call the resolver.
+
+## Brand registry — `zui_get_plugin_brand( $slug )`
+
+### Purpose
+
+Returns the chrome brand info for a plugin: the three-letter name shown in
+the header, the small "PRO" pill, the tagline after it, and the icon +
+colors painted on the `.zui-brand__emblem` tile.
+
+### File
+
+`brand.php` (library root). Include with
+`require_once <plugin>/assets/zui/brand.php;`.
+
+### Signature
+
+```php
+zui_get_plugin_brand( string $slug ): array|null
+```
+
+`$slug` is the plugin's main-file basename — what
+`plugin_basename( $main_file )` returns (e.g. `'my-plugin/my-plugin.php'`).
+
+### Returned array keys
+
+| Key            | Type   | Meaning                                                 |
+| -------------- | ------ | ------------------------------------------------------- |
+| `name`         | string | 3-letter acronym for `.zui-brand__name`                 |
+| `badge`        | string | Pill label for `.zui-brand__badge` (usually `'PRO'`)    |
+| `tagline`      | string | One-line description for `.zui-brand__tagline`          |
+| `icon`         | string | `zui_icon()` key rendered inside the emblem            |
+| `emblem_bg`    | string | Hex value piped into `--zui-brand-emblem-bg` CSS var    |
+| `emblem_color` | string | Hex value piped into `--zui-brand-emblem-color` CSS var |
+
+Returns **`null`** when the slug isn't registered. The consumer must check
+this and fall back to a hardcoded brand (see "Consumer call pattern" below).
+
+### Registering a new plugin
+
+Edit `brand.php` and add an entry keyed by the new plugin's basename. No
+consumer-side code change needed — the next request picks it up.
+
+### Consumer call pattern (header.php)
+
+```php
+require_once <plugin>/assets/zui/brand.php;
+$brand = zui_get_plugin_brand( plugin_basename( $main_file ) );
+if ( ! is_array( $brand ) ) {
+    $brand = array(
+        'name'         => 'XYZ',
+        'badge'        => 'PRO',
+        'tagline'      => __( 'My Plugin', 'my-textdomain' ),
+        'icon'         => 'package',
+        'emblem_bg'    => '#DBEAFE',
+        'emblem_color' => '#2563EB',
+    );
+}
+$emblem_style = sprintf(
+    '--zui-brand-emblem-bg:%s;--zui-brand-emblem-color:%s;',
+    $brand['emblem_bg'],
+    $brand['emblem_color']
+);
+?>
+<div class="zui-brand">
+    <span class="zui-brand__emblem" aria-hidden="true" style="<?php echo esc_attr( $emblem_style ); ?>">
+        <?php zui_icon( $brand['icon'] ); ?>
+    </span>
+    <span class="zui-brand__name"><?php echo esc_html( $brand['name'] ); ?></span>
+    <span class="zui-brand__badge"><?php echo esc_html( $brand['badge'] ); ?></span>
+    <span class="zui-brand__tagline"><?php echo esc_html( $brand['tagline'] ); ?></span>
+</div>
+```
+
+The `--zui-brand-emblem-*` CSS variables are documented in
+`css/components/header.css` and have sensible blue-tile defaults if the
+inline style is omitted.
+
+## Ecosystem registry — `zui_get_ecosystem_plugins( $current_slug = '' )`
+
+### Purpose
+
+Returns the ordered list of Zorem companion plugins displayed in the
+ecosystem grid on every License tab. Same six entries everywhere; the
+caller's own entry is auto-hidden so a plugin never advertises itself.
+
+### File
+
+`eco-plugins.php` (library root). Include with
+`require_once <plugin>/assets/zui/eco-plugins.php;`.
+
+### Signature
+
+```php
+zui_get_ecosystem_plugins( string $current_slug = '' ): array
+```
+
+`$current_slug` is the calling plugin's basename. Pass `''` (or omit) to
+get the unfiltered list. If `$current_slug` matches a registered plugin's
+key, that entry is removed and `array_values()` is applied so the result
+is always a clean numerically-indexed list.
+
+### Returned array shape
+
+Each entry has these keys:
+
+| Key      | Type   | Meaning                                              |
+| -------- | ------ | ---------------------------------------------------- |
+| `name`   | string | Human-readable plugin name                           |
+| `slug`   | string | Plugin basename used by `is_plugin_active()`         |
+| `icon`   | string | Fallback `zui_icon()` key (used when `logo` is empty)|
+| `logo`   | string | **Absolute URL** to a PNG (resolved by the library)  |
+| `accent` | string | Hex color used for the logo tile foreground          |
+| `tint`   | string | Hex color used for the logo tile background          |
+| `desc`   | string | One-paragraph description                            |
+| `url`    | string | Get-Extension target                                 |
+| `badge`  | string | Optional pill label (e.g. `"Recommended"`)           |
+| `stat`   | string | Footer micro-copy ("15k+ active stores")             |
+
+### Logo resolution
+
+The `logo` value comes back as a fully-qualified URL pointing at
+`<library>/images/eco/<file>.png`. Consumers should NOT prepend their own
+asset path — they `<img src>` it directly.
+
+### Consumer call pattern (license.php)
+
+```php
+require_once <plugin>/assets/zui/eco-plugins.php;
+$eco_plugins = zui_get_ecosystem_plugins( plugin_basename( $main_file ) );
+
+foreach ( $eco_plugins as $eco_p ) {
+    $is_active = is_plugin_active( $eco_p['slug'] );
+    // …render .zui-card.zui-lic-plugin… (see License Plugin Card docs below)
+}
+```
+
+### Adding a new ecosystem plugin
+
+Edit `eco-plugins.php`, append a new entry keyed by the new plugin's
+basename, and (if it has a PNG logo) drop the image into
+`<library>/images/eco/`. The grid picks it up on the next request.
 
 ---
 
@@ -6092,7 +6682,7 @@ For every page built with ZUI, verify all of these:
 - [ ] Selects use `.zui-select-wrap` outer + `.zui-select` + `.zui-select-chevron`
 - [ ] Radio cards use `<label class="zui-radio-card">` per card with `__input` + `__body` (containing `__label` + `__desc`)
 - [ ] Modals use full `.zui-modal` structure with `__backdrop` + `__dialog` (containing `__head` + `__body` + `__foot`)
-- [ ] Modal close triggers have `data-modal-close`
+- [ ] Modal close triggers have `data-zui-modal-close`
 - [ ] Modal visibility toggles via the `hidden` HTML attribute
 - [ ] Buttons carry exactly one of `.zui-btn-primary` / `.zui-btn-secondary` / `.zui-btn-ghost`
 - [ ] Tooltips use `<span class="zui-tooltip" tabindex="0" role="img" aria-label="…">` with SVG icon + bubble + arrow
@@ -6209,7 +6799,7 @@ Reusable checklist for migrating any plugin to ZUI.
 
 - [ ] Each modal uses full `.zui-modal` structure: backdrop + dialog + head + body + foot
 - [ ] Hidden by default via `hidden` attribute
-- [ ] Add `data-modal-close` on backdrop, close button, Cancel button
+- [ ] Add `data-zui-modal-close` on backdrop, close button, Cancel button
 - [ ] Modal fields use `.zui-field` (not `.zui-row`)
 - [ ] Upload fields use `.zui-upload`
 - [ ] Selection cards inside modals use `.zui-checkcard`

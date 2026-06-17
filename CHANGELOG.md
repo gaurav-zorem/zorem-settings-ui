@@ -9,6 +9,92 @@ Versioning follows [SemVer](https://semver.org/):
 
 ---
 
+## [1.6.0] — 2026-06-17 (plugin chrome registry)
+
+New library-level registries so the per-plugin chrome (header brand + License
+ecosystem grid) is sourced from a single place across every Zorem consumer
+plugin. No CSS / JS / markup changes; purely additive PHP APIs.
+
+### New APIs
+
+- **`zui_get_plugin_brand( $slug )`** — returns the header brand cluster
+  (`name` / `badge` / `tagline` / `icon` / `emblem_bg` / `emblem_color`)
+  for the given plugin basename. Returns `null` for unknown slugs so
+  consumers can fall back. Registered plugins: AST PRO, ALP, CBR, CEV,
+  SMS, SRE. New file: `brand.php`.
+- **`zui_get_ecosystem_plugins( $current_slug = '' )`** — returns the
+  6-plugin list rendered in every License-tab ecosystem grid. Logo paths
+  are pre-resolved to absolute URLs under the library's `images/eco/`
+  folder. Passing the caller's basename auto-hides its own entry so a
+  plugin never advertises itself. New file: `eco-plugins.php`.
+
+### New assets
+
+- `images/eco/trackship.png` — TrackShip ecosystem-card logo, previously
+  shipped by AST PRO. Now owned by the library.
+
+### Consumer migration
+
+A consumer plugin that previously hardcoded its brand markup or its
+`$zui_ecosystem_plugins` array should:
+
+1. `require_once <plugin>/assets/zui/brand.php;` and use
+   `zui_get_plugin_brand( plugin_basename( $main_file ) )`.
+2. `require_once <plugin>/assets/zui/eco-plugins.php;` and use
+   `zui_get_ecosystem_plugins( plugin_basename( $main_file ) )`.
+
+Brand fallback is mandatory at the call site (use `is_array()`) so an
+unregistered plugin still renders.
+
+---
+
+## [1.5.2] — 2026-06-17 (documentation completeness pass)
+
+No CSS / JS / markup changes — this release **only updates the two doc files**
+so consumer-plugin developers have full coverage of what's already shipping.
+Safe to skip the sync to existing plugins; pull only if you want the new docs.
+
+### Implementation guide (`ALL-ZUI-IMPLEMENTATION-GUIDE.md`)
+
+- **Fixed critical typo:** `data-modal-close` → `data-zui-modal-close` (11
+  occurrences across the modal docs). Code copied from the previous version
+  would silently fail to close modals.
+- **Added App-Level Wiring & Data Attributes** master section covering every
+  `data-zui-*` attribute the library auto-wires: tab / section / drawer /
+  modal / slideout / dropzone / filter-form / sort. Each with a copy-pasteable
+  HTML snippet and a list of CustomEvents emitted.
+- **Added Phase 1 vs. Phase 2 callout** at the top of the Component Reference
+  table — clarifies which components ship enabled in `css/zui.css` and which
+  10 components are documented but their `@import` is commented out until a
+  consumer plugin opts in (badge, card-grid, color-input, filter-bar, list-row,
+  merge-tags, note, pagination, table, textarea).
+- **Added full `.zui-actions` component spec** (kebab row-actions menu —
+  toggle + dropdown, auto-wired by `js/zui.js`). Was previously shipping
+  without any doc coverage.
+- **Added full `.zui-slideout` component spec** (right-edge side drawer —
+  the contextual counterpart to `.zui-modal`). Documents the
+  `data-zui-slideout-toggle` / `data-zui-slideout-close` wiring and the
+  `ZUI.slideout.open()` / `.close()` programmatic API.
+- **Updated icon section** with `zui_icon( $name )` / `zui_get_icon( $name )`
+  PHP helper docs, all 42 available icon names grouped by intent, fallback
+  behaviour (unknown name → `sliders`), and how to add a new icon.
+
+### Preview HTML (`ZUI-COMPONENTS-PREVIEW.html`)
+
+- **New `#cmp-actions` tile** — live preview of the kebab menu with HTML snippet.
+- **New `#cmp-slideout` tile** — static slideout panel rendered statically so
+  developers can see the chrome without opening it; full HTML + wiring snippet
+  including the programmatic API.
+- **New visual icon grid** — all 42 icons rendered as a hover-titled grid with
+  the name label below each tile, plus a PHP-helper code panel.
+- **Expanded `#cmp-wire-attrs` reference** — added modal, slideout, dropzone,
+  filter-form, and sortable-table attributes (was previously tab/section/drawer
+  only). Each with a one-line behaviour summary + emitted events.
+- **Sidebar TOC entries** for the two new component tiles.
+- Footer version bumped to 1.5.2.
+
+---
+
 ## [1.5.1] — 2026-06-17
 
 ### Changed

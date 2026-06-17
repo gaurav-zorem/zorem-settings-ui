@@ -1,16 +1,8 @@
 /* ============================================================
    Zorem UI — Design tokens
    ============================================================
-   EXTRACTED FROM: ast-pro/assets/css/ast-settings.css lines 12-44
-                   (the `.ast-settings-app { … }` :scope block)
-
-   Token values audited against:
-     ast-pro/assets/css/ast-settings.css        (25 vars — initial source)
-     ast-fulfillment-manager-settings (React)   (Google Studio reference)
-
-   Rename applied: --ast-*  →  --zui-*
-   Values: byte-identical to AST PRO source where they overlapped;
-   missing shades + mono font token added from the React reference.
+   Single source of truth for color, spacing, radius, shadow,
+   typography and z-index across every Zorem consumer plugin.
 
    Tokens live only on `.zui-scope`. They do not leak to the rest
    of wp-admin. Override any token in a more specific scope to
@@ -19,8 +11,7 @@
        .my-plugin-page.zui-scope { --zui-primary: #c00; }
    ============================================================ */
 
-/* Google Fonts — Inter (sans) + JetBrains Mono (mono) — same exact
-   weights as the AST Fulfillment Manager React reference uses. */
+/* Google Fonts — Inter (sans) + JetBrains Mono (mono). */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 .zui-scope {

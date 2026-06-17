@@ -2,14 +2,14 @@
    Zorem UI — Color Input
    ------------------------------------------------------------
    Color dot swatch + hex text input combo. Used in the Order
-   Statuses row (AST PRO, ALP) where each status has a custom
+   Statuses row where each status has a custom
    colour token shown as a dot before the hex value.
 
    The dot is a div with `--zui-c` set to the hex; the hex
    field is a normal .zui-input. Optionally, a native
    <input type=color> can sit on top of the dot for picking.
 
-   Phase: 1 (moved up from Phase 2 — used in AST PRO + ALP)
+   Phase: 1 (moved up from Phase 2)
    ============================================================ */
 
 .zui-scope .zui-color-input {

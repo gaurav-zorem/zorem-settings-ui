@@ -40,7 +40,6 @@
    - Toggle `hidden` on `.zui-menu__list` to open/close.
    - Sync `aria-expanded` on `.zui-menu__btn`.
 
-   Source: AST PRO ast-settings.css lines 750-822
    (.ast-set-carriers-menu* → .zui-menu*).
    ============================================================ */
 

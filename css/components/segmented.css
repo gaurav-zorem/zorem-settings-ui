@@ -35,7 +35,6 @@
    - Active item carries `.is-active` and `aria-selected="true"`.
    - All other items carry `aria-selected="false"`.
 
-   Source: AST PRO ast-settings.css lines 1521-1533
    (.ast-set-csv-subtabs / .ast-set-csv-subtab → .zui-segmented*).
    ============================================================ */
 

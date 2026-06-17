@@ -1,10 +1,8 @@
 /*!
- * Zorem UI — Aggregator (v1.0.0)
+ * Zorem UI — Aggregator
  * -----------------------------------------------------------------
- * Single source of truth: AST PRO ast-settings.css (Jun 2026).
- * Every component file has been extracted from AST PRO and translated:
- *   .ast-settings-app  →  .zui-scope
- *   --ast-*            →  --zui-*
+ * Single source of truth for the Zorem plugin family's admin UI.
+ * Consumer plugins enqueue this file (or pick & choose components).
  *
  * Load order matters (cascade) — keep this order intact.
  */

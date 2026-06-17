@@ -6,7 +6,6 @@
    variant. Module classes (e.g. `.ast-set-carrier-card`) compose
    on top of `.zui-card` to add per-context layout/state.
 
-   Source: AST PRO ast-settings.css lines 689-711.
    ============================================================ */
 
 .zui-scope .zui-card {

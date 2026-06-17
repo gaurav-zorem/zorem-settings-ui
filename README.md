@@ -44,7 +44,7 @@ All of this lives as CSS custom properties in `css/tokens.css`. Themes
 override per-plugin by writing more specific scopes:
 
 ```css
-.ast-pro-page.zui-scope {
+.my-plugin-page.zui-scope {
     --zui-accent: #2563eb;
 }
 ```
@@ -197,7 +197,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
     wp_enqueue_script( 'zui', $url . 'js/zui.js',   array(), $ver, true );
 
     // Plugin-specific assets continue to enqueue as normal.
-    wp_enqueue_style ( 'ast-pro', plugins_url( 'assets/css/ast-pro.css', AST_PRO_FILE ), array( 'zui' ) );
+    wp_enqueue_style ( 'my-plugin', plugins_url( 'assets/css/my-plugin.css', MY_PLUGIN_FILE ), array( 'zui' ) );
 } );
 ```
 
@@ -858,7 +858,8 @@ fills in the plugin-specific copy.
 1. ✅ Spec written (this file)
 2. ✅ Skeleton files created (34 Phase 1 files) — VERSION 0.1.0
 3. ⏳ Author component CSS one-by-one — start with tokens (✅ done), then layout, then forms
-4. ⏳ Test mount in AST PRO admin (most coverage) behind a `ZUI_ENABLED` flag
-5. ⏳ Sync into other 5 plugins once stable
+4. ⏳ Test mount in a consumer plugin's admin (start with whichever has the
+   broadest component coverage) behind a `ZUI_ENABLED` flag
+5. ⏳ Sync into the other consumer plugins once stable
 6. ⏳ Iterate: bump VERSION on every change, sync to all plugins
 7. ⏳ Add Phase 2 components as their consuming plugins get styled

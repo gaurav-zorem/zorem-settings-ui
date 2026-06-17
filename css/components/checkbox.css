@@ -2,7 +2,7 @@
    Zorem UI — Checkbox (single)
    ------------------------------------------------------------
    Structural primitive for a single checkbox field. Currently
-   AST PRO uses this as a label-wrap pattern (mirroring `.zui-toggle`).
+   Used as a label-wrap pattern (mirroring `.zui-toggle`).
    No own CSS rules — relies on browser-default checkbox + the
    row wrapper for spacing.
 
@@ -13,8 +13,6 @@
        <span class="zui-checkbox__box"></span>
      </label>
 
-   Source: AST PRO renderer.php emit + ast-settings.css (no own rules).
-   Future: when a checked-state visual emerges in AST PRO, add it here.
    ============================================================ */
 
 /* ---- Label wrap ---- */

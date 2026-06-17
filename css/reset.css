@@ -3,9 +3,6 @@
    ------------------------------------------------------------
    Applies only inside `.zui-scope`. Nothing leaks into the
    rest of wp-admin.
-
-   Source: AST PRO `ast-settings.css` lines 46-78.
-   Translation: `.ast-settings-app` → `.zui-scope`.
    ============================================================ */
 
 .zui-scope {

@@ -4,7 +4,6 @@
    Vertical stack of (section-header + cards). One per sidebar
    item. Hidden when not the active section (via [hidden] attr).
 
-   Source: AST PRO ast-settings.css lines 533-541.
    ============================================================ */
 
 .zui-scope .zui-section {

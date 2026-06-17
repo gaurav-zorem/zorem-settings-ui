@@ -1,7 +1,7 @@
 /* ============================================================
    Zorem UI — Buttons
    ------------------------------------------------------------
-   Flat single-class variants (AST PRO convention):
+   Flat single-class variants (canonical convention):
      .zui-btn-primary    filled primary (Save / Submit / Activate)
      .zui-btn-secondary  white outline (Customize / Test Connection)
      .zui-btn-ghost      transparent outline (Cancel / Reset / Clear)
@@ -14,7 +14,6 @@
 
    <a>, <button>, <input type="submit"> use the same classes.
 
-   Source: AST PRO ast-settings.css lines 1600-1620, 2581-2619.
    ============================================================ */
 
 /* ---- Secondary (outline) ---- */
