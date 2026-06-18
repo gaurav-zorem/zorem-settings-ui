@@ -9,7 +9,6 @@
 
 .zui-scope .zui-tabs {
 	background: var(--zui-surface);
-	border-block-end: 1px solid var(--zui-border);
 	height: 44px;
 	display: flex;
 	align-items: stretch;

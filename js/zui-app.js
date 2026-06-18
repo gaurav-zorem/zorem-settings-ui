@@ -854,7 +854,7 @@
 						Array.prototype.forEach.call(modal.querySelectorAll('.zui-intg-name, .zui-intg-name-2'), function (el) { el.textContent = d.name; });
 						if (logoEl && d.logo) { logoEl.innerHTML = '<img src="' + d.logo + '" alt="">'; }
 						var doc = modal.querySelector('.zui-intg-doc');
-						if (doc) { doc.href = d.doc_url || 'https://www.zorem.com/docs/'; }
+						if (doc) { doc.href = d.doc_url || 'https://docs.zorem.com/'; }
 						var desc = modal.querySelector('.zui-intg-desc');
 						if (desc) { desc.textContent = d.desc || ''; }
 

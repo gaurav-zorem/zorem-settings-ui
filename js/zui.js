@@ -118,6 +118,31 @@
 			close: function ( id ) { _toggleOverlay( id, false, 'zui-slideout-open' ); },
 		},
 
+		/**
+		 * Show or hide every `[data-zui-sidebar-tabs]` element based on whether
+		 * the current tab slug is in its allowed list. Use this when only some
+		 * tabs render a sidebar — the menu toggle is meaningless on tabs that
+		 * don't. The attribute is a comma-separated list of tab slugs that
+		 * should keep the element visible; anything else gets `hidden`.
+		 *
+		 * Auto-fires on the `zui:tabswapped` document event. Plugins whose tab
+		 * mechanism emits a different event name (e.g. `ast:tabswapped`) can
+		 * call this method directly from their own swap handler.
+		 */
+		syncSidebarToggles: function ( tab ) {
+			tab = String( tab || '' );
+			var nodes = document.querySelectorAll( '[data-zui-sidebar-tabs]' );
+			Array.prototype.forEach.call( nodes, function ( el ) {
+				var allowed = ( el.getAttribute( 'data-zui-sidebar-tabs' ) || '' )
+					.split( ',' ).map( function ( s ) { return s.trim(); } );
+				if ( allowed.indexOf( tab ) !== -1 ) {
+					el.removeAttribute( 'hidden' );
+				} else {
+					el.setAttribute( 'hidden', '' );
+				}
+			} );
+		},
+
 		/* ------------------------------------------------------------
 		 * Internal — auto-init wirings
 		 * ------------------------------------------------------------ */
@@ -373,6 +398,12 @@
 		var openSlideout = document.querySelector( '.zui-slideout:not([hidden])' );
 		if ( openSlideout && openSlideout.id ) { ZUI.slideout.close( openSlideout.id ); return; }
 		_closeAllActionsMenus();
+	} );
+
+	/* Auto-sync sidebar-toggle visibility whenever the library tab swap fires. */
+	document.addEventListener( 'zui:tabswapped', function ( e ) {
+		var tab = e && e.detail && e.detail.tab ? e.detail.tab : '';
+		ZUI.syncSidebarToggles( tab );
 	} );
 
 	/* ----------------------------------------------------------------

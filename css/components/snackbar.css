@@ -54,7 +54,7 @@
 	pointer-events: auto;
 	min-width: 340px;
 	max-width: 440px;
-	padding: 14px 16px 14px 22px;          /* extra left padding clears the accent strip */
+	padding: 14px 16px;
 	display: flex;
 	align-items: center;
 	gap: 14px;
@@ -74,21 +74,10 @@
 	will-change: transform, opacity;
 }
 
-/* ---- Left vertical accent strip (variant color) ---- */
-.zui-scope .zui-snackbar::before,
-.zui-snackbar-stack .zui-snackbar::before {
-	content: "";
-	position: absolute;
-	left: 0;
-	top: 0;
-	bottom: 0;
-	width: 5px;
-	background: var(--zui-snackbar-accent, var(--zui-info, #2563eb));
-	border-top-left-radius: 16px;
-	border-bottom-left-radius: 16px;
-}
-
-/* ---- Icon circle (large, semi-transparent variant tint) ---- */
+/* ---- Icon circle (large, soft variant-tinted background) ----
+   Background is a light tint of the variant accent (success = light green,
+   error = light red, info = light blue, etc.) so the icon stays legible
+   against the white snackbar surface. */
 .zui-scope .zui-snackbar__icon,
 .zui-snackbar-stack .zui-snackbar__icon {
 	flex: 0 0 auto;
@@ -98,10 +87,7 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	background: var(--zui-surface, #fff);
-	box-shadow:
-		0 1px 2px rgba(15, 23, 42, 0.08),
-		inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+	background: color-mix( in srgb, var(--zui-snackbar-accent, var(--zui-info, #2563eb)) 12%, #fff );
 	color: var(--zui-snackbar-accent, var(--zui-info, #2563eb));
 }
 

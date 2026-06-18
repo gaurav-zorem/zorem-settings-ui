@@ -5524,6 +5524,30 @@ Click the toggle → unhides `.zui-actions-menu` and flips `aria-expanded`.
 Outside-click / ESC closes. Use for row actions, card actions, anywhere a
 three-dot menu is needed.
 
+## Tab-conditional visibility — `data-zui-sidebar-tabs`
+
+```html
+<button class="zui-header__menu-toggle"
+        data-zui-drawer-toggle
+        data-zui-sidebar-tabs="general,emails">
+    <svg class="zui-icon"><!-- menu --></svg>
+</button>
+```
+
+For chrome elements that only make sense on certain tabs — most commonly the
+mobile hamburger that opens the sidebar drawer, when only some top tabs
+actually render a sidebar. The attribute is a comma-separated list of tab
+slugs that should keep the element visible; on every other tab the library
+sets `hidden` on it.
+
+- Auto-fires on the `zui:tabswapped` document event (library's built-in tab
+  swap).
+- For plugins whose tab swap emits a different event name (e.g.
+  `ast:tabswapped`), call `ZUI.syncSidebarToggles( tab )` directly from your
+  own swap handler.
+- Works on **any element**, not just the header toggle — anything you want
+  to gate to a subset of tabs.
+
 ## Custom events emitted by the library
 
 | Event | Target | When | `event.detail` |

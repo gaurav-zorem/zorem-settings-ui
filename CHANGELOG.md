@@ -9,6 +9,23 @@ Versioning follows [SemVer](https://semver.org/):
 
 ---
 
+## [1.6.1] — 2026-06-17
+
+### Added
+
+- **`ZUI.syncSidebarToggles( tab )`** — hides any element marked with
+  `data-zui-sidebar-tabs` when the active tab slug isn't in its allowed list.
+  Use for the header hamburger / menu-toggle on plugins where only some tabs
+  render a sidebar; the toggle is useless on tabs without one.
+- **`data-zui-sidebar-tabs="<comma,separated,slugs>"`** — declarative
+  attribute pattern. Place on any element (typically
+  `.zui-header__menu-toggle`); the library shows/hides it automatically.
+- Auto-fires on `zui:tabswapped` document events. Plugins whose tab
+  mechanism emits a different event name (e.g. `ast:tabswapped`) can call
+  `ZUI.syncSidebarToggles( tab )` from their own swap handler.
+
+---
+
 ## [1.6.0] — 2026-06-17 (plugin chrome registry)
 
 New library-level registries so the per-plugin chrome (header brand + License
