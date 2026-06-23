@@ -9,6 +9,34 @@ Versioning follows [SemVer](https://semver.org/):
 
 ---
 
+## [1.7.0] — 2026-06-23
+
+### Added
+
+- **Calendar component** (`css/components/calendar.css`) — new month-view
+  date picker primitive. Renders inline (filter cards, report pages) or
+  inside a popover floating off a date input. Supports single-date
+  selection, range selection (continuous band between two endpoints
+  via `.zui-calendar--range`), today highlight, muted adjacent-month
+  cells, disabled cells, and an optional footer of quick-select preset
+  chips. Companion `.zui-datepicker` wrapper composes the calendar with
+  a `.zui-input` text field + a calendar icon at the inset-inline-end.
+  Registered in the aggregator (`css/zui.css`) alongside the other form
+  controls. The library ships the visual layer only; consumer plugins
+  own the month renderer, selection state, and popover toggle JS (auto-
+  init hook: `data-zui-datepicker`).
+- **Implementation guide section** for Calendar in
+  `ALL-ZUI-IMPLEMENTATION-GUIDE.md` (purpose, required structure for
+  both inline and popover forms, full modifier matrix, expected visual
+  result, common mistakes, and migration notes). Calendar added to the
+  Form Controls branch of the Component Dependency Map.
+- **Preview examples** in `ZUI-COMPONENTS-PREVIEW.html` — three live
+  previews (single-date inline, range variant with disabled tail cells,
+  and date-picker input shown in both closed and open states) plus
+  three HTML snippets and a JS-contract snippet.
+
+---
+
 ## [1.6.2] — 2026-06-22
 
 ### Fixed
