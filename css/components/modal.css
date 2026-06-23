@@ -64,6 +64,9 @@
 /* ---- Head ---- */
 
 .zui-scope .zui-modal__head {
+	position: relative;        /* enable z-index so head sits above .zui-loader-overlay--dialog */
+	z-index: 7;
+	background: var(--zui-surface);
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;

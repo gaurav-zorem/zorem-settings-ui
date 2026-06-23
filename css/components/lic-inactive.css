@@ -112,6 +112,24 @@
 	background: #1e293b;
 }
 
+.zui-scope .zui-lic-savebtn.is-saving,
+.zui-scope .zui-lic-activate.is-saving {
+	cursor: wait;
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.zui-scope .zui-lic-savebtn.is-saved {
+	background: var(--zui-success, #16a34a);
+	color: #fff;
+	opacity: 1;
+	cursor: default;
+	pointer-events: none;
+}
+.zui-scope .zui-lic-savebtn.is-saved:hover {
+	background: var(--zui-success, #16a34a);
+}
+
 .zui-scope .zui-lic-telemetry-form {
 	display: flex;
 	flex-direction: column;

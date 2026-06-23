@@ -35,6 +35,8 @@ if ( ! function_exists( 'zui_get_ecosystem_plugins' ) ) {
 	 */
 	function zui_get_ecosystem_plugins( $current_slug = '' ) {
 		$images_url = plugin_dir_url( __FILE__ ) . 'images/eco/';
+		$utm_source = '' !== $current_slug ? strstr( $current_slug, '/', true ) : 'zorem';
+		$utm_suffix = '?utm_source=' . rawurlencode( $utm_source ) . '&utm_medium=license-page&utm_campaign=ecosystem';
 
 		$plugins = array(
 			'trackship-for-woocommerce/trackship-for-woocommerce.php' => array(
@@ -47,7 +49,7 @@ if ( ! function_exists( 'zui_get_ecosystem_plugins' ) ) {
 				'desc'   => __( 'Take control of your post-shipping workflows, reduce customer service overhead and provide a premium post-purchase tracking experience directly inside WooCommerce. Keeps your tracking data up-to-date and sends automated status changes automatically.', 'zorem-ui' ),
 				'url'    => 'https://wordpress.org/plugins/trackship-for-woocommerce/',
 				'badge'  => __( 'Recommended', 'zorem-ui' ),
-				'stat'   => '15k+ active stores',
+				'stat'   => '6,000+ active stores',
 			),
 			'sms-for-woocommerce/sms-for-woocommerce.php' => array(
 				'name'   => 'SMS For WooCommerce',
@@ -57,9 +59,9 @@ if ( ! function_exists( 'zui_get_ecosystem_plugins' ) ) {
 				'accent' => '#2563EB',
 				'tint'   => '#DBEAFE',
 				'desc'   => __( 'Keep your shoppers perfectly aligned and updated with lightning fast automated SMS notifications for status updates, dispatched parcels, custom notes, and imminent local drop-offs. Integrates seamlessly with domestic and international gateways.', 'zorem-ui' ),
-				'url'    => 'https://www.zorem.com/product/sms-alert-for-woocommerce/',
+				'url'    => 'https://www.zorem.com/product/sms-for-woocommerce/',
 				'badge'  => '',
-				'stat'   => '8k+ installs',
+				'stat'   => '6k+ stores',
 			),
 			'advanced-local-pickup-pro/advanced-local-pickup-pro.php' => array(
 				'name'   => 'Advanced Local Pickup Pro',
@@ -69,7 +71,7 @@ if ( ! function_exists( 'zui_get_ecosystem_plugins' ) ) {
 				'accent' => '#16A34A',
 				'tint'   => '#DCFCE7',
 				'desc'   => __( 'Supercharge pickup schedules, offer precise contact-free local pickup times, assign inventory reserves across dynamic multiple regional coordinates, configure localized discounts and split operational hours effortlessly.', 'zorem-ui' ),
-				'url'    => 'https://www.zorem.com/product/woocommerce-advanced-local-pickup-pro/',
+				'url'    => 'https://www.zorem.com/product/zorem-local-pickup-pro/',
 				'badge'  => '',
 				'stat'   => '4k+ stores',
 			),
@@ -81,7 +83,7 @@ if ( ! function_exists( 'zui_get_ecosystem_plugins' ) ) {
 				'accent' => '#EA580C',
 				'tint'   => '#FFEDD5',
 				'desc'   => __( 'Control catalog visibility dynamically. Use safe IP geolocation heuristics to easily allow, restrict, or filter selected product availability across specific global geo environments and border codes.', 'zorem-ui' ),
-				'url'    => 'https://www.zorem.com/product/woocommerce-country-restrictions-pro/',
+				'url'    => 'https://www.zorem.com/product/country-based-restriction-pro/',
 				'badge'  => '',
 				'stat'   => '3k+ active',
 			),
@@ -93,9 +95,9 @@ if ( ! function_exists( 'zui_get_ecosystem_plugins' ) ) {
 				'accent' => '#DC2626',
 				'tint'   => '#FEE2E2',
 				'desc'   => __( 'Block dummy checkouts, malicious registration scripts and spam sign-up queues by requiring multi-step verification code validation before customers complete purchases or establish accounts.', 'zorem-ui' ),
-				'url'    => 'https://www.zorem.com/product/woocommerce-customer-email-verification/',
+				'url'    => 'https://www.zorem.com/product/customer-email-verification/',
 				'badge'  => __( 'Highly Rated', 'zorem-ui' ),
-				'stat'   => '11k+ installs',
+				'stat'   => '11k+ stores',
 			),
 			'sales-report-email-pro/sales-report-email-pro.php' => array(
 				'name'   => 'Sales Report Email Pro',
@@ -110,6 +112,10 @@ if ( ! function_exists( 'zui_get_ecosystem_plugins' ) ) {
 				'stat'   => 'Active in this store',
 			),
 		);
+
+		foreach ( $plugins as $key => $p ) {
+			$plugins[ $key ]['url'] .= $utm_suffix;
+		}
 
 		if ( '' !== $current_slug && isset( $plugins[ $current_slug ] ) ) {
 			unset( $plugins[ $current_slug ] );

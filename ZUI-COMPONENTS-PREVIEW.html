@@ -308,7 +308,7 @@ body.preview-doc {
 <div class="preview-topbar">
     <div>
         <h1>Zorem UI — Components Preview</h1>
-        <small>Visual source of truth · v1.6.0 · every component, every variant</small>
+        <small>Visual source of truth · v1.6.2 · every component, every variant</small>
     </div>
     <a href="ALL-ZUI-IMPLEMENTATION-GUIDE.md" target="_blank">Implementation Guide</a>
 </div>
@@ -1185,14 +1185,71 @@ No consumer-side code change — the next request picks it up.</pre>
             </div>
         </div>
     </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview — <code>.is-saving</code> (AJAX in flight)</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-section-header" style="padding:16px;">
+                    <div class="zui-section-header__actions">
+                        <span class="zui-savebtn-wrap">
+                            <button type="button" class="zui-savebtn is-saving">
+                                <span class="zui-savebtn__label">Saving&hellip;</span>
+                                <span class="zui-savebtn__spinner spinner"></span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview — <code>.is-saved</code> (success confirmation, auto-clears after 3s)</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <div class="zui-section-header" style="padding:16px;">
+                    <div class="zui-section-header__actions">
+                        <span class="zui-savebtn-wrap">
+                            <button type="button" class="zui-savebtn is-saved">
+                                <span class="zui-savebtn__label">Saved</span>
+                                <span class="zui-savebtn__spinner spinner"></span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="preview-code">
         <span class="preview-code-label">HTML</span>
         <pre>&lt;span class="zui-savebtn-wrap"&gt;
-  &lt;button type="button" class="zui-savebtn woocommerce-save-button" disabled&gt;
+  &lt;button type="button" class="zui-savebtn woocommerce-save-button"
+          data-label-saving="Saving&hellip;" data-label-saved="Saved" disabled&gt;
     &lt;span class="zui-savebtn__label"&gt;Save Changes&lt;/span&gt;
     &lt;span class="zui-savebtn__spinner spinner workflow_spinner"&gt;&lt;/span&gt;
   &lt;/button&gt;
 &lt;/span&gt;</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">JS — drive the lifecycle from any plugin AJAX flow</span>
+        <pre>// Enter "Saving&hellip;" state (captures original label text)
+ZUI.btnSaving( btn );
+
+// On AJAX success — green "Saved", auto-reverts after delay
+ZUI.btnSaved( btn, { delay: 3000, disableAfter: false } );
+
+// Or clear without flashing green (when a snackbar already confirms)
+ZUI.btnReset( btn );</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">Auto-bound (no plugin code needed)</span>
+        <pre>&lt;!-- License tab buttons — library binds click → btnSaving automatically --&gt;
+&lt;a class="zui-lic-activate" href="&hellip;"&gt;
+    &lt;span class="zui-savebtn__label"&gt;Activate license&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;button type="submit" class="zui-lic-deactivate"&gt;
+    &lt;span class="zui-savebtn__label"&gt;Deactivate&lt;/span&gt;
+&lt;/button&gt;</pre>
     </div>
 </section>
 
@@ -4226,7 +4283,7 @@ slideout.addEventListener('zui:slideoutclose',  fn);</pre>
 </div>
 
 <footer style="padding:24px; text-align:center; color:#64748b; font-size:12px; border-top:1px solid #e2e8f0; background:#fff;">
-    Zorem UI — Components Preview · v1.6.0 · Visual source of truth for plugin migrations
+    Zorem UI — Components Preview · v1.6.2 · Visual source of truth for plugin migrations
 </footer>
 
 <!-- ZUI JS bundle — powers the live "Try it" buttons in the Snackbar preview. -->

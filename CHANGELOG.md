@@ -9,6 +9,35 @@ Versioning follows [SemVer](https://semver.org/):
 
 ---
 
+## [1.6.2] — 2026-06-22
+
+### Fixed
+
+- **Multiselect widget — class name mismatch** (`js/zui-app.js`): JS was
+  creating chip/option/placeholder/check DOM nodes with the old `ast-set-ms__*`
+  prefix instead of the library's `zui-ms__*` prefix, so the CSS in
+  `multiselect.css` never matched the dynamically-rendered elements. All six
+  affected class names corrected:
+  `ast-set-ms__chip` → `zui-ms__chip`,
+  `ast-set-ms__chip-label` → `zui-ms__chip-label`,
+  `ast-set-ms__chip-remove` → `zui-ms__chip-remove`,
+  `ast-set-ms__placeholder` → `zui-ms__placeholder`,
+  `ast-set-ms__option` → `zui-ms__option`,
+  `ast-set-ms__check` → `zui-ms__check`.
+  No markup changes — consumers require no template updates.
+- **Multiselect widget — `×` button vertical alignment** (`css/components/multiselect.css`):
+  Added `display: inline-flex; align-items: center` to `.zui-ms__chip-remove` so the
+  `×` glyph (`font-size: 13px`) is perfectly centred within the button box regardless of
+  the chip label font size (`11px`). Previously rendered as `inline-block` which caused a
+  1–2 px visual offset in some browsers.
+- **Multiselect widget — widget never initialized** (`js/zui-app.js`): `initMultiselect`
+  queried `zui-set-ms__native / control / chips / dropdown` (wrong prefix) so the guard
+  `!select || !control || …` always returned early — click handlers and dropdown were
+  never wired up. Fixed all four selectors to `zui-ms__*`. Also fixed two
+  `.zui-set-section-header` references → `.zui-section-header`.
+
+---
+
 ## [1.6.1] — 2026-06-17
 
 ### Added

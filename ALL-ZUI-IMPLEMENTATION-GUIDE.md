@@ -1728,6 +1728,74 @@ the rebuild:
 JS that toggles spinner visibility via `.spinner.is-active` continues to work
 because the spinner element preserves those legacy class names.
 
+### JS Lifecycle States
+
+The button has three runtime states the library can drive for any AJAX save
+flow. The label text inside `.zui-savebtn__label` is swapped automatically;
+the original text is captured on the first transition and restored on reset.
+
+| State class    | Visual                                         | When                                                                       |
+|----------------|------------------------------------------------|----------------------------------------------------------------------------|
+| (none)         | Primary blue button, full opacity              | Idle / dirty (ready to save)                                               |
+| `.is-saving`   | 55% opacity, `cursor: wait`, pointer-events off, label → "Saving…" | While the AJAX request is in flight                                        |
+| `.is-saved`    | Green background (`--zui-success`), label → "Saved" | After success — auto-clears back to idle after `delay` (default 3000 ms)   |
+
+### Label-swap attributes (optional)
+
+Override the default text used during the `is-saving` / `is-saved` transitions:
+
+```html
+<button type="button"
+        class="zui-savebtn woocommerce-save-button"
+        data-label-saving="Saving settings…"
+        data-label-saved="All set ✓">
+    <span class="zui-savebtn__label">Save Changes</span>
+</button>
+```
+
+Defaults: `Saving…` and `Saved`. If `.zui-savebtn__label` exists it is used as
+the text slot; otherwise the library falls back to the first non-icon `<span>`
+child, then to the button itself.
+
+### Public JS API
+
+Available on `window.ZUI` once `zui.js` is loaded. Use these to drive the same
+visual lifecycle from any plugin-specific AJAX flow (not just the section-
+header save).
+
+```js
+// Enter the "Saving…" state — captures original label text.
+ZUI.btnSaving( btn );
+
+// Enter the green "Saved" state — auto-reverts after `delay` ms.
+ZUI.btnSaved( btn, {
+    delay: 3000,         // optional — ms before reverting to idle (default 3000)
+    disableAfter: false, // optional — leave the button disabled when it reverts
+} );
+
+// Clear saving/saved without flashing the green confirmation
+// (use when an external snackbar already confirms success).
+ZUI.btnReset( btn );
+```
+
+### Auto-bound buttons
+
+The library automatically calls `btnSaving` on click for these license-tab
+controls — no plugin code needed:
+
+- `.zui-lic-activate` (anchor that navigates to the activation URL)
+- `.zui-lic-deactivate` (form submit button)
+
+Both transitions complete on the subsequent page reload, so only the "entering
+Saving…" half is wired by the library.
+
+### Common JS mistake
+
+Calling `btn.disabled = true` instead of `ZUI.btnSaving(btn)` — the button
+will appear inert but the label won't change to "Saving…" and the user will
+think nothing happened. Always use the lifecycle helpers so the visual
+contract stays consistent across plugins.
+
 ---
 
 # CONTAINERS
