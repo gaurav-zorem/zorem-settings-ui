@@ -99,7 +99,7 @@
 
 .zui-scope .zui-lic-savebtn {
 	padding: 7px 14px;
-	background: #0f172a;
+	background: var(--zui-primary);
 	color: #fff;
 	border: 0;
 	border-radius: var(--zui-radius-lg);
@@ -109,7 +109,7 @@
 }
 
 .zui-scope .zui-lic-savebtn:hover {
-	background: #1e293b;
+	background: var(--zui-primary-hover);
 }
 
 .zui-scope .zui-lic-savebtn.is-saving,

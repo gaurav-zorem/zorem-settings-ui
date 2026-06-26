@@ -408,6 +408,7 @@ body.preview-doc {
         <li><a href="#cmp-lic">License Container</a></li>
         <li><a href="#cmp-lic-head">License Header</a></li>
         <li><a href="#cmp-lic-card">License Card</a></li>
+        <li><a href="#cmp-lic-savebtn">License Save Button</a></li>
         <li><a href="#cmp-lic-active">Active State</a></li>
         <li><a href="#cmp-lic-inactive">Inactive State</a></li>
         <li><a href="#cmp-lic-help">Help Sidebar</a></li>
@@ -3980,7 +3981,7 @@ document.addEventListener('click', function (e) {
                     <div class="zui-lic-card__head zui-lic-card__head--row">
                         <span class="zui-lic-card__title">Telemetry Preferences</span>
                         <div class="zui-lic-save">
-                            <button type="button" class="zui-btn-primary">Save</button>
+                            <button type="button" class="zui-lic-savebtn">Save</button>
                         </div>
                     </div>
                     <div class="zui-lic-card__body">
@@ -4010,6 +4011,67 @@ document.addEventListener('click', function (e) {
   &lt;/div&gt;
   &lt;form class="zui-lic-telemetry-form"&gt;…&lt;/form&gt;
 &lt;/div&gt;</pre>
+    </div>
+</section>
+
+<!-- LICENSE SAVE BUTTON -->
+<section class="preview-component" id="cmp-lic-savebtn">
+    <div class="preview-component-head">
+        <h3>License Save Button</h3>
+        <code>.zui-lic-savebtn</code>
+        <p>Compact primary save button used in <code>.zui-lic-card__head--row</code> rows (e.g. the Telemetry preferences form). Same blue/green lifecycle language as <code>.zui-savebtn</code>, smaller density.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview &mdash; default (idle)</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <button type="button" class="zui-lic-savebtn">Save</button>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview &mdash; <code>.is-saving</code> (AJAX in flight)</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <button type="button" class="zui-lic-savebtn is-saving">Saving&hellip;</button>
+            </div>
+        </div>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview &mdash; <code>.is-saved</code> (success, auto-clears after 3s)</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding:24px;">
+                <button type="button" class="zui-lic-savebtn is-saved">Saved</button>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-lic-card__head zui-lic-card__head--row"&gt;
+  &lt;span class="zui-lic-card__title"&gt;…&lt;/span&gt;
+  &lt;div class="zui-lic-save"&gt;
+    &lt;button type="submit" form="my-form" class="zui-lic-savebtn"
+            data-label-saving="Saving&hellip;"
+            data-label-saved="Saved"&gt;Save&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">JS &mdash; lifecycle + snackbar</span>
+        <pre>form.addEventListener( 'submit', function ( e ) {
+    e.preventDefault();
+    var btn = form.querySelector( '.zui-lic-savebtn' );
+    ZUI.btnSaving( btn );
+    fetch( ajaxurl, { method: 'POST', body: new FormData( form ) } )
+        .then( function () {
+            ZUI.btnSaved( btn );                                            // green &quot;Saved&quot; 3s
+            ZUI.snackbar( 'Data saved successfully', { type: 'success' } );
+        } )
+        .catch( function () {
+            btn.classList.remove( 'is-saving' );
+            ZUI.snackbar( 'Save failed', { type: 'error' } );
+        } );
+} );</pre>
     </div>
 </section>
 

@@ -41,6 +41,21 @@ Versioning follows [SemVer](https://semver.org/):
 
 ### Fixed
 
+- **License Save Button — black slate background diverged from primary blue**
+  (`css/components/lic-inactive.css`): `.zui-lic-savebtn` had a hard-coded
+  `background: #0f172a` (and `#1e293b` hover) which read as a different button
+  family than every other save button in the plugin. Switched to
+  `var(--zui-primary)` / `var(--zui-primary-hover)` so all save buttons share
+  one token-driven blue. Lifecycle classes (`.is-saving`, `.is-saved`)
+  unchanged.
+- **Docs — `.zui-lic-savebtn` was undocumented**: added a "License Save
+  Button" section to the Implementation Guide and a live preview block (idle
+  / `.is-saving` / `.is-saved`) to the Components Preview, plus a JS snippet
+  showing the canonical `ZUI.btnSaving` → `ZUI.btnSaved` → `ZUI.snackbar`
+  lifecycle. No markup change for consumers.
+
+### Fixed (previously)
+
 - **Multiselect widget — class name mismatch** (`js/zui-app.js`): JS was
   creating chip/option/placeholder/check DOM nodes with the old `ast-set-ms__*`
   prefix instead of the library's `zui-ms__*` prefix, so the CSS in

@@ -6319,6 +6319,99 @@ Build from scratch using the canonical license template.
 
 ---
 
+## License Save Button (`.zui-lic-savebtn`)
+
+### Purpose
+
+Compact primary save button used inside a `.zui-lic-card__head--row` row to
+persist an inline form (e.g. the Telemetry preferences form). Smaller and
+denser than `.zui-savebtn`, but shares the primary-blue/saved-green visual
+language so the lifecycle reads identically across the plugin.
+
+### Required structure
+
+```html
+<div class="zui-lic-card__head zui-lic-card__head--row">
+    <span class="zui-lic-card__title">…</span>
+    <div class="zui-lic-save">
+        <button type="submit" form="my-form" class="zui-lic-savebtn"
+                data-label-saving="Saving…"
+                data-label-saved="Saved">Save</button>
+    </div>
+</div>
+```
+
+### Required classes
+
+- `.zui-lic-savebtn` on the `<button>`
+
+### Optional attributes
+
+- `form="<id>"` — submit a sibling form from outside it
+- `data-label-saving` — text shown while AJAX is in flight (default `Saving…`)
+- `data-label-saved` — text shown briefly after success (default `Saved`)
+
+### Variants
+
+| State class    | Background                  | Cursor      | Pointer events |
+|----------------|------------------------------|-------------|----------------|
+| (none)         | `--zui-primary`              | `pointer`   | enabled        |
+| `.is-saving`   | unchanged, 55% opacity       | `wait`      | disabled       |
+| `.is-saved`    | `--zui-success`              | `default`   | disabled       |
+
+### Nested elements
+
+None — the button itself carries the label text (no inner `__label` span
+required; the lifecycle helpers swap `textContent` directly).
+
+### Expected visual result
+
+- 7×14 padding, 11px / 800 weight, `--zui-radius-lg` corners
+- Primary-blue background; darker on `:hover` (`--zui-primary-hover`)
+- Saving: 55% opacity, `cursor: wait`
+- Saved: green background for ~3 s, then helper-reverts to default
+
+### Public JS lifecycle
+
+Drive the visual states with the same helpers used by `.zui-savebtn`:
+
+```js
+ZUI.btnSaving( btn );                              // enter Saving…
+ZUI.btnSaved(  btn );                              // enter Saved → auto-revert after 3 s
+ZUI.btnReset(  btn );                              // clear without showing the green badge
+```
+
+Pair with a snackbar for the success/failure toast:
+
+```js
+ZUI.snackbar( 'Data saved successfully', { type: 'success' } );
+ZUI.snackbar( 'Save failed',             { type: 'error'   } );
+```
+
+### Common mistakes
+
+- Hard-coding `background: #0f172a` (slate) — diverges from the primary-blue
+  language. Use `var(--zui-primary)` so all save buttons read identically.
+- Forgetting `ZUI.snackbar()` on AJAX success — users get no confirmation toast
+  even though the button briefly flashes "Saved".
+- Calling `btn.disabled = true` directly during save — the label won't change.
+  Use `ZUI.btnSaving()` instead.
+
+### Incorrect example
+
+```html
+<button class="zui-lic-savebtn" style="background:#0f172a;">Save</button>
+<!-- inline color override — diverges from token-driven theming -->
+```
+
+### Migration notes
+
+If you previously rendered this save row with a custom `<button>` using
+slate-900 background, swap to `.zui-lic-savebtn` so token theming kicks in
+and the saving/saved lifecycle works out of the box via the helpers.
+
+---
+
 ## License Active State (`.zui-lic-active`)
 
 ### Purpose
