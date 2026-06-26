@@ -3265,6 +3265,259 @@ than introducing a parallel class set.
 
 ---
 
+## Calendar (`.zui-calendar`)
+
+### Purpose
+
+Standalone month-view calendar primitive. Used inline (filter cards, report
+pages) or inside a popover floating off a date input. Supports single-date
+selection, range selection (visual band between two endpoints), today
+highlight, muted adjacent-month cells, disabled cells, and an optional
+footer with quick-select presets (e.g. "Today", "Last 7 days").
+
+A companion `.zui-datepicker` wrapper composes the calendar with a
+`.zui-input` text field that shows the picked date and a calendar icon at
+the inset-inline-end. The popover is the same `.zui-calendar` panel with
+the `.zui-calendar--popover` modifier.
+
+### Required Structure
+
+Inline calendar:
+
+```html
+<div class="zui-calendar">
+
+  <!-- Header: prev arrow | month label | next arrow -->
+  <div class="zui-calendar__head">
+    <button type="button"
+            class="zui-calendar__nav zui-calendar__nav--prev"
+            aria-label="Previous month">
+      <svg class="zui-icon"><!-- chevron-left --></svg>
+    </button>
+    <div class="zui-calendar__title">June 2026</div>
+    <button type="button"
+            class="zui-calendar__nav zui-calendar__nav--next"
+            aria-label="Next month">
+      <svg class="zui-icon"><!-- chevron-right --></svg>
+    </button>
+  </div>
+
+  <!-- Grid: 7 day-of-week cells, then 35-42 day cells -->
+  <div class="zui-calendar__grid">
+    <span class="zui-calendar__dow">Mo</span>
+    <span class="zui-calendar__dow">Tu</span>
+    <span class="zui-calendar__dow">We</span>
+    <span class="zui-calendar__dow">Th</span>
+    <span class="zui-calendar__dow">Fr</span>
+    <span class="zui-calendar__dow">Sa</span>
+    <span class="zui-calendar__dow">Su</span>
+
+    <button type="button" class="zui-calendar__day zui-calendar__day--muted">31</button>
+    <button type="button" class="zui-calendar__day">1</button>
+    <!-- … -->
+    <button type="button" class="zui-calendar__day zui-calendar__day--today">23</button>
+    <button type="button" class="zui-calendar__day is-selected">24</button>
+    <!-- … -->
+  </div>
+
+  <!-- Optional footer with quick-select presets -->
+  <div class="zui-calendar__foot">
+    <button type="button" class="zui-calendar__preset is-active">Today</button>
+    <button type="button" class="zui-calendar__preset">Last 7 days</button>
+    <button type="button" class="zui-calendar__preset">This month</button>
+  </div>
+
+</div>
+```
+
+Date input with popover calendar:
+
+```html
+<div class="zui-datepicker" data-zui-datepicker>
+  <div class="zui-datepicker__input">
+    <input type="text" id="field_key" name="field_key"
+           class="zui-input" readonly value="Jun 23, 2026">
+    <span class="zui-datepicker__icon">
+      <svg class="zui-icon"><!-- calendar --></svg>
+    </span>
+  </div>
+  <div class="zui-calendar zui-calendar--popover" hidden>
+    <!-- same .zui-calendar__head + __grid + __foot structure as above -->
+  </div>
+</div>
+```
+
+### Required classes
+
+Calendar panel:
+
+- `.zui-calendar` on the outer panel
+- `.zui-calendar__head` on the header row
+- `.zui-calendar__title` on the month label
+- `.zui-calendar__nav` on each prev/next button
+- `.zui-calendar__grid` on the 7-column grid wrapper
+- `.zui-calendar__dow` on each day-of-week header cell (7 total)
+- `.zui-calendar__day` on each day cell (35–42 total)
+
+Date input wrapper (when used inside a `.zui-datepicker`):
+
+- `.zui-datepicker` on the outer (position: relative parent)
+- `.zui-datepicker__input` on the input wrap
+- `.zui-input` on the `<input>` itself (composes with the universal input)
+- `.zui-datepicker__icon` on the absolutely-positioned calendar icon
+
+### Optional classes
+
+- `.zui-calendar__foot` — footer container for quick-select presets
+- `.zui-calendar__preset` — each preset chip
+- `.zui-calendar__nav--prev` / `.zui-calendar__nav--next` — direction marker
+  on nav buttons (purely semantic — visual styling is identical)
+- `data-zui-datepicker` — JS auto-init hook on `.zui-datepicker`
+
+### Variants
+
+- `.zui-calendar--popover` on `.zui-calendar` — floating panel (absolute
+  position, large shadow, z-index 30). Use when the calendar opens off
+  a date input.
+- `.zui-calendar--range` on `.zui-calendar` — range-selection mode.
+  Removes the inter-column gap so `--in-range` cells form a continuous
+  band between the two endpoints.
+
+### Modifiers
+
+Day cell modifiers (applied alongside `.zui-calendar__day`):
+
+- `.zui-calendar__day--muted` — date belongs to the previous or next
+  month (rendered to fill out the grid). Faint text, dimmer on hover.
+- `.zui-calendar__day--today` — today (when not selected). Primary-50
+  background + primary-600 text.
+- `.zui-calendar__day--in-range` — between range start and end (range
+  variant only). Primary-50 band background, square corners.
+- `.zui-calendar__day--range-start` / `.zui-calendar__day--range-end` —
+  endpoints of a range. Primary fill, with rounded corners only on the
+  outer edge (left for start, right for end).
+- `.zui-calendar__day--disabled` — non-selectable. Same effect as the
+  native `disabled` attribute on the `<button>`.
+
+State classes:
+
+- `.is-selected` on a `.zui-calendar__day` — single-selected day
+  (primary fill, white text)
+- `.is-active` on a `.zui-calendar__preset` — currently-selected preset
+- `.is-open` on `.zui-datepicker` — popover is visible (tints the icon)
+
+### Nested elements
+
+- `__head` with two `__nav` buttons + a `__title`
+- `__grid` containing 7 `__dow` headers followed by day-cell `<button>`s
+- Optional `__foot` containing one or more `__preset` buttons
+- For the date-picker wrapper: `__input` (containing a `.zui-input` and a
+  `__icon`) followed by a `.zui-calendar--popover`
+
+### Parent requirements
+
+- Inline calendar: inside `.zui-scope` (any context — card, modal, sidebar)
+- Popover calendar: must be a direct child of `.zui-datepicker` (its
+  `position: relative` parent for the absolute floating panel)
+- Inside form rows: place `.zui-datepicker` (not the bare `.zui-calendar`)
+  inside `.zui-row__control`
+
+### Child requirements
+
+- `__head` requires exactly one `__title` and one or two `__nav` buttons
+- `__grid` requires 7 `__dow` cells followed by day-cell `<button>`s
+  (always a multiple of 7; typically 35 or 42 cells to keep complete rows)
+- Each `__day` must be a `<button type="button">` so it is keyboard-
+  focusable and the `disabled` attribute behaves natively
+
+### Expected visual result
+
+- 280px wide panel, surface background, 1px border, `--zui-radius-xl`
+  corners, subtle `--zui-shadow-xs` (or `--zui-shadow-lg` in popover mode)
+- Header: 28px tall nav buttons (transparent until hover), 13px semibold
+  centered month title
+- Day-of-week row: 11px uppercase muted labels, 28px tall
+- Day cells: 32px tall, 12px medium, transparent background until hover
+- Today: primary-50 fill, primary-600 text
+- Selected: primary fill, white text, semibold
+- Muted (adjacent month): text-faint color
+- Range: primary fill on endpoints (half-rounded), primary-50 band on
+  in-range cells (square corners)
+- Disabled: 50% opacity, faint text, `not-allowed` cursor
+- Focus: primary border + 2px primary-100 ring
+- Footer: pill-shaped preset buttons, primary tint on hover, primary
+  fill on `.is-active`
+- Date input: same look as `.zui-input` (40px tall, light bg, rounded
+  corners) with a 16px calendar icon at the inset-inline-end and 38px of
+  right padding to clear the icon
+
+### Common mistakes
+
+- Bare `.zui-calendar` with no `__head` / `__grid` — renders an empty
+  rounded panel
+- Putting day cells directly inside `.zui-calendar` (skipping `__grid`)
+  — the 7-column grid layout breaks
+- Mixing `__dow` cells with `__day` cells out of order (must be all 7
+  `__dow` cells first, then day cells)
+- Using `<div>` instead of `<button>` for `__day` — loses keyboard focus,
+  the `disabled` attribute, and the click affordance
+- Forgetting `.zui-calendar--range` on the panel when using
+  `--range-start` / `--range-end` / `--in-range` — endpoints will keep
+  the column gap and the band will look broken
+- For the date picker: forgetting `.zui-datepicker` on the outer wrap —
+  the popover has no `position: relative` parent and floats off the page
+- Placing the popover calendar before the input (must come after, so it
+  drops below)
+
+### Correct example
+
+(See Required Structure above.)
+
+### Incorrect example
+
+```html
+<!-- No grid wrapper — 7-col layout broken -->
+<div class="zui-calendar">
+  <button class="zui-calendar__day">1</button>
+  <button class="zui-calendar__day">2</button>
+  …
+</div>
+
+<!-- Day cells as <div> — no keyboard focus, can't disable -->
+<div class="zui-calendar__grid">
+  <div class="zui-calendar__day">1</div>
+</div>
+
+<!-- Range modifiers without --range variant — broken band -->
+<div class="zui-calendar">
+  <div class="zui-calendar__grid">
+    <button class="zui-calendar__day zui-calendar__day--range-start">5</button>
+    <button class="zui-calendar__day zui-calendar__day--in-range">6</button>
+  </div>
+</div>
+```
+
+### Migration notes
+
+- Replace native `<input type="date">` with `.zui-datepicker` to ship a
+  consistent picker UI across browsers (the native control varies wildly
+  in look between Chromium / Safari / Firefox)
+- For filter bars that previously used a vendor date library (jQuery UI
+  datepicker, Pikaday, flatpickr), swap the rendered markup for the
+  canonical structure above. Keep the underlying `<input>` element so the
+  form submission still carries the chosen value — the `.zui-calendar`
+  panel only writes back into that input
+- The library only ships the visual layer. The consumer plugin owns the
+  JS that:
+  - Renders 35–42 day cells for the current month (and the muted
+    adjacent-month cells that fill out the grid)
+  - Toggles `hidden` on the popover and `.is-open` on `.zui-datepicker`
+  - Wires `__nav` clicks to month change
+  - Manages selection state (`.is-selected` / range modifiers) and
+    writes the formatted value back to the underlying `.zui-input`
+
+---
+
 ## Selection Card / Checkcard (`.zui-checkcard`)
 
 ### Purpose
@@ -6066,6 +6319,99 @@ Build from scratch using the canonical license template.
 
 ---
 
+## License Save Button (`.zui-lic-savebtn`)
+
+### Purpose
+
+Compact primary save button used inside a `.zui-lic-card__head--row` row to
+persist an inline form (e.g. the Telemetry preferences form). Smaller and
+denser than `.zui-savebtn`, but shares the primary-blue/saved-green visual
+language so the lifecycle reads identically across the plugin.
+
+### Required structure
+
+```html
+<div class="zui-lic-card__head zui-lic-card__head--row">
+    <span class="zui-lic-card__title">…</span>
+    <div class="zui-lic-save">
+        <button type="submit" form="my-form" class="zui-lic-savebtn"
+                data-label-saving="Saving…"
+                data-label-saved="Saved">Save</button>
+    </div>
+</div>
+```
+
+### Required classes
+
+- `.zui-lic-savebtn` on the `<button>`
+
+### Optional attributes
+
+- `form="<id>"` — submit a sibling form from outside it
+- `data-label-saving` — text shown while AJAX is in flight (default `Saving…`)
+- `data-label-saved` — text shown briefly after success (default `Saved`)
+
+### Variants
+
+| State class    | Background                  | Cursor      | Pointer events |
+|----------------|------------------------------|-------------|----------------|
+| (none)         | `--zui-primary`              | `pointer`   | enabled        |
+| `.is-saving`   | unchanged, 55% opacity       | `wait`      | disabled       |
+| `.is-saved`    | `--zui-success`              | `default`   | disabled       |
+
+### Nested elements
+
+None — the button itself carries the label text (no inner `__label` span
+required; the lifecycle helpers swap `textContent` directly).
+
+### Expected visual result
+
+- 7×14 padding, 11px / 800 weight, `--zui-radius-lg` corners
+- Primary-blue background; darker on `:hover` (`--zui-primary-hover`)
+- Saving: 55% opacity, `cursor: wait`
+- Saved: green background for ~3 s, then helper-reverts to default
+
+### Public JS lifecycle
+
+Drive the visual states with the same helpers used by `.zui-savebtn`:
+
+```js
+ZUI.btnSaving( btn );                              // enter Saving…
+ZUI.btnSaved(  btn );                              // enter Saved → auto-revert after 3 s
+ZUI.btnReset(  btn );                              // clear without showing the green badge
+```
+
+Pair with a snackbar for the success/failure toast:
+
+```js
+ZUI.snackbar( 'Data saved successfully', { type: 'success' } );
+ZUI.snackbar( 'Save failed',             { type: 'error'   } );
+```
+
+### Common mistakes
+
+- Hard-coding `background: #0f172a` (slate) — diverges from the primary-blue
+  language. Use `var(--zui-primary)` so all save buttons read identically.
+- Forgetting `ZUI.snackbar()` on AJAX success — users get no confirmation toast
+  even though the button briefly flashes "Saved".
+- Calling `btn.disabled = true` directly during save — the label won't change.
+  Use `ZUI.btnSaving()` instead.
+
+### Incorrect example
+
+```html
+<button class="zui-lic-savebtn" style="background:#0f172a;">Save</button>
+<!-- inline color override — diverges from token-driven theming -->
+```
+
+### Migration notes
+
+If you previously rendered this save row with a custom `<button>` using
+slate-900 background, swap to `.zui-lic-savebtn` so token theming kicks in
+and the saving/saved lifecycle works out of the box via the helpers.
+
+---
+
 ## License Active State (`.zui-lic-active`)
 
 ### Purpose
@@ -6655,6 +7001,7 @@ Scope (.zui-scope)  [foundation]
 │                        │         ├── Multi-select (.zui-ms)
 │                        │         ├── Checkbox Grid (.zui-checkgrid)
 │                        │         ├── Segmented Control (.zui-segmented)  [in-card view switcher]
+│                        │         ├── Calendar / Date Picker (.zui-calendar | .zui-datepicker)
 │                        │         └── Selection Card (.zui-checkcard)
 │                        │
 │                        └── Card variants:

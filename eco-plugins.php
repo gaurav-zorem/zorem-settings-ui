@@ -109,12 +109,26 @@ if ( ! function_exists( 'zui_get_ecosystem_plugins' ) ) {
 				'desc'   => __( 'Receive high-fidelity operational digests directly in your inbox. Deliver elegant daily, weekly or custom periodic sales charts, average cart tracking metrics and order analytics on auto-pilot.', 'zorem-ui' ),
 				'url'    => 'https://www.zorem.com/product/woocommerce-sales-report-email-pro/',
 				'badge'  => '',
-				'stat'   => 'Active in this store',
+				'stat'   => '2k+ stores',
 			),
 		);
 
+		// Make sure is_plugin_active() is available — eco grid renders on the
+		// License tab which is always admin-side, but plugin.php isn't always
+		// loaded that early.
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
 		foreach ( $plugins as $key => $p ) {
 			$plugins[ $key ]['url'] .= $utm_suffix;
+			// Dynamic stat: when the plugin really IS installed + active on
+			// this site, replace the marketing stat with the "Active in this
+			// store" badge. The caller's own plugin is unset just below so we
+			// never mark the host plugin as active in its own grid.
+			if ( is_plugin_active( $key ) ) {
+				$plugins[ $key ]['stat'] = __( 'Active in this store', 'zorem-ui' );
+			}
 		}
 
 		if ( '' !== $current_slug && isset( $plugins[ $current_slug ] ) ) {
