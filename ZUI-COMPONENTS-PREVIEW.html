@@ -64,6 +64,7 @@
 <link rel="stylesheet" href="css/components/lic-help.css">
 <link rel="stylesheet" href="css/components/lic-eco.css">
 <link rel="stylesheet" href="css/components/lic-plugin.css">
+<link rel="stylesheet" href="css/components/upsell.css">
 
 <style>
 /* ============================================================
@@ -309,7 +310,7 @@ body.preview-doc {
 <div class="preview-topbar">
     <div>
         <h1>Zorem UI — Components Preview</h1>
-        <small>Visual source of truth · v1.7.0 · every component, every variant</small>
+        <small>Visual source of truth · v1.8.2 · every component, every variant</small>
     </div>
     <a href="ALL-ZUI-IMPLEMENTATION-GUIDE.md" target="_blank">Implementation Guide</a>
 </div>
@@ -414,6 +415,10 @@ body.preview-doc {
         <li><a href="#cmp-lic-help">Help Sidebar</a></li>
         <li><a href="#cmp-lic-eco">Ecosystem</a></li>
         <li><a href="#cmp-lic-plugin">Plugin Card</a></li>
+    </ul>
+    <h3>Pro Upsell</h3>
+    <ul>
+        <li><a href="#cmp-upsell">Pro Upsell Panel</a></li>
     </ul>
     <h3>Auto-wiring (JS)</h3>
     <ul>
@@ -4621,6 +4626,246 @@ document.addEventListener('click', function (e) {
     </div>
 </section>
 
+<!-- ============================================================
+     PRO UPSELL
+     ============================================================ -->
+<div class="preview-group" id="grp-upsell">
+    <h2>Pro Upsell</h2>
+    <p>Full-width promotional panel for upselling a plugin's PRO version. Phase 2 — opt-in via direct &lt;link&gt;.</p>
+</div>
+
+<!-- PRO UPSELL PANEL -->
+<section class="preview-component" id="cmp-upsell">
+    <div class="preview-component-head">
+        <h3>Pro Upsell Panel</h3>
+        <code>.zui-upsell</code>
+        <p>Displays a branded header, a 3-column responsive feature checklist, and a footer with an optional coupon offer and primary CTA. No JavaScript — static HTML only. Load <code>css/components/upsell.css</code> directly (Phase 2).</p>
+    </div>
+
+    <!-- Live: 3-column (default) -->
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview — 3 columns (default)</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding: 24px; background: #f8fafc;">
+                <section class="zui-upsell" aria-labelledby="upsell-preview-title">
+
+                    <header class="zui-upsell__head">
+                        <span class="zui-upsell__emblem" aria-hidden="true">
+                            <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </span>
+                        <div class="zui-upsell__head-text">
+                            <span class="zui-upsell__eyebrow">CEV PRO</span>
+                            <h3 class="zui-upsell__title" id="upsell-preview-title">Unlock Advanced Email Verification with CEV PRO</h3>
+                            <p class="zui-upsell__sub">Secure your WooCommerce store with advanced email verification, login authentication, analytics, and anti-spam controls — beyond the basics included in the free plugin.</p>
+                        </div>
+                    </header>
+
+                    <ul class="zui-upsell__features">
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Email verification at checkout</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">OTP-based login authentication</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">OTP expiration &amp; resend limits</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Unrecognized login detection</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Fully customizable verification emails</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">2FA via Authenticator App</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Role-based verification rules</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Verification analytics dashboard</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Disposable email blocking (3,000+)</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">DNS-based MX validation</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">B2B allowlist mode</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Block specific email addresses</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Auto-delete unverified users</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Re-engagement reminder emails</span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Smart Form — 4 branded templates <span class="zui-upsell__new">NEW</span></span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Phone (SMS) verification <span class="zui-upsell__new">NEW</span></span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Paid-Order Gatekeeping <span class="zui-upsell__new">NEW</span></span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Force re-verify all customers <span class="zui-upsell__new">NEW</span></span>
+                        </li>
+                        <li class="zui-upsell__feature">
+                            <span class="zui-upsell__check" aria-hidden="true"><svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span class="zui-upsell__label">Polylang compatibility <span class="zui-upsell__new">NEW</span></span>
+                        </li>
+                    </ul>
+
+                    <footer class="zui-upsell__foot">
+                        <div class="zui-upsell__offer">
+                            <span class="zui-upsell__offer-label">Launch offer</span>
+                            <span class="zui-upsell__offer-body">
+                                Get 20% off — use code
+                                <span class="zui-upsell__code">CEVPRO20</span>
+                                at checkout.
+                            </span>
+                            <span class="zui-upsell__offer-note">★ for new customers only</span>
+                        </div>
+                        <a class="zui-upsell__cta" href="#" target="_blank" rel="noopener noreferrer">
+                            Upgrade to CEV PRO <span aria-hidden="true">→</span>
+                        </a>
+                    </footer>
+
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Code snippet -->
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — canonical structure</span>
+        <pre>&lt;section class="zui-upsell" aria-labelledby="upsell-title"&gt;
+
+  &lt;header class="zui-upsell__head"&gt;
+    &lt;span class="zui-upsell__emblem" aria-hidden="true"&gt;
+      &lt;!-- any .zui-icon SVG (shield, star, zap, etc.) --&gt;
+    &lt;/span&gt;
+    &lt;div class="zui-upsell__head-text"&gt;
+      &lt;span class="zui-upsell__eyebrow"&gt;PLUGIN PRO&lt;/span&gt;
+      &lt;h3 class="zui-upsell__title" id="upsell-title"&gt;Headline here&lt;/h3&gt;
+      &lt;p class="zui-upsell__sub"&gt;Description here&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;ul class="zui-upsell__features"&gt;
+    &lt;li class="zui-upsell__feature"&gt;
+      &lt;span class="zui-upsell__check" aria-hidden="true"&gt;&lt;!-- check SVG --&gt;&lt;/span&gt;
+      &lt;span class="zui-upsell__label"&gt;Feature name&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="zui-upsell__feature"&gt;
+      &lt;span class="zui-upsell__check" aria-hidden="true"&gt;&lt;!-- check SVG --&gt;&lt;/span&gt;
+      &lt;span class="zui-upsell__label"&gt;
+        Feature name &lt;span class="zui-upsell__new"&gt;NEW&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;footer class="zui-upsell__foot"&gt;
+    &lt;div class="zui-upsell__offer"&gt;
+      &lt;span class="zui-upsell__offer-label"&gt;LAUNCH OFFER&lt;/span&gt;
+      &lt;span class="zui-upsell__offer-body"&gt;
+        Get 20% off — use code
+        &lt;span class="zui-upsell__code"&gt;PLUGINPRO20&lt;/span&gt;
+        at checkout.
+      &lt;/span&gt;
+      &lt;span class="zui-upsell__offer-note"&gt;★ for new customers only&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;a class="zui-upsell__cta" href="https://example.com/upgrade" target="_blank" rel="noopener noreferrer"&gt;
+      Upgrade to PRO &lt;span aria-hidden="true"&gt;→&lt;/span&gt;
+    &lt;/a&gt;
+  &lt;/footer&gt;
+
+&lt;/section&gt;
+
+&lt;!-- 2-column variant --&gt;
+&lt;section class="zui-upsell zui-upsell--cols-2" aria-labelledby="upsell-title-2"&gt;
+  ...
+&lt;/section&gt;</pre>
+    </div>
+
+    <!-- PHP snippet -->
+    <div class="preview-code">
+        <span class="preview-code-label">PHP — typical plugin implementation</span>
+        <pre>$features = [
+    [ 'label' => 'Email verification at checkout' ],
+    [ 'label' => 'OTP-based login authentication' ],
+    [ 'label' => 'Phone (SMS) verification', 'is_new' => true ],
+];
+?&gt;
+&lt;section class="zui-upsell" aria-labelledby="upsell-title"&gt;
+  &lt;header class="zui-upsell__head"&gt;
+    &lt;span class="zui-upsell__emblem" aria-hidden="true"&gt;
+      &lt;?php echo $render_icon( 'shield' ); ?&gt;
+    &lt;/span&gt;
+    &lt;div class="zui-upsell__head-text"&gt;
+      &lt;span class="zui-upsell__eyebrow"&gt;&lt;?php esc_html_e( 'PLUGIN PRO', 'textdomain' ); ?&gt;&lt;/span&gt;
+      &lt;h3 class="zui-upsell__title" id="upsell-title"&gt;
+        &lt;?php esc_html_e( 'Unlock PRO Features', 'textdomain' ); ?&gt;
+      &lt;/h3&gt;
+      &lt;p class="zui-upsell__sub"&gt;&lt;?php esc_html_e( 'Description here.', 'textdomain' ); ?&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;ul class="zui-upsell__features"&gt;
+    &lt;?php foreach ( $features as $feature ) : ?&gt;
+      &lt;li class="zui-upsell__feature"&gt;
+        &lt;span class="zui-upsell__check" aria-hidden="true"&gt;&lt;?php echo $render_icon( 'check' ); ?&gt;&lt;/span&gt;
+        &lt;span class="zui-upsell__label"&gt;
+          &lt;?php echo esc_html( $feature['label'] ); ?&gt;
+          &lt;?php if ( ! empty( $feature['is_new'] ) ) : ?&gt;
+            &lt;span class="zui-upsell__new"&gt;&lt;?php esc_html_e( 'NEW', 'textdomain' ); ?&gt;&lt;/span&gt;
+          &lt;?php endif; ?&gt;
+        &lt;/span&gt;
+      &lt;/li&gt;
+    &lt;?php endforeach; ?&gt;
+  &lt;/ul&gt;
+
+  &lt;footer class="zui-upsell__foot"&gt;
+    &lt;div class="zui-upsell__offer"&gt;
+      &lt;span class="zui-upsell__offer-label"&gt;&lt;?php esc_html_e( 'Launch offer', 'textdomain' ); ?&gt;&lt;/span&gt;
+      &lt;span class="zui-upsell__offer-body"&gt;
+        &lt;?php esc_html_e( 'Get 20% off — use code', 'textdomain' ); ?&gt;
+        &lt;span class="zui-upsell__code"&gt;PLUGINPRO20&lt;/span&gt;
+        &lt;?php esc_html_e( 'at checkout.', 'textdomain' ); ?&gt;
+      &lt;/span&gt;
+      &lt;span class="zui-upsell__offer-note"&gt;&lt;?php esc_html_e( '★ for new customers only', 'textdomain' ); ?&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;a class="zui-upsell__cta" href="&lt;?php echo esc_url( $upgrade_url ); ?&gt;" target="_blank" rel="noopener noreferrer"&gt;
+      &lt;?php esc_html_e( 'Upgrade to PRO', 'textdomain' ); ?&gt; &lt;span aria-hidden="true"&gt;→&lt;/span&gt;
+    &lt;/a&gt;
+  &lt;/footer&gt;
+&lt;/section&gt;</pre>
+    </div>
+</section>
+
 <section class="preview-component" id="cmp-wire-attrs">
     <div class="preview-component-head">
         <h3>Attribute summary</h3>
@@ -4702,7 +4947,7 @@ slideout.addEventListener('zui:slideoutclose',  fn);</pre>
 </div>
 
 <footer style="padding:24px; text-align:center; color:#64748b; font-size:12px; border-top:1px solid #e2e8f0; background:#fff;">
-    Zorem UI — Components Preview · v1.7.0 · Visual source of truth for plugin migrations
+    Zorem UI — Components Preview · v1.8.2 · Visual source of truth for plugin migrations
 </footer>
 
 <!-- ZUI JS bundle — powers the live "Try it" buttons in the Snackbar preview. -->
