@@ -9,6 +9,45 @@ Versioning follows [SemVer](https://semver.org/):
 
 ---
 
+## [1.8.2] — 2026-06-29
+
+### Fixed
+
+- **Upsell Panel — feature list row gap too tight** (`css/components/upsell.css`):
+  Increased `gap` row value from `10px` to `16px` so the feature checklist
+  matches the visual spacing of the reference CEV design.
+
+---
+
+## [1.8.0] — 2026-06-29
+
+### Added
+
+- **Pro Upsell Panel component** (`css/components/upsell.css`) — full-width
+  promotional section for displaying on the Settings page of a free plugin
+  to upsell the PRO version. Contains a branded header (52 px icon emblem
+  with primary blue gradient + eyebrow pill + headline + description), a
+  responsive 3-column feature checklist (`<ul>` / `<li>`) with optional
+  inline "NEW" badges, and a footer with an optional coupon offer block
+  (yellow dashed chip) and a primary blue gradient CTA anchor. Phase 2
+  (deferred — must be loaded directly via `<link>` or `wp_enqueue_style`;
+  not imported by `css/zui.css`). No JavaScript required.
+  Modifier: `.zui-upsell--cols-2` for 2-column feature layouts.
+  Built-in responsive breakpoints: 3 cols → 2 cols at 960 px → 1 col at
+  640 px with full-width stacked footer.
+- **Implementation guide section** for `zui-upsell` in
+  `ALL-ZUI-IMPLEMENTATION-GUIDE.md` — purpose, required DOM hierarchy,
+  full class reference table, modifier table, element-level details, CSS
+  load order instructions, expected visual result, common mistakes,
+  correct/incorrect code examples, and a full CEV plugin migration table
+  mapping every `cev-pro-promo__*` class to its `zui-upsell__*` equivalent.
+- **Preview entry** in `ZUI-COMPONENTS-PREVIEW.html` — live demo with all
+  19 CEV PRO features (including NEW badges), a coupon code, and the CTA
+  button; plus HTML and PHP code snippets. New "Pro Upsell" TOC group added
+  to the preview sidebar.
+
+---
+
 ## [1.7.0] — 2026-06-23
 
 ### Added

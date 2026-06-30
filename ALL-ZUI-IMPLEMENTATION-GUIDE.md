@@ -7271,6 +7271,335 @@ Reusable checklist for migrating any plugin to ZUI.
 
 ---
 
+## Pro Upsell Panel — `zui-upsell`
+
+**Phase:** 2 (deferred — not imported by `zui.css`; load `css/components/upsell.css` directly)
+
+**Purpose:** Full-width promotional panel displayed on the Settings page of a free plugin to upsell the PRO version. Contains a branded header (icon emblem + eyebrow badge + headline + description), a responsive 3-column feature checklist with optional "NEW" badges, and a footer with an optional coupon offer and a primary CTA anchor.
+
+No JavaScript is required. This component is purely static HTML.
+
+**When to use:** Place once per Settings page, directly after the main settings `<form>` and before `</main>`. Never nest inside a `.zui-card` — it is a full-width sibling of cards, not a card itself.
+
+---
+
+### Required Structure
+
+```html
+<section class="zui-upsell" aria-labelledby="upsell-title">
+
+  <!-- Header: emblem + text cluster -->
+  <header class="zui-upsell__head">
+    <span class="zui-upsell__emblem" aria-hidden="true">
+      <!-- any .zui-icon SVG — shield, star, zap, etc. -->
+      <svg class="zui-icon" ...></svg>
+    </span>
+    <div class="zui-upsell__head-text">
+      <span class="zui-upsell__eyebrow">PLUGIN PRO</span>
+      <h3 class="zui-upsell__title" id="upsell-title">Headline here</h3>
+      <p class="zui-upsell__sub">Short description (1–2 sentences).</p>
+    </div>
+  </header>
+
+  <!-- Feature grid (default: 3 columns) -->
+  <ul class="zui-upsell__features">
+
+    <!-- Plain feature -->
+    <li class="zui-upsell__feature">
+      <span class="zui-upsell__check" aria-hidden="true">
+        <svg class="zui-icon" ...><!-- check icon --></svg>
+      </span>
+      <span class="zui-upsell__label">Feature name</span>
+    </li>
+
+    <!-- Feature with NEW badge -->
+    <li class="zui-upsell__feature">
+      <span class="zui-upsell__check" aria-hidden="true">
+        <svg class="zui-icon" ...><!-- check icon --></svg>
+      </span>
+      <span class="zui-upsell__label">
+        Feature name <span class="zui-upsell__new">NEW</span>
+      </span>
+    </li>
+
+    <!-- … repeat for each feature … -->
+  </ul>
+
+  <!-- Footer: offer + CTA -->
+  <footer class="zui-upsell__foot">
+    <div class="zui-upsell__offer">
+      <span class="zui-upsell__offer-label">LAUNCH OFFER</span>
+      <span class="zui-upsell__offer-body">
+        Get 20% off — use code
+        <span class="zui-upsell__code">PLUGINPRO20</span>
+        at checkout.
+      </span>
+      <span class="zui-upsell__offer-note">★ for new customers only</span>
+    </div>
+    <a class="zui-upsell__cta" href="https://example.com/upgrade"
+       target="_blank" rel="noopener noreferrer">
+      Upgrade to PRO <span aria-hidden="true">→</span>
+    </a>
+  </footer>
+
+</section>
+```
+
+---
+
+### Required Classes
+
+| Class | Element | Required |
+|---|---|---|
+| `.zui-upsell` | Root `<section>` | Yes |
+| `.zui-upsell__head` | `<header>` inside root | Yes |
+| `.zui-upsell__emblem` | Icon container `<span>` | Yes |
+| `.zui-upsell__head-text` | Text wrapper `<div>` | Yes |
+| `.zui-upsell__eyebrow` | Eyebrow badge `<span>` | Yes |
+| `.zui-upsell__title` | `<h3>` headline | Yes |
+| `.zui-upsell__sub` | Description `<p>` | Yes |
+| `.zui-upsell__features` | Feature list `<ul>` | Yes |
+| `.zui-upsell__feature` | Each feature `<li>` | Yes |
+| `.zui-upsell__check` | Check circle `<span>` | Yes |
+| `.zui-upsell__label` | Feature text `<span>` | Yes |
+| `.zui-upsell__foot` | `<footer>` inside root | Yes |
+| `.zui-upsell__cta` | CTA anchor `<a>` | Yes |
+
+### Optional Classes
+
+| Class | Element | Effect |
+|---|---|---|
+| `.zui-upsell__offer` | `<div>` inside `__foot` | Coupon offer block (omit if no coupon) |
+| `.zui-upsell__offer-label` | `<span>` | Small all-caps label ("LAUNCH OFFER") |
+| `.zui-upsell__offer-body` | `<span>` | Sentence containing the code |
+| `.zui-upsell__code` | `<span>` inside `__offer-body` | Monospace coupon chip |
+| `.zui-upsell__offer-note` | `<span>` | Disclaimer text |
+| `.zui-upsell__new` | `<span>` inside `__label` | Purple "NEW" badge |
+
+### Modifier
+
+| Modifier | Applied to | Effect |
+|---|---|---|
+| `.zui-upsell--cols-2` | Root `.zui-upsell` | Feature grid uses 2 columns instead of 3 |
+
+Responsive breakpoints are built in regardless of modifier:
+- ≤ 960 px → 2 columns
+- ≤ 640 px → 1 column, full-width CTA
+
+---
+
+### BEM Element Hierarchy
+
+```
+.zui-upsell
+├── .zui-upsell__head
+│     ├── .zui-upsell__emblem           ← icon container
+│     └── .zui-upsell__head-text
+│           ├── .zui-upsell__eyebrow    ← "PLUGIN PRO" pill
+│           ├── .zui-upsell__title      ← <h3>
+│           └── .zui-upsell__sub        ← <p>
+├── .zui-upsell__features               ← <ul> grid
+│     └── .zui-upsell__feature (×N)     ← <li>
+│           ├── .zui-upsell__check      ← green circle + check icon
+│           └── .zui-upsell__label      ← text (+ optional .zui-upsell__new)
+└── .zui-upsell__foot
+      ├── .zui-upsell__offer            ← coupon block (optional)
+      │     ├── .zui-upsell__offer-label
+      │     ├── .zui-upsell__offer-body
+      │     │     └── .zui-upsell__code ← coupon chip
+      │     └── .zui-upsell__offer-note
+      └── .zui-upsell__cta              ← <a> upgrade button
+```
+
+---
+
+### Nested Element Details
+
+**`.zui-upsell__emblem`**
+— 52 × 52 px rounded square with a primary blue gradient background and white foreground color. Place a `.zui-icon` SVG (26 × 26 px) directly inside. The shield icon is the canonical choice for security/verification plugins; use whatever fits your plugin's brand.
+
+**`.zui-upsell__eyebrow`**
+— Small all-caps pill rendered in primary-100 tint with primary-700 text. Set it to your plugin's PRO product name (e.g., "CEV PRO", "AST PRO").
+
+**`.zui-upsell__check`**
+— 18 × 18 px green circle (success token colors). Place a `.zui-icon` check SVG with `stroke-width="3"` inside for the canonical look.
+
+**`.zui-upsell__new`**
+— Inline purple badge. Place directly inside `.zui-upsell__label` after the feature text. No space element needed — the `margin-inline-start: 4px` provides the gap.
+
+**`.zui-upsell__code`**
+— Yellow gradient monospace chip with a dashed amber border. Uses `--zui-font-mono`. Always use `text-transform: uppercase` on the content itself (the CSS does not enforce case).
+
+**`.zui-upsell__cta`**
+— `<a>` anchor styled as a blue gradient pill button. Must have `target="_blank" rel="noopener noreferrer"` since it links to an external sales page. The `→` arrow should be wrapped in `<span aria-hidden="true">` to keep it decorative for screen readers.
+
+---
+
+### Parent Requirements
+
+- Must be inside `.zui-scope` (required by all ZUI components).
+- Must **not** be nested inside `.zui-card`. Place as a direct child of the page's `<main>` or content wrapper.
+
+### Child Requirements
+
+- `.zui-upsell__features` must be a `<ul>` element; each feature must be a `<li>`.
+- `.zui-upsell__emblem` requires exactly one `.zui-icon` SVG as a direct child.
+- `.zui-upsell__check` requires exactly one `.zui-icon` SVG as a direct child.
+
+---
+
+### CSS Load Order
+
+`upsell.css` is **Phase 2** — it is not imported by `zui.css`. Load it explicitly in the plugin's settings page enqueue:
+
+```php
+wp_enqueue_style(
+    'my-plugin-zui-upsell',
+    plugin_dir_url( __FILE__ ) . 'assets/zui/css/components/upsell.css',
+    [ 'my-plugin-zui' ],
+    '1.8.0'
+);
+```
+
+Or if you load ZUI CSS files directly via `<link>` in a PHP template:
+
+```php
+<link rel="stylesheet" href="<?php echo esc_url( $zui_url . 'css/components/upsell.css' ); ?>">
+```
+
+---
+
+### Expected Visual Result
+
+- A card-like panel with a 4 px blue top accent stripe and a subtle blue-tinted background gradient.
+- Header row: 52 px blue gradient icon square on the left; to the right, a small all-caps pill, a large bold headline, and a muted description.
+- Feature grid: 3 responsive columns, each row being a green check circle followed by feature text. Features with `.zui-upsell__new` show a small purple "NEW" badge inline.
+- Footer: light blue tinted strip; on the left, a vertically stacked "LAUNCH OFFER" label + coupon sentence with a yellow dashed chip + disclaimer; on the right, a blue gradient pill button.
+
+---
+
+### Common Mistakes
+
+| Mistake | Result | Fix |
+|---|---|---|
+| Placing `.zui-upsell` inside `.zui-card` | Extra padding + border inside a card | Place `.zui-upsell` as a sibling of `.zui-card`, not inside one |
+| Using `<div>` for `__features` instead of `<ul>` | Grid renders but accessibility broken | Use `<ul>` / `<li>` |
+| Missing `id` on `__title` + missing `aria-labelledby` on root | Section has no accessible name | Add matching `id` / `aria-labelledby` pair |
+| Omitting `aria-hidden="true"` on `__emblem` and `__check` | Screen readers announce decorative icons | Add `aria-hidden="true"` to both |
+| Loading `upsell.css` after plugin-specific CSS that targets `.cev-pro-promo` | No conflict — they are separate class families | n/a |
+| Using `<button>` for `__cta` | Opens same tab if not wired; semantically wrong for external nav | Always use `<a href="…" target="_blank">` |
+
+---
+
+### Correct Example (CEV implementation)
+
+```html
+<section class="zui-upsell" aria-labelledby="cev-upsell-title">
+
+  <header class="zui-upsell__head">
+    <span class="zui-upsell__emblem" aria-hidden="true">
+      <?php echo $render_icon( 'shield' ); ?>
+    </span>
+    <div class="zui-upsell__head-text">
+      <span class="zui-upsell__eyebrow"><?php esc_html_e( 'CEV PRO', 'customer-email-verification-for-woocommerce' ); ?></span>
+      <h3 class="zui-upsell__title" id="cev-upsell-title">
+        <?php esc_html_e( 'Unlock Advanced Email Verification with CEV PRO', 'customer-email-verification-for-woocommerce' ); ?>
+      </h3>
+      <p class="zui-upsell__sub">
+        <?php esc_html_e( 'Secure your WooCommerce store with advanced email verification, login authentication, analytics, and anti-spam controls.', 'customer-email-verification-for-woocommerce' ); ?>
+      </p>
+    </div>
+  </header>
+
+  <ul class="zui-upsell__features">
+    <?php foreach ( $cev_pro_features as $feature ) : ?>
+      <li class="zui-upsell__feature">
+        <span class="zui-upsell__check" aria-hidden="true"><?php echo $render_icon( 'check' ); ?></span>
+        <span class="zui-upsell__label">
+          <?php echo esc_html( $feature['label'] ); ?>
+          <?php if ( ! empty( $feature['is_new'] ) ) : ?>
+            <span class="zui-upsell__new"><?php esc_html_e( 'NEW', 'customer-email-verification-for-woocommerce' ); ?></span>
+          <?php endif; ?>
+        </span>
+      </li>
+    <?php endforeach; ?>
+  </ul>
+
+  <footer class="zui-upsell__foot">
+    <div class="zui-upsell__offer">
+      <span class="zui-upsell__offer-label"><?php esc_html_e( 'Launch offer', 'customer-email-verification-for-woocommerce' ); ?></span>
+      <span class="zui-upsell__offer-body">
+        <?php esc_html_e( 'Get 20% off — use code', 'customer-email-verification-for-woocommerce' ); ?>
+        <span class="zui-upsell__code">CEVPRO20</span>
+        <?php esc_html_e( 'at checkout.', 'customer-email-verification-for-woocommerce' ); ?>
+      </span>
+      <span class="zui-upsell__offer-note"><?php esc_html_e( '★ for new customers only', 'customer-email-verification-for-woocommerce' ); ?></span>
+    </div>
+    <a class="zui-upsell__cta" href="<?php echo esc_url( $cev_upgrade_url ); ?>"
+       target="_blank" rel="noreferrer noopener">
+      <?php esc_html_e( 'Upgrade to CEV PRO', 'customer-email-verification-for-woocommerce' ); ?>
+      <span aria-hidden="true">→</span>
+    </a>
+  </footer>
+
+</section>
+```
+
+---
+
+### Incorrect Example
+
+```html
+<!-- WRONG: nested inside a .zui-card — adds double border + padding -->
+<div class="zui-card">
+  <section class="zui-upsell">…</section>
+</div>
+
+<!-- WRONG: using <div> for the feature list — breaks list semantics -->
+<div class="zui-upsell__features">
+  <div class="zui-upsell__feature">…</div>
+</div>
+
+<!-- WRONG: CTA as a <button> — wrong semantic for external navigation -->
+<button class="zui-upsell__cta">Upgrade to PRO →</button>
+```
+
+---
+
+### Migration Notes (CEV plugin)
+
+CEV currently uses its own `cev-pro-promo` class family scoped to `.zui-scope.cev-admin`. To migrate:
+
+1. Replace every `cev-pro-promo` class with the corresponding `zui-upsell` class per the table below.
+2. Load `upsell.css` from the ZUI library instead of keeping the styles in `cev-admin.css`.
+3. Delete the `cev-pro-promo` block from `cev-admin.css` once the new markup is verified.
+
+| Old class | New class |
+|---|---|
+| `cev-pro-promo` | `zui-upsell` |
+| `cev-pro-promo__head` | `zui-upsell__head` |
+| `cev-pro-promo__emblem` | `zui-upsell__emblem` |
+| `cev-pro-promo__head-text` | `zui-upsell__head-text` |
+| `cev-pro-promo__eyebrow` | `zui-upsell__eyebrow` |
+| `cev-pro-promo__title` | `zui-upsell__title` |
+| `cev-pro-promo__sub` | `zui-upsell__sub` |
+| `cev-pro-promo__features` | `zui-upsell__features` |
+| `cev-pro-promo__feature` | `zui-upsell__feature` |
+| `cev-pro-promo__check` | `zui-upsell__check` |
+| `cev-pro-promo__feature-label` | `zui-upsell__label` |
+| `cev-pro-promo__new` | `zui-upsell__new` |
+| `cev-pro-promo__foot` | `zui-upsell__foot` |
+| `cev-pro-promo__offer` | `zui-upsell__offer` |
+| `cev-pro-promo__offer-label` | `zui-upsell__offer-label` |
+| `cev-pro-promo__offer-body` | `zui-upsell__offer-body` |
+| `cev-pro-promo__code` | `zui-upsell__code` |
+| `cev-pro-promo__offer-note` | `zui-upsell__offer-note` |
+| `cev-pro-promo__cta` | `zui-upsell__cta` |
+
+No markup structure changes are needed — the DOM hierarchy is identical.
+
+---
+
 **End of guide.**
 
 If you follow every documented structure exactly, the library CSS will
