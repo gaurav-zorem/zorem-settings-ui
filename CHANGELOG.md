@@ -9,6 +9,78 @@ Versioning follows [SemVer](https://semver.org/):
 
 ---
 
+## [1.8.4] — 2026-06-30
+
+### Added
+
+- **PRO Feature Lock component** (`css/components/pro-feature.css`) —
+  inline indicator placed inside a `.zui-row__control` next to a disabled
+  toggle/checkbox to flag a PRO-only feature. Three siblings: disabled
+  control + solid-blue `.zui-pro-feature__badge` pill + soft-tinted
+  `.zui-pro-feature__lock` 28 × 28 px chip with a lock icon. Promoted
+  from AST-local `.ast-pro-feature-row` / `.ast-pro-feature-lock` styles
+  so every Zorem plugin renders the indicator identically. Phase 1 —
+  registered in the `zui.css` aggregator under "Inline info helpers"
+  alongside `tipbox.css` and `lock-section.css`. Self-contained — no
+  `badge.css` dependency.
+- **Lock Section badge self-contained** (`css/components/lock-section.css`):
+  added `.zui-lock-section__badge` rule with the blue-pill style that
+  was previously only defined inside AST's `ast-settings.css`. The
+  optional "PRO" badge inside `.zui-lock-section__title` now renders
+  correctly anywhere the library is loaded — no AST-local styles
+  needed and no dependency on `badge.css`.
+- **Implementation guide sections** for `zui-pro-feature` and the
+  updated `zui-lock-section__badge` in `ALL-ZUI-IMPLEMENTATION-GUIDE.md`.
+- **Preview entries** in `ZUI-COMPONENTS-PREVIEW.html` — live demo +
+  HTML snippet for `.zui-pro-feature` (disabled toggle + PRO badge +
+  lock chip) and updated Lock Section preview to use the new
+  `.zui-lock-section__badge` class. Both entries added to the preview
+  sidebar nav.
+
+### Fixed
+
+- **Primary button — anchor underline still visible** (`css/components/button.css`):
+  `.zui-btn-primary` was missing `text-decoration: none`, so when used
+  on an `<a>` (Upgrade CTAs, Lock Section CTA, Upsell CTA) the default
+  anchor underline bled through. Added the rule so primary buttons
+  always render without an underline regardless of element type.
+- **Preview HTML missing `lock-section.css` link**
+  (`ZUI-COMPONENTS-PREVIEW.html`): the per-component `<link>` list in
+  the preview's `<head>` never got a stylesheet entry for
+  `lock-section.css` when the component was first added in v1.8.3, so
+  the Lock Section live preview rendered unstyled. Added the missing
+  link tag alongside `tipbox.css`.
+
+---
+
+## [1.8.3] — 2026-06-30
+
+### Added
+
+- **Lock Section component** (`css/components/lock-section.css`) — centered
+  PRO-upgrade promo card used at the top of a PRO-only section. Renders an
+  icon emblem, a title with inline PRO badge, a description paragraph, and
+  a primary CTA anchor; the fields below can then be rendered in a
+  read-only / disabled state so users still see what they'd get while
+  being directed to the upgrade CTA. Promoted from an AST-local component
+  to a shared library component (Phase 1 — registered in `css/zui.css`
+  aggregator under "Inline info helpers" alongside `tipbox.css`).
+- **`lock` icon** added to `icons.php` (Lucide outline padlock) — used by
+  `.zui-lock-section__icon` and any other lock-themed UI.
+- **Implementation guide section** for `zui-lock-section` in
+  `ALL-ZUI-IMPLEMENTATION-GUIDE.md` — purpose, required DOM hierarchy,
+  full class reference, optional `__preview` sibling pattern for dimming
+  the gated field area, element-level details, expected visual result,
+  common mistakes and correct/incorrect examples. Inserted right after the
+  Tipbox section so it lives alongside the other "Inline info helpers".
+- **Preview entry** in `ZUI-COMPONENTS-PREVIEW.html` — live demo of a
+  Lock Section with the canonical lock icon, an inline PRO badge, a
+  description and a primary CTA, plus an HTML snippet showing both the
+  banner and the optional `__preview` sibling. New "Lock Section" link
+  added to the preview sidebar between Tipbox and Tooltip.
+
+---
+
 ## [1.8.2] — 2026-06-29
 
 ### Fixed

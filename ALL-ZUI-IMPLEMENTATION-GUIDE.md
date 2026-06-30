@@ -4140,6 +4140,253 @@ tipbox adoption until inline styles are removed.
 
 ---
 
+## Lock Section (`.zui-lock-section`)
+
+### Purpose
+
+Centered PRO-upgrade promo card used at the top of a PRO-only section in a
+free plugin's Settings page. Renders a round icon emblem + a title (often
+followed by a "PRO" badge) + a short description + a primary CTA. The
+section's actual fields are rendered **below** this banner in a read-only /
+disabled state so users still see the gated UI while being directed to the
+upgrade CTA.
+
+### Required Structure
+
+```html
+<div class="zui-lock-section">
+  <div class="zui-lock-section__icon">
+    <svg class="zui-icon"><!-- lock icon --></svg>
+  </div>
+  <h3 class="zui-lock-section__title">
+    Unlock Automated FTP Imports
+    <span class="zui-lock-section__badge">PRO</span>
+  </h3>
+  <p class="zui-lock-section__desc">
+    Schedule a remote CSV pickup so tracking numbers import on a cron — fully hands-off fulfillment.
+  </p>
+  <a class="zui-btn-primary zui-lock-section__cta" href="https://example.com/upgrade"
+     target="_blank" rel="noopener noreferrer">
+    Upgrade to PRO
+  </a>
+</div>
+
+<!-- Optional: dimmed read-only preview of the gated fields -->
+<div class="zui-lock-section__preview">
+  <!-- Normal .zui-row / .zui-input markup, rendered visible but inert -->
+</div>
+```
+
+### Required classes
+
+- `.zui-lock-section`
+- `.zui-lock-section__icon`
+- `.zui-lock-section__title`
+- `.zui-lock-section__desc`
+- `.zui-lock-section__cta` (combine with `.zui-btn-primary`)
+
+### Optional classes
+
+| Class | Element | Effect |
+|---|---|---|
+| `.zui-lock-section__preview` | `<div>` placed **after** the lock-section | Dims the gated field area (`opacity: 0.55`) and disables pointer events + selection so the original fields can be shown as a read-only preview |
+| `.zui-lock-section__badge` | `<span>` inside `__title` | Inline "PRO" pill badge next to the headline — small blue chip with white uppercase text, fully self-contained (no separate badge.css dependency) |
+
+### Variants
+
+None.
+
+### Modifiers
+
+None.
+
+### Nested elements
+
+- **`.zui-lock-section__icon`** — 48 × 48 px circle, primary-50 background, primary foreground color. Place exactly one `.zui-icon` SVG (22 × 22 px) inside — the `lock` icon is the canonical choice; any thematic icon works.
+- **`.zui-lock-section__title`** — `<h3>` rendered inline-flex with a 10 px gap so an inline `.zui-lock-section__badge` chip sits next to the headline without extra wrappers.
+- **`.zui-lock-section__desc`** — `<p>` with a max-width of 480 px so long descriptions wrap into a readable column rather than spanning the full card width.
+- **`.zui-lock-section__cta`** — `<a>` anchor styled as a primary blue gradient pill button. Combine with `.zui-btn-primary` for the button look. Must have `target="_blank" rel="noopener noreferrer"` for external upgrade URLs.
+
+### Parent requirements
+
+Inside `.zui-scope`. Typically placed at the top of a `.zui-section` or as the only child of a `.zui-card` body so the centered layout reads correctly.
+
+### Child requirements
+
+Icon + title + desc + cta in that order. Skipping the icon collapses the visual identity of the card.
+
+### CSS load order
+
+`lock-section.css` is **Phase 1** — registered in the `zui.css` aggregator under "Inline info helpers" (alongside `tipbox.css`). No separate enqueue is required when the consumer plugin loads `zui.css`.
+
+### Expected visual result
+
+- Centered card with surface background, 1 px border, `--zui-radius-xl` rounded corners, and `--zui-shadow-xs` soft shadow.
+- 48 × 48 px round blue-tinted emblem on top with a primary-blue lock icon.
+- Bold 18 px title with an inline "PRO" badge to the right.
+- Muted 13 px description paragraph (max 480 px wide), centered.
+- Primary blue gradient CTA button (min-width 160 px) at the bottom.
+- If `.zui-lock-section__preview` follows, the gated fields below appear at 55 % opacity and cannot be interacted with.
+
+### Common mistakes
+
+| Mistake | Result | Fix |
+|---|---|---|
+| Omitting `.zui-btn-primary` on the CTA | Anchor renders as a plain blue link | Combine both classes on the same `<a>` |
+| Nesting `.zui-lock-section__preview` **inside** `.zui-lock-section` | Whole banner gets dimmed including its CTA | Place `__preview` as a **sibling** below the lock-section |
+| Adding multiple icons inside `__icon` | Layout breaks (flex centering only works with one child) | Keep exactly one `.zui-icon` SVG inside `__icon` |
+| Using `<button>` for the CTA | Wrong semantic for external upgrade nav + loses link behavior | Always use `<a href="…" target="_blank">` |
+
+### Correct example
+
+(See Required Structure above.)
+
+### Incorrect example
+
+```html
+<!-- WRONG: preview nested inside lock-section — dims the CTA too -->
+<div class="zui-lock-section">
+  <div class="zui-lock-section__icon">…</div>
+  <h3 class="zui-lock-section__title">…</h3>
+  <p class="zui-lock-section__desc">…</p>
+  <a class="zui-btn-primary zui-lock-section__cta">Upgrade</a>
+  <div class="zui-lock-section__preview">…</div>  <!-- should be a sibling, not a child -->
+</div>
+
+<!-- WRONG: CTA missing .zui-btn-primary — renders as a bare link -->
+<a class="zui-lock-section__cta" href="…">Upgrade to PRO</a>
+```
+
+### Migration notes
+
+Replace ad-hoc "upgrade banner" markup at the top of PRO-only tabs (FTP import, PayPal sync, etc.) with `.zui-lock-section`. Move the field rows that were previously hidden into a sibling `.zui-lock-section__preview` wrapper so users can see what they'd unlock.
+
+---
+
+## PRO Feature Lock (`.zui-pro-feature`)
+
+### Purpose
+
+Compact two-element indicator — a solid-blue "PRO" pill plus a soft-tinted rounded-square chip containing a lock icon — used anywhere a setting should be visually flagged as PRO-only. The component is **layout-only** for the badge + lock pair. It does **not** include the disabled control next to it; the plugin places this pair wherever the indicator belongs (next to a disabled toggle in a settings row, in a tab label, on a card header, etc.).
+
+### Required Structure
+
+```html
+<span class="zui-pro-feature">
+  <span class="zui-pro-feature__badge">PRO</span>
+  <span class="zui-pro-feature__lock" aria-hidden="true">
+    <svg class="zui-icon"><!-- lock --></svg>
+  </span>
+</span>
+```
+
+### Required classes
+
+- `.zui-pro-feature` (wrapper — provides inline-flex + 8 px gap layout)
+- `.zui-pro-feature__badge`
+- `.zui-pro-feature__lock`
+
+### Optional classes
+
+None — the badge and lock chip are always rendered together.
+
+### Variants
+
+None.
+
+### Modifiers
+
+None.
+
+### Nested elements
+
+- **`.zui-pro-feature`** — `inline-flex` wrapper with `align-items: center` and an 8 px gap so the badge and lock chip line up horizontally as one unit.
+- **`.zui-pro-feature__badge`** — solid blue pill (`--zui-primary` background, white text, 11 px bold, uppercase). Self-contained — does **not** require `badge.css`.
+- **`.zui-pro-feature__lock`** — 28 × 28 px rounded square with a soft primary-tinted background (`color-mix` of the primary token at 18 % opacity) and primary-colored foreground. Place exactly one `.zui-icon` SVG (14 × 14 px) inside; the `lock` icon is the canonical choice.
+
+### Parent requirements
+
+Inside `.zui-scope`. The wrapper is `inline-flex`, so it can sit on any line of content — in a `.zui-row__control`, a tab label, a card header, a list item, etc.
+
+### Child requirements
+
+Exactly two siblings inside `.zui-pro-feature` in this order:
+1. `.zui-pro-feature__badge` containing the text "PRO".
+2. `.zui-pro-feature__lock` containing exactly one `.zui-icon` SVG.
+
+### Pairing with a disabled control
+
+When the indicator sits next to a disabled control (a `.zui-toggle`, checkbox, etc.) in a settings row, the layout is the **plugin's** responsibility — typically by setting the wrapping `.zui-row__control` to `display: inline-flex; align-items: center; gap: 8px;` so the control and the `.zui-pro-feature` unit sit on one line:
+
+```html
+<div class="zui-row zui-row--inline">
+  <div class="zui-row__head">
+    <span class="zui-row__label">PRO-only feature</span>
+    <p class="zui-row__desc">Short description.</p>
+  </div>
+  <div class="zui-row__control" style="display:inline-flex;align-items:center;gap:8px;">
+    <label class="zui-toggle" aria-disabled="true">
+      <input type="checkbox" class="zui-toggle__input" disabled>
+      <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+    </label>
+    <span class="zui-pro-feature">
+      <span class="zui-pro-feature__badge">PRO</span>
+      <span class="zui-pro-feature__lock" aria-hidden="true">
+        <svg class="zui-icon"><!-- lock --></svg>
+      </span>
+    </span>
+  </div>
+</div>
+```
+
+The library does not impose this layout because not every plugin pairs the indicator with a toggle — some show it standalone or alongside a checkbox, select, or static text.
+
+### CSS load order
+
+`pro-feature.css` is **Phase 1** — registered in the `zui.css` aggregator under "Inline info helpers" alongside `tipbox.css` and `lock-section.css`. No separate enqueue needed when the consumer plugin loads `zui.css`.
+
+### Expected visual result
+
+- A small solid-blue "PRO" pill with white uppercase text.
+- Followed by a 28 × 28 px soft-blue rounded square containing a small lock icon.
+- The two elements sit on one line with an 8 px gap, vertically centered, as a single visual unit.
+
+### Common mistakes
+
+| Mistake | Result | Fix |
+|---|---|---|
+| Putting the disabled control inside `.zui-pro-feature` | Library wrapper grows beyond the badge + lock pair, mixing plugin responsibility into the component | Keep the control as a **sibling** of `.zui-pro-feature`, not a child |
+| Using a different icon inside `__lock` | Visual cue stops matching the rest of the Zorem family | Use the canonical `lock` icon |
+| Placing the badge after the lock chip | Order doesn't match the design reference | Always: `__badge` then `__lock` |
+| Wrapping `.zui-pro-feature` in a block-level element with no inline-flex parent | Indicator sits on its own line instead of inline with surrounding text | Either let surrounding context flow inline, or wrap the row in `display: inline-flex` |
+
+### Correct example
+
+(See Required Structure above.)
+
+### Incorrect example
+
+```html
+<!-- WRONG: disabled control nested inside .zui-pro-feature -->
+<span class="zui-pro-feature">
+  <label class="zui-toggle" aria-disabled="true">…</label>
+  <span class="zui-pro-feature__badge">PRO</span>
+  <span class="zui-pro-feature__lock">…</span>
+</span>
+
+<!-- WRONG: badge after lock chip -->
+<span class="zui-pro-feature">
+  <span class="zui-pro-feature__lock">…</span>
+  <span class="zui-pro-feature__badge">PRO</span>
+</span>
+```
+
+### Migration notes
+
+Replace any ad-hoc "PRO label + lock chip" markup (commonly an AST-local `.ast-pro-feature-lock` chip with a local `.zui-locked__badge` pill) with the standalone `.zui-pro-feature` wrapper. The new component preserves the exact visual but moves the styles into the shared library so every Zorem plugin renders the indicator identically. Plugins keep responsibility for the surrounding row layout — the library wrapper only owns the badge + lock pair.
+
+---
+
 ## Tooltip (`.zui-tooltip`)
 
 ### Purpose

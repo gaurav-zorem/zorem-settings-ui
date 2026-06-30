@@ -55,6 +55,8 @@
 
 /* ---- Inline info helpers ---- */
 @import url("./components/tipbox.css");
+@import url("./components/lock-section.css");
+@import url("./components/pro-feature.css");
 
 /* ---- Overlays ---- */
 @import url("./components/menu.css");
