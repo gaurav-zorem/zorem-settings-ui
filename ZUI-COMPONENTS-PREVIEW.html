@@ -67,6 +67,7 @@
 <link rel="stylesheet" href="css/components/lic-eco.css">
 <link rel="stylesheet" href="css/components/lic-plugin.css">
 <link rel="stylesheet" href="css/components/upsell.css">
+<link rel="stylesheet" href="css/components/accordion.css">
 
 <style>
 /* ============================================================
@@ -313,7 +314,7 @@ body.preview-doc {
 <div class="preview-topbar">
     <div>
         <h1>Zorem UI — Components Preview</h1>
-        <small>Visual source of truth · v1.8.4 · every component, every variant</small>
+        <small>Visual source of truth · v1.9.1 · every component, every variant</small>
     </div>
     <a href="ALL-ZUI-IMPLEMENTATION-GUIDE.md" target="_blank">Implementation Guide</a>
 </div>
@@ -378,6 +379,7 @@ body.preview-doc {
     <h3>Modals</h3>
     <ul>
         <li><a href="#cmp-modal">Modal</a></li>
+        <li><a href="#cmp-modal-consent">Consent / Opt-in Modal</a></li>
         <li><a href="#cmp-field">Modal Field</a></li>
         <li><a href="#cmp-upload">Upload Field</a></li>
     </ul>
@@ -424,6 +426,10 @@ body.preview-doc {
     <h3>Pro Upsell</h3>
     <ul>
         <li><a href="#cmp-upsell">Pro Upsell Panel</a></li>
+    </ul>
+    <h3>Collapsibles</h3>
+    <ul>
+        <li><a href="#cmp-accordion">Accordion</a></li>
     </ul>
     <h3>Auto-wiring (JS)</h3>
     <ul>
@@ -2822,6 +2828,106 @@ input.addEventListener('click', function () {
     </div>
 </section>
 
+<!-- CONSENT / OPT-IN MODAL -->
+<section class="preview-component" id="cmp-modal-consent">
+    <div class="preview-component-head">
+        <h3>Consent / Opt-in Modal</h3>
+        <code>.zui-modal + .zui-modal__dialog--wide + .zui-modal__prose + .zui-modal__optin</code>
+        <p>Canonical composition for opt-in / usage-tracking / welcome modals: wider dialog, long-form paragraphs in the body, a divided opt-in checkbox cluster below the copy, and a split footer (primary action on the left, "Skip" on the right). Reuses <code>.zui-modal</code> chrome — three small helpers do the rest.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview (inline render — normally fixed-position)</span>
+        <div class="preview-stage preview-modal-stage">
+            <div class="zui-scope">
+                <div class="zui-modal" id="demo-consent-modal">
+                    <div class="zui-modal__backdrop" data-zui-modal-close></div>
+                    <div class="zui-modal__dialog zui-modal__dialog--wide">
+                        <div class="zui-modal__head">
+                            <h3 class="zui-modal__title">Thank you for installing the SMS for WooCommerce plugin</h3>
+                        </div>
+                        <div class="zui-modal__body">
+                            <div class="zui-modal__prose">
+                                <p>Thank you for updating to SMS for WooCommerce! We recently introduced an opt-in feature that allows us to collect basic usage data from your website.</p>
+                                <p>We collect this data to help us improve the plugin and make the plugin more compatible with other plugins and different WooCommerce configurations. The data we collect is used for statistical analysis purposes only and will be kept confidential. We respect your privacy and handle your information securely.</p>
+                                <p>The data we collect includes basic WordPress environment information and WooCommerce data. This includes information about your site's WordPress version, theme, active plugins, WooCommerce version, and related settings. The collected data does not include any personal information, customer data, or order information.</p>
+                                <p>For more information about the data we collect and how we use it, please visit our <a href="https://zorem.com" target="_blank" rel="noopener noreferrer">website</a>.</p>
+                            </div>
+                            <div class="zui-modal__optin">
+                                <p class="zui-modal__optin-label">To opt in, please check the boxes below:</p>
+                                <label class="zui-checkbox">
+                                    <input type="hidden" name="email_optin" value="0">
+                                    <input type="checkbox" class="zui-checkbox__input" name="email_optin" value="1" checked>
+                                    <span class="zui-checkbox__box"></span>
+                                    <span class="zui-checkbox__label">Opt in to get email notifications for security &amp; feature updates</span>
+                                </label>
+                                <label class="zui-checkbox">
+                                    <input type="hidden" name="usage_optin" value="0">
+                                    <input type="checkbox" class="zui-checkbox__input" name="usage_optin" value="1" checked>
+                                    <span class="zui-checkbox__box"></span>
+                                    <span class="zui-checkbox__label">Opt in to share some basic WordPress environment info</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="zui-modal__foot">
+                            <button type="button" class="zui-btn-primary">Allow &amp; Continue</button>
+                            <button type="button" class="zui-btn-secondary" data-zui-modal-close>Skip</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — canonical structure</span>
+        <pre>&lt;div class="zui-modal" id="consent-modal" hidden&gt;
+
+  &lt;div class="zui-modal__backdrop" data-zui-modal-close&gt;&lt;/div&gt;
+
+  &lt;div class="zui-modal__dialog zui-modal__dialog--wide"&gt;
+
+    &lt;div class="zui-modal__head"&gt;
+      &lt;h3 class="zui-modal__title"&gt;Thank you for installing …&lt;/h3&gt;
+    &lt;/div&gt;
+
+    &lt;div class="zui-modal__body"&gt;
+
+      &lt;!-- Long-form explanatory copy — one &lt;p&gt; per paragraph --&gt;
+      &lt;div class="zui-modal__prose"&gt;
+        &lt;p&gt;Thank you for updating …&lt;/p&gt;
+        &lt;p&gt;We collect this data …&lt;/p&gt;
+        &lt;p&gt;The data we collect includes …&lt;/p&gt;
+        &lt;p&gt;For more information, visit our &lt;a href="…"&gt;website&lt;/a&gt;.&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Opt-in checkbox cluster, divided from the prose above --&gt;
+      &lt;div class="zui-modal__optin"&gt;
+        &lt;p class="zui-modal__optin-label"&gt;To opt in, please check the boxes below:&lt;/p&gt;
+        &lt;label class="zui-checkbox"&gt;
+          &lt;input type="hidden" name="email_optin" value="0"&gt;
+          &lt;input type="checkbox" class="zui-checkbox__input" name="email_optin" value="1" checked&gt;
+          &lt;span class="zui-checkbox__box"&gt;&lt;/span&gt;
+          &lt;span class="zui-checkbox__label"&gt;Opt in to get email notifications …&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;label class="zui-checkbox"&gt; … &lt;/label&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+    &lt;!-- Split footer: primary LEFT, skip RIGHT (default __foot already
+         does justify-content: space-between). --&gt;
+    &lt;div class="zui-modal__foot"&gt;
+      &lt;button type="button" class="zui-btn-primary"&gt;Allow &amp;amp; Continue&lt;/button&gt;
+      &lt;button type="button" class="zui-btn-secondary" data-zui-modal-close&gt;Skip&lt;/button&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Trigger --&gt;
+&lt;button type="button" data-zui-modal-toggle="consent-modal"&gt;Show consent modal&lt;/button&gt;</pre>
+    </div>
+</section>
+
 <!-- MODAL FIELD -->
 <section class="preview-component" id="cmp-field">
     <div class="preview-component-head">
@@ -4953,6 +5059,292 @@ document.addEventListener('click', function (e) {
     </div>
 </section>
 
+<!-- ============================================================
+     COLLAPSIBLES
+     ============================================================ -->
+<div class="preview-group" id="grp-accordion">
+    <h2>Collapsibles</h2>
+    <p>Vertical stack of self-contained cards, each with a clickable head and a hidden body. Head content is arbitrary — plain text, a status badge, an icon + label, etc. — with an optional right-aligned controls slot.</p>
+</div>
+
+<!-- ACCORDION -->
+<section class="preview-component" id="cmp-accordion">
+    <div class="preview-component-head">
+        <h3>Accordion</h3>
+        <code>.zui-accordion</code>
+        <p>Click any head to toggle its body. Multi-open by default; add <code>.zui-accordion--single</code> for one-open-at-a-time. Auto-wired by <code>js/zui.js</code> — no manual init required. Emits <code>zui:accordiontoggle</code> on the item.</p>
+    </div>
+
+    <!-- Live: multi-open with status badges (SMS Order Status pattern) -->
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview — status-badge heads with inline toggle</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding: 24px; background: #f8fafc;">
+                <div class="zui-accordion">
+
+                    <!-- Item 1: closed, warning badge -->
+                    <div class="zui-accordion__item">
+                        <button type="button" class="zui-accordion__head" aria-expanded="false">
+                            <span class="zui-accordion__label">
+                                <span class="zui-badge zui-badge--warning">
+                                    <span class="zui-badge__dot"></span>
+                                    Pending payment
+                                </span>
+                            </span>
+                            <span class="zui-accordion__controls">
+                                <label class="zui-toggle" onclick="event.stopPropagation();">
+                                    <input type="hidden" name="pending_enabled_1" value="0">
+                                    <input type="checkbox" class="zui-toggle__input" name="pending_enabled_1" value="1">
+                                    <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                                </label>
+                                <span class="zui-accordion__chevron" aria-hidden="true">
+                                    <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="zui-accordion__body" hidden>
+                            <p style="margin: 0; color: #475569; font-size: 13px;">Body content goes here — form rows, textarea, merge tags, buttons, etc.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: open (default), info badge, toggle checked -->
+                    <div class="zui-accordion__item is-open" data-zui-accordion-default-open>
+                        <button type="button" class="zui-accordion__head" aria-expanded="true">
+                            <span class="zui-accordion__label">
+                                <span class="zui-badge zui-badge--info">
+                                    <span class="zui-badge__dot"></span>
+                                    Processing
+                                </span>
+                            </span>
+                            <span class="zui-accordion__controls">
+                                <label class="zui-toggle" onclick="event.stopPropagation();">
+                                    <input type="hidden" name="processing_enabled_1" value="0">
+                                    <input type="checkbox" class="zui-toggle__input" name="processing_enabled_1" value="1" checked>
+                                    <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                                </label>
+                                <span class="zui-accordion__chevron" aria-hidden="true">
+                                    <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="zui-accordion__body">
+                            <p style="margin:0; color:#475569; font-size:13px;">
+                                <strong style="color:#0f172a;">Body content is plugin-owned.</strong>
+                                Drop in whatever markup the accordion item needs — form rows, a textarea, merge tags, action buttons, etc. The library styles only the accordion chrome (item card, head, chevron, divider); the body is a blank canvas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: closed, success badge, toggle checked -->
+                    <div class="zui-accordion__item">
+                        <button type="button" class="zui-accordion__head" aria-expanded="false">
+                            <span class="zui-accordion__label">
+                                <span class="zui-badge zui-badge--success">
+                                    <span class="zui-badge__dot"></span>
+                                    Shipped
+                                </span>
+                            </span>
+                            <span class="zui-accordion__controls">
+                                <label class="zui-toggle" onclick="event.stopPropagation();">
+                                    <input type="hidden" name="shipped_enabled_1" value="0">
+                                    <input type="checkbox" class="zui-toggle__input" name="shipped_enabled_1" value="1" checked>
+                                    <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                                </label>
+                                <span class="zui-accordion__chevron" aria-hidden="true">
+                                    <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="zui-accordion__body" hidden>
+                            <p style="margin: 0; color: #475569; font-size: 13px;">Message template &amp; merge tags for the Shipped notification.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: disabled state (toggle off) -->
+                    <div class="zui-accordion__item is-disabled">
+                        <button type="button" class="zui-accordion__head" aria-expanded="false">
+                            <span class="zui-accordion__label">
+                                <span class="zui-badge zui-badge--neutral">
+                                    <span class="zui-badge__dot"></span>
+                                    On hold
+                                </span>
+                            </span>
+                            <span class="zui-accordion__controls">
+                                <label class="zui-toggle" onclick="event.stopPropagation();">
+                                    <input type="hidden" name="onhold_enabled_1" value="0">
+                                    <input type="checkbox" class="zui-toggle__input" name="onhold_enabled_1" value="1">
+                                    <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                                </label>
+                                <span class="zui-accordion__chevron" aria-hidden="true">
+                                    <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="zui-accordion__body" hidden>
+                            <p style="margin: 0; color: #475569; font-size: 13px;">On-hold body content.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 5: danger badge -->
+                    <div class="zui-accordion__item">
+                        <button type="button" class="zui-accordion__head" aria-expanded="false">
+                            <span class="zui-accordion__label">
+                                <span class="zui-badge zui-badge--danger">
+                                    <span class="zui-badge__dot"></span>
+                                    Cancelled
+                                </span>
+                            </span>
+                            <span class="zui-accordion__controls">
+                                <label class="zui-toggle" onclick="event.stopPropagation();">
+                                    <input type="hidden" name="cancelled_enabled_1" value="0">
+                                    <input type="checkbox" class="zui-toggle__input" name="cancelled_enabled_1" value="1">
+                                    <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                                </label>
+                                <span class="zui-accordion__chevron" aria-hidden="true">
+                                    <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="zui-accordion__body" hidden>
+                            <p style="margin: 0; color: #475569; font-size: 13px;">Cancelled body content.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live: plain-text heads, single-open, FAQ pattern -->
+    <div class="preview-live">
+        <span class="preview-live-label">Live preview — plain-text heads, single-open (FAQ)</span>
+        <div class="preview-stage">
+            <div class="zui-scope" style="padding: 24px; background: #f8fafc;">
+                <div class="zui-accordion zui-accordion--single">
+
+                    <div class="zui-accordion__item">
+                        <button type="button" class="zui-accordion__head" aria-expanded="false">
+                            <span class="zui-accordion__label">How do I get an API key?</span>
+                            <span class="zui-accordion__controls">
+                                <span class="zui-accordion__chevron" aria-hidden="true">
+                                    <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="zui-accordion__body" hidden>
+                            <p style="margin: 0; color: #475569; font-size: 13px;">Log in to your account, open Settings → API, and click "Generate key". Copy it once — you won't see it again.</p>
+                        </div>
+                    </div>
+
+                    <div class="zui-accordion__item">
+                        <button type="button" class="zui-accordion__head" aria-expanded="false">
+                            <span class="zui-accordion__label">Which WordPress versions are supported?</span>
+                            <span class="zui-accordion__controls">
+                                <span class="zui-accordion__chevron" aria-hidden="true">
+                                    <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="zui-accordion__body" hidden>
+                            <p style="margin: 0; color: #475569; font-size: 13px;">The plugin requires WordPress 6.0+ and PHP 7.4+.</p>
+                        </div>
+                    </div>
+
+                    <div class="zui-accordion__item">
+                        <button type="button" class="zui-accordion__head" aria-expanded="false">
+                            <span class="zui-accordion__label">How do I request a refund?</span>
+                            <span class="zui-accordion__controls">
+                                <span class="zui-accordion__chevron" aria-hidden="true">
+                                    <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="zui-accordion__body" hidden>
+                            <p style="margin: 0; color: #475569; font-size: 13px;">Contact support within 14 days of purchase and reference your order ID.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HTML snippet -->
+    <div class="preview-code">
+        <span class="preview-code-label">HTML — canonical structure</span>
+        <pre>&lt;div class="zui-accordion"&gt;
+
+  &lt;div class="zui-accordion__item"&gt;
+    &lt;button type="button" class="zui-accordion__head" aria-expanded="false"&gt;
+
+      &lt;span class="zui-accordion__label"&gt;
+        &lt;!-- Any content: plain text, badge, icon+text --&gt;
+        &lt;span class="zui-badge zui-badge--info"&gt;
+          &lt;span class="zui-badge__dot"&gt;&lt;/span&gt;
+          Processing
+        &lt;/span&gt;
+      &lt;/span&gt;
+
+      &lt;span class="zui-accordion__controls"&gt;
+        &lt;!-- Optional: any right-aligned control (toggle, action, etc.) --&gt;
+        &lt;label class="zui-toggle" onclick="event.stopPropagation();"&gt;
+          &lt;input type="hidden" name="foo" value="0"&gt;
+          &lt;input type="checkbox" class="zui-toggle__input" name="foo" value="1"&gt;
+          &lt;span class="zui-toggle__track"&gt;&lt;span class="zui-toggle__thumb"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;span class="zui-accordion__chevron" aria-hidden="true"&gt;
+          &lt;svg class="zui-icon" ...&gt;&lt;polyline points="6 9 12 15 18 9"/&gt;&lt;/svg&gt;
+        &lt;/span&gt;
+      &lt;/span&gt;
+
+    &lt;/button&gt;
+
+    &lt;div class="zui-accordion__body" hidden&gt;
+      &lt;!-- Any content: form rows, textarea, merge tags, buttons --&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- More items … --&gt;
+
+&lt;/div&gt;
+
+&lt;!-- Single-open mode: only one item may be expanded at a time --&gt;
+&lt;div class="zui-accordion zui-accordion--single"&gt; … &lt;/div&gt;
+
+&lt;!-- Flush mode: no card chrome, items sit flat --&gt;
+&lt;div class="zui-accordion zui-accordion--flush"&gt; … &lt;/div&gt;
+
+&lt;!-- Open on init --&gt;
+&lt;div class="zui-accordion__item" data-zui-accordion-default-open&gt; … &lt;/div&gt;</pre>
+    </div>
+
+    <!-- JS snippet -->
+    <div class="preview-code">
+        <span class="preview-code-label">JS — programmatic API + event</span>
+        <pre>// Open / close / toggle programmatically
+var item = document.querySelector('.zui-accordion__item');
+ZUI.accordion.open( item );
+ZUI.accordion.close( item );
+ZUI.accordion.toggle( item );
+
+// Listen for expand/collapse
+document.addEventListener('zui:accordiontoggle', function ( ev ) {
+    // ev.target        = the .zui-accordion__item
+    // ev.detail.open   = true | false
+    console.log( 'accordion toggled:', ev.detail.open );
+});
+
+// After an AJAX swap that inserted new accordion markup:
+ZUI.scan( newlyInsertedRoot );
+
+// Click delegation behavior:
+//   - Click anywhere on .zui-accordion__head → toggles the item
+//   - Clicks that land on a .zui-toggle / input / select / textarea
+//     inside the head are ignored (so nested controls stay independent)
+//   - Add [data-zui-accordion-ignore] on any other node to opt it out too</pre>
+    </div>
+</section>
+
 <section class="preview-component" id="cmp-wire-attrs">
     <div class="preview-component-head">
         <h3>Attribute summary</h3>
@@ -5034,7 +5426,7 @@ slideout.addEventListener('zui:slideoutclose',  fn);</pre>
 </div>
 
 <footer style="padding:24px; text-align:center; color:#64748b; font-size:12px; border-top:1px solid #e2e8f0; background:#fff;">
-    Zorem UI — Components Preview · v1.8.4 · Visual source of truth for plugin migrations
+    Zorem UI — Components Preview · v1.9.1 · Visual source of truth for plugin migrations
 </footer>
 
 <!-- ZUI JS bundle — powers the live "Try it" buttons in the Snackbar preview. -->
