@@ -7854,3 +7854,76 @@ produce the intended UI automatically. Any visual problem can be traced back
 to one of: missing required class, missing nested element, wrong element type,
 or CSS load order. The Validation Checklist + Component Dependency Map are
 designed to surface these problems quickly.
+
+---
+
+# 🚨 STRICT RULE — DO NOT SKIP
+
+**You have now finished reading this guide. STOP. Do NOT start writing
+code yet. You are not done with the required reading.**
+
+Before you write, edit, improve, refactor, fix, or review **any** code
+that uses ZUI — in the library itself or in any plugin that ships it
+under `assets/zui/` — you MUST now also open and read the second
+reference file:
+
+## ➡️ Read `ZUI-COMPONENTS-PREVIEW.html`
+
+It lives next to this file (library root, or `assets/zui/` inside a
+consumer plugin). Open it in a browser, or read the source if you are
+an AI assistant. Find the live preview block for **every component you
+intend to touch** and copy the canonical HTML / PHP snippet shown
+there. That snippet is the verified, ready-to-use markup.
+
+## Why this is mandatory
+
+This guide tells you *what the contract is* (required structure,
+classes, modifiers, common mistakes). The preview HTML shows you *what
+the contract looks like rendered*, and gives you the exact copy-paste
+snippet to start from. Reading one without the other is not enough:
+
+- Reading only this guide → you may match class names but miss the
+  rendered look and copy a structure that is slightly off.
+- Reading only the preview → you may copy markup but miss the
+  documented modifiers, parent / child requirements, and common
+  mistakes called out in this guide.
+
+**Both files together = the contract. One without the other = guessing.**
+
+## The hard rule
+
+Until **both** `ALL-ZUI-IMPLEMENTATION-GUIDE.md` (this file) **and**
+`ZUI-COMPONENTS-PREVIEW.html` have been actually opened and read for
+every component your task touches, you MUST NOT:
+
+- Write or edit code
+- Propose markup
+- Suggest class names
+- Invent component shapes
+- Start broad codebase searches in the consumer plugin
+- Read plugin source files unrelated to the references
+
+Coding before both files are read is the single biggest cause of
+broken UI, drifted markup, and invented class names that don't exist
+in the library.
+
+## For AI assistants specifically
+
+If the user has handed you this library (or a plugin that ships it)
+and asked you to add / edit / improve / refactor / fix / review
+anything, your obligation is sequential and non-negotiable:
+
+1. Read this guide (`ALL-ZUI-IMPLEMENTATION-GUIDE.md`) — done if you
+   are reading this sentence.
+2. Now read `ZUI-COMPONENTS-PREVIEW.html`.
+3. Briefly tell the user you have consulted both references.
+4. Only then begin the implementation.
+
+If you skip step 2 and go straight to code, you are violating the
+explicit instruction the user has given for this project. Do not skip
+it. Do not "summarise from memory". Open the preview file. Read it.
+
+---
+
+**This is the final word. Read `ZUI-COMPONENTS-PREVIEW.html` now, then
+return to the task.**
