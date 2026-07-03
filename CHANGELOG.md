@@ -9,6 +9,97 @@ Versioning follows [SemVer](https://semver.org/):
 
 ---
 
+## [1.9.1] — 2026-07-02
+
+### Added
+
+- **Consent / Opt-in Modal pattern** — three small helper classes added
+  to `css/components/modal.css` so plugins can render the canonical
+  "Thank you for installing …" / usage-tracking opt-in dialog with
+  no new component file. Helpers:
+  `.zui-modal__dialog--wide` (widens the dialog to 600 px);
+  `.zui-modal__prose` (long-form paragraph stack inside the body —
+  14 px gap between `<p>`, primary-color underlined `<a>` links);
+  `.zui-modal__optin` + `.zui-modal__optin-label` (divided
+  checkbox cluster + intro label). The split footer (primary
+  action LEFT, "Skip" RIGHT) works with the existing
+  `.zui-modal__foot` — its default `justify-content: space-between`
+  handles the layout when the buttons are placed as direct
+  children of the footer (skip the `.zui-modal__actions` wrapper
+  for this pattern).
+- **Sidebar — dropped `align-self: stretch`** (`css/components/sidebar.css`):
+  removed the stretch rule that forced the sidebar to match the
+  content column's height even when the sidebar's own content was
+  much shorter.
+- **Accordion — body padding fix** (`css/components/accordion.css`):
+  changed `.zui-accordion__body` padding from `0 16px 16px` to
+  `16px` so plugin-owned body content always sits with 16 px around
+  it and never jams against the divider above.
+- **Implementation guide section** for the Consent / Opt-in Modal
+  pattern in `ALL-ZUI-IMPLEMENTATION-GUIDE.md` — canonical HTML,
+  helper-class reference, split-footer contract, PHP snippet for
+  "open once on activation", common mistakes.
+- **Preview entry** in `ZUI-COMPONENTS-PREVIEW.html` — live inline
+  render of the consent modal with the exact "Thank you for
+  installing the SMS for WooCommerce plugin" copy, both checkboxes,
+  and the "Allow & Continue" / "Skip" footer, plus an HTML snippet.
+  New "Consent / Opt-in Modal" link added to the Modals TOC group
+  just after "Modal".
+
+---
+
+## [1.9.0] — 2026-07-02
+
+### Added
+
+- **Accordion component** (`css/components/accordion.css`) — vertical
+  stack of self-contained collapsible cards. Each item pairs a clickable
+  `<button>` head (label slot on the left, optional right-aligned
+  controls + rotating chevron) with a hidden body that expands on click.
+  Content-agnostic: heads accept plain text, a `.zui-badge`, or an
+  icon + label; bodies accept form rows, textareas, merge tags, or any
+  other markup. Multi-open by default. Two modifiers:
+  `.zui-accordion--single` (one-open-at-a-time) and
+  `.zui-accordion--flush` (no card chrome, items sit flat with a
+  bottom divider). States: `.is-open` (body visible, chevron rotated
+  180°, focus ring) and `.is-disabled` (opacity 0.72 — used when a
+  per-item toggle is off). Phase 1 — registered in `css/zui.css` under
+  a new "Collapsibles" section. Promoted from the SMS plugin's local
+  `.smswoo-notif-row` pattern so every Zorem plugin renders the pattern
+  identically.
+- **JS auto-wiring** in `js/zui.js` — new `_wireAccordions()` scanner
+  delegates clicks on `.zui-accordion__head` to toggle `.is-open` on
+  the parent item, flip `body.hidden`, and set `aria-expanded`. Clicks
+  that land inside a `.zui-toggle` / `<input>` / `<select>` /
+  `<textarea>` / `[data-zui-accordion-ignore]` are ignored so nested
+  form controls stay independent. Items with
+  `[data-zui-accordion-default-open]` are opened on init. Emits
+  `zui:accordiontoggle` CustomEvent (bubbles, `detail: { open }`).
+  Public API: `ZUI.accordion.open( item )` / `.close( item )` /
+  `.toggle( item )`.
+- **`.zui-badge__dot`** helper added to `css/components/badge.css` —
+  6 px filled circle inline element rendered in the badge's current
+  text color. Placed inside a `.zui-badge` to produce the
+  "• Pending payment" pill pattern used by the accordion for
+  order-status heads.
+- **Implementation guide section** for `zui-accordion` in
+  `ALL-ZUI-IMPLEMENTATION-GUIDE.md` — purpose, required DOM hierarchy,
+  full class / modifier / state / data-attribute tables, auto-wiring
+  contract, programmatic API, BEM tree, expected visual result, common
+  mistakes, correct/incorrect code examples, and a full SMS plugin
+  migration table mapping every `.smswoo-notif-row*` class to its
+  `.zui-accordion*` equivalent (plus a note that the SMS plugin's
+  hand-rolled expand/collapse JS in `sms_notifications.phtml` can be
+  deleted entirely).
+- **Preview entry** in `ZUI-COMPONENTS-PREVIEW.html` — two live demos
+  (5-row status-badge accordion with inline toggles matching the SMS
+  Order Status screen, and a 3-row FAQ-style plain-text accordion with
+  `.zui-accordion--single`), plus HTML and JS snippets. New
+  "Collapsibles" TOC group added to the preview sidebar between
+  "Pro Upsell" and "Auto-wiring".
+
+---
+
 ## [1.8.4] — 2026-06-30
 
 ### Added

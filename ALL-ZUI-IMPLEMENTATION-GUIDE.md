@@ -7847,6 +7847,361 @@ No markup structure changes are needed — the DOM hierarchy is identical.
 
 ---
 
+## Accordion — `zui-accordion`
+
+**Phase:** 1 (auto-loaded via `zui.css`; JS auto-wired in `zui.js`)
+
+**Purpose:** Vertical stack of self-contained collapsible cards. Each item has a clickable head (label + optional right-aligned controls + chevron) and a hidden body. Content-agnostic — heads accept plain text, a `.zui-badge`, an icon + label, etc.; bodies accept form rows, textareas, merge tags, buttons, or anything else.
+
+Common uses:
+- Order-status notification templates (SMS plugin pattern)
+- FAQ / help documentation
+- Per-section settings groups that are individually expandable
+
+**Behavior**: Multi-open by default. Add `.zui-accordion--single` on the container to enforce one-open-at-a-time. Clicks on nested form controls inside a head (e.g. a `.zui-toggle`) are ignored so those controls stay independent of expand/collapse.
+
+---
+
+### Required Structure
+
+```html
+<div class="zui-accordion">
+
+  <div class="zui-accordion__item">
+
+    <button type="button" class="zui-accordion__head" aria-expanded="false">
+
+      <span class="zui-accordion__label">
+        <!-- Any content — plain text, badge, icon + text -->
+        <span class="zui-badge zui-badge--info">
+          <span class="zui-badge__dot"></span>
+          Processing
+        </span>
+      </span>
+
+      <span class="zui-accordion__controls">
+        <!-- OPTIONAL: any right-aligned control (toggle, action button, etc.) -->
+        <label class="zui-toggle" onclick="event.stopPropagation();">
+          <input type="hidden" name="processing_enabled" value="0">
+          <input type="checkbox" class="zui-toggle__input" name="processing_enabled" value="1">
+          <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+        </label>
+        <!-- REQUIRED for the click-affordance to be obvious -->
+        <span class="zui-accordion__chevron" aria-hidden="true">
+          <svg class="zui-icon" ...><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </span>
+
+    </button>
+
+    <div class="zui-accordion__body" hidden>
+      <!-- Any content -->
+    </div>
+
+  </div>
+
+  <!-- More items … -->
+
+</div>
+```
+
+---
+
+### Required Classes
+
+| Class | Element | Required |
+|---|---|---|
+| `.zui-accordion` | Container `<div>` | Yes |
+| `.zui-accordion__item` | Each collapsible `<div>` | Yes |
+| `.zui-accordion__head` | `<button type="button">` trigger | Yes |
+| `.zui-accordion__label` | `<span>` inside head (left content) | Yes |
+| `.zui-accordion__body` | Collapsible `<div>` | Yes |
+
+### Optional Classes
+
+| Class | Element | Effect |
+|---|---|---|
+| `.zui-accordion__controls` | `<span>` inside head | Right-aligned control cluster |
+| `.zui-accordion__chevron` | `<span>` inside controls | Rotating chevron indicator |
+
+### Modifiers
+
+| Modifier | Applied to | Effect |
+|---|---|---|
+| `.zui-accordion--single` | Container | Only one item open at a time |
+| `.zui-accordion--flush` | Container | Removes card chrome; items sit flat with a bottom divider |
+
+### States
+
+| State | Applied to | Effect |
+|---|---|---|
+| `.is-open` | `.zui-accordion__item` | Body visible, chevron rotated 180°, focus ring |
+| `.is-disabled` | `.zui-accordion__item` | Opacity 0.72 (e.g. when the row's toggle is off) |
+
+### Data Attributes
+
+| Attribute | Applied to | Effect |
+|---|---|---|
+| `data-zui-accordion-default-open` | `.zui-accordion__item` | Opens the item on `ZUI.scan()` |
+| `data-zui-accordion-ignore` | Any node inside `__head` | Clicks on this node do not trigger expand/collapse |
+| `aria-expanded="true|false"` | `.zui-accordion__head` | Set automatically by the library — do not manage manually |
+
+---
+
+### JS Auto-Wiring
+
+The library binds a delegated click handler on the document root when `ZUI.scan()` runs (automatically on `DOMContentLoaded`). Click behavior:
+
+1. **Click anywhere on `.zui-accordion__head`** → toggles the parent `.zui-accordion__item` between `.is-open` and closed states, flips `body.hidden`, updates `aria-expanded`.
+2. **Click lands inside a form control** (`.zui-toggle`, `<input>`, `<select>`, `<textarea>`, or `[data-zui-accordion-ignore]`) → the accordion ignores it. The control fires its own events.
+3. **Single-open container** (`.zui-accordion--single`) → opening one item closes all sibling items in the same container.
+4. **Emits** `zui:accordiontoggle` CustomEvent on the item — `bubbles: true`, `detail: { open: boolean }`.
+
+**Programmatic API:**
+
+```js
+var item = document.querySelector('.zui-accordion__item');
+ZUI.accordion.open(   item );
+ZUI.accordion.close(  item );
+ZUI.accordion.toggle( item );
+
+document.addEventListener('zui:accordiontoggle', function ( ev ) {
+    // ev.target       = .zui-accordion__item
+    // ev.detail.open  = true | false
+});
+```
+
+After an AJAX swap that inserted new accordion markup, call `ZUI.scan( newRoot )` to init any `data-zui-accordion-default-open` items in the new subtree. The delegated click handler picks up new markup automatically.
+
+---
+
+### BEM Element Hierarchy
+
+```
+.zui-accordion  (.--single / .--flush)
+└── .zui-accordion__item  (.is-open / .is-disabled)
+      ├── .zui-accordion__head  (<button>)
+      │     ├── .zui-accordion__label
+      │     │     └── (badge, plain text, icon+text, etc.)
+      │     └── .zui-accordion__controls
+      │           ├── (optional control — .zui-toggle, action button, etc.)
+      │           └── .zui-accordion__chevron
+      │                 └── .zui-icon
+      └── .zui-accordion__body
+            └── (form rows, textarea, merge tags, buttons, etc.)
+```
+
+---
+
+### Expected Visual Result
+
+- **Container**: vertical stack of white cards separated by a 10 px gap. In `--flush` mode, cards lose their borders and shadow and share a single bottom divider.
+- **Item (closed)**: white background, 1 px `--zui-border`, 12 px `--zui-radius-xl`, subtle `--zui-shadow-xs`.
+- **Item (open)**: primary-tinted border + soft blue focus ring, elevated `--zui-shadow-sm`, chevron rotated 180°, body expanded.
+- **Head**: flex row, `space-between`. Label on the left, controls (optional toggle + chevron) on the right. Full-width click area.
+- **Chevron**: 26 × 26 px muted-bg chip on the right; on hover / when the item is open it turns primary-blue.
+- **Body**: separated from the head by a 1 px `--zui-divider` line; content padded 0 / 16 / 16 px.
+
+---
+
+### Common Mistakes
+
+| Mistake | Result | Fix |
+|---|---|---|
+| Missing `.zui-accordion__body[hidden]` on closed items | Body visible on load | Add `hidden` to every closed body |
+| Chevron without `aria-hidden="true"` | Screen readers announce "polyline" | Add `aria-hidden="true"` on `__chevron` |
+| Nested toggle without `onclick="event.stopPropagation()"` (or the CSS-scoped ignore rule) | Toggling the switch also toggles the accordion | Add stop-propagation OR rely on the built-in `.zui-toggle` ignore (works automatically) |
+| Using `<div>` instead of `<button type="button">` for `__head` | Not keyboard-accessible | Use `<button type="button">` |
+| Managing `aria-expanded` manually | Value drifts out of sync with `.is-open` | Let the library manage it — set the initial value only |
+| Nesting one accordion inside another | Click on inner head bubbles to outer | Add `data-zui-accordion-ignore` on the inner accordion container OR use `event.stopPropagation()` in a custom handler |
+
+---
+
+### Correct Example — SMS Order Status pattern
+
+```php
+<?php $statuses = [
+    [ 'id' => 'pending',    'label' => 'Pending payment', 'variant' => 'warning', 'enabled' => 0 ],
+    [ 'id' => 'processing', 'label' => 'Processing',      'variant' => 'info',    'enabled' => 1 ],
+    [ 'id' => 'shipped',    'label' => 'Shipped',         'variant' => 'success', 'enabled' => 1 ],
+]; ?>
+
+<div class="zui-accordion">
+    <?php foreach ( $statuses as $status ) : ?>
+        <div class="zui-accordion__item <?php echo $status['enabled'] ? '' : 'is-disabled'; ?>">
+            <button type="button" class="zui-accordion__head" aria-expanded="false">
+                <span class="zui-accordion__label">
+                    <span class="zui-badge zui-badge--<?php echo esc_attr( $status['variant'] ); ?>">
+                        <span class="zui-badge__dot"></span>
+                        <?php echo esc_html( $status['label'] ); ?>
+                    </span>
+                </span>
+                <span class="zui-accordion__controls">
+                    <label class="zui-toggle" onclick="event.stopPropagation();">
+                        <input type="hidden" name="<?php echo esc_attr( $status['id'] ); ?>_enabled" value="0">
+                        <input type="checkbox" class="zui-toggle__input"
+                               name="<?php echo esc_attr( $status['id'] ); ?>_enabled" value="1"
+                               <?php checked( $status['enabled'] ); ?>>
+                        <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
+                    </label>
+                    <span class="zui-accordion__chevron" aria-hidden="true">
+                        <?php echo zui_icon( 'chevron-down' ); ?>
+                    </span>
+                </span>
+            </button>
+            <div class="zui-accordion__body" hidden>
+                <label class="zui-row__label" style="display:block; margin-block-end:8px;">
+                    <?php esc_html_e( 'Message Template', 'textdomain' ); ?>
+                </label>
+                <textarea class="zui-textarea" name="<?php echo esc_attr( $status['id'] ); ?>_message" rows="3">…</textarea>
+                <!-- merge tags, save button, etc. -->
+            </div>
+        </div>
+    <?php endforeach; ?>
+</div>
+```
+
+---
+
+### Incorrect Example
+
+```html
+<!-- WRONG: <div> head — no keyboard access, no focus ring -->
+<div class="zui-accordion__head">…</div>
+
+<!-- WRONG: body not hidden — visible on page load, then collapses on first click -->
+<div class="zui-accordion__body">…</div>
+
+<!-- WRONG: nested toggle without stop-propagation and no .zui-toggle wrapper -->
+<button type="button" class="zui-accordion__head">
+  <span class="zui-accordion__label">…</span>
+  <input type="checkbox" name="enabled">  <!-- clicking this ALSO toggles the accordion -->
+</button>
+```
+
+---
+
+### Migration Notes (SMS plugin)
+
+The SMS plugin currently owns a `.smswoo-notif-row` class family scoped to its admin CSS. To migrate to the shared `zui-accordion`:
+
+| SMS class | ZUI class |
+|---|---|
+| `.smswoo-notif-rows` | `.zui-accordion` |
+| `.smswoo-notif-row` | `.zui-accordion__item` |
+| `.smswoo-notif-row.is-open` | `.zui-accordion__item.is-open` (unchanged) |
+| `.smswoo-notif-row.is-disabled` | `.zui-accordion__item.is-disabled` (unchanged) |
+| `.smswoo-notif-row__head` | `.zui-accordion__head` |
+| `.smswoo-notif-row__badge` | (drop — compose `.zui-badge zui-badge--{variant}` directly inside `.zui-accordion__label`) |
+| `.smswoo-notif-row__badge-dot` | `.zui-badge__dot` |
+| `.smswoo-notif-row__controls` | `.zui-accordion__controls` |
+| `.smswoo-notif-row__chevron` | `.zui-accordion__chevron` |
+| `.smswoo-notif-row__body` | `.zui-accordion__body` |
+| `.smswoo-notif-row__label` / `__textarea` / `__tags-title` / `__footer` / `__hint` / `__save` | Keep SMS-local — these are form-specific slots the accordion does not own |
+
+**Also:** the SMS plugin's per-row expand/collapse JavaScript in `sms_notifications.phtml` can be deleted entirely — `ZUI.scan()` on `DOMContentLoaded` picks up the new accordion markup and wires the click handler automatically. Any custom "save & close" logic that programmatically closes an item after save can call `ZUI.accordion.close( row )` instead of manually manipulating `.is-open` / `body.hidden` / `aria-expanded`.
+
+---
+
+## Consent / Opt-in Modal (pattern)
+
+**Not a new component** — this is a canonical composition of the existing `.zui-modal` with three small helper classes added to `modal.css`. Use it for opt-in / usage-tracking / welcome / onboarding dialogs like the "Thank you for installing …" prompt that appears on plugin activation.
+
+### Helper classes
+
+| Class | Applied to | Effect |
+|---|---|---|
+| `.zui-modal__dialog--wide` | Modifier on `.zui-modal__dialog` | Widens the dialog from the default `440px` to `600px` |
+| `.zui-modal__prose` | Wrapper inside `.zui-modal__body` | Renders long-form explanatory copy — vertical stack of `<p>` with 14 px gaps; inline `<a>` links pick up the primary color + underline |
+| `.zui-modal__optin` | Wrapper inside `.zui-modal__body` | Divides an opt-in checkbox cluster from the prose above with a 1 px `--zui-divider` top border and 14 px top padding |
+| `.zui-modal__optin-label` | `<p>` inside `.zui-modal__optin` | Small semibold label ("To opt in, please check the boxes below:") that introduces the checkbox list |
+
+### Split footer
+
+The default `.zui-modal__foot` already applies `justify-content: space-between`. Placing the primary button first and the "Skip" button second in DOM order produces the canonical opt-in layout (primary LEFT, skip RIGHT) with **no extra CSS or modifier required**. Do not wrap the two buttons in `.zui-modal__actions` — that grouping is meant for the standard right-aligned "Cancel + Save" footer.
+
+### Canonical HTML
+
+```html
+<div class="zui-modal" id="consent-modal" hidden>
+
+  <div class="zui-modal__backdrop" data-zui-modal-close></div>
+
+  <div class="zui-modal__dialog zui-modal__dialog--wide">
+
+    <div class="zui-modal__head">
+      <h3 class="zui-modal__title">Thank you for installing the plugin</h3>
+    </div>
+
+    <div class="zui-modal__body">
+
+      <!-- Long-form explanatory copy — one <p> per paragraph -->
+      <div class="zui-modal__prose">
+        <p>Thank you for updating …</p>
+        <p>We collect this data to help us improve …</p>
+        <p>The data we collect includes …</p>
+        <p>For more information, visit our <a href="https://…">website</a>.</p>
+      </div>
+
+      <!-- Opt-in checkbox cluster, divided from the prose above -->
+      <div class="zui-modal__optin">
+        <p class="zui-modal__optin-label">To opt in, please check the boxes below:</p>
+
+        <label class="zui-checkbox">
+          <input type="hidden" name="email_optin" value="0">
+          <input type="checkbox" class="zui-checkbox__input" name="email_optin" value="1" checked>
+          <span class="zui-checkbox__box"></span>
+          <span class="zui-checkbox__label">Opt in to get email notifications for security &amp; feature updates</span>
+        </label>
+
+        <label class="zui-checkbox">
+          <input type="hidden" name="usage_optin" value="0">
+          <input type="checkbox" class="zui-checkbox__input" name="usage_optin" value="1" checked>
+          <span class="zui-checkbox__box"></span>
+          <span class="zui-checkbox__label">Opt in to share some basic WordPress environment info</span>
+        </label>
+      </div>
+
+    </div>
+
+    <!-- Split footer — primary LEFT, skip RIGHT (default __foot does the split). -->
+    <div class="zui-modal__foot">
+      <button type="button" class="zui-btn-primary">Allow &amp; Continue</button>
+      <button type="button" class="zui-btn-secondary" data-zui-modal-close>Skip</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Trigger anywhere on the page -->
+<button type="button" data-zui-modal-toggle="consent-modal">Show consent modal</button>
+```
+
+### Open on activation (PHP)
+
+Most plugins want the consent modal to auto-open exactly once, on the first admin page load after activation. The library's `.zui-modal` respects `hidden` — render it without the `hidden` attribute when the "consent needed" flag is set, and add a one-liner to persist the flag on Skip / Allow & Continue:
+
+```php
+$show_consent = ! get_option( 'my_plugin_consent_shown' );
+?>
+<div class="zui-modal" id="consent-modal" <?php echo $show_consent ? '' : 'hidden'; ?>>
+    …
+</div>
+```
+
+Then on Skip / Allow & Continue, either submit a form / do an AJAX post that sets `my_plugin_consent_shown = 1` and closes the modal via `ZUI.modal.close( 'consent-modal' )`, or set the flag first and let the page reload.
+
+### Common Mistakes
+
+| Mistake | Result | Fix |
+|---|---|---|
+| Wrapping the two footer buttons in `.zui-modal__actions` | Both buttons align to the right — no split | Place the buttons as direct children of `.zui-modal__foot` |
+| Using `.zui-modal__body` alone without `.zui-modal__prose` | Paragraphs have no gap between them (body only sets a 16 px `gap` between direct children — but if the paragraphs are wrapped in a single `<div>`, that gap collapses) | Wrap paragraphs in `.zui-modal__prose` — it applies the vertical rhythm |
+| Placing checkboxes directly in `.zui-modal__body` without `.zui-modal__optin` | No visual separation between the explanatory copy and the opt-in choices | Wrap the checkbox list + intro label in `.zui-modal__optin` — it adds the divider + spacing |
+| Omitting `--wide` on the dialog | 440 px dialog — long paragraphs feel cramped | Add `.zui-modal__dialog--wide` for `600px` |
+
+---
+
 **End of guide.**
 
 If you follow every documented structure exactly, the library CSS will

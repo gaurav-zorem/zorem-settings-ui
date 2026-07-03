@@ -58,6 +58,9 @@
 @import url("./components/lock-section.css");
 @import url("./components/pro-feature.css");
 
+/* ---- Collapsibles ---- */
+@import url("./components/accordion.css");
+
 /* ---- Overlays ---- */
 @import url("./components/menu.css");
 
