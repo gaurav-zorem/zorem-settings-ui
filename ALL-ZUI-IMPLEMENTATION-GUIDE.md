@@ -5047,7 +5047,7 @@ SVG geometry.
 <i class="dashicons dashicons-yes"></i>  <!-- dashicons is OK as a fallback but not .zui-icon -->
 ```
 
-### PHP helper — `zui_icon( $name )` / `zui_get_icon( $name )`
+### PHP helper — `\Zorem\UI\icon( $name )` / `\Zorem\UI\get_icon( $name )`
 
 The library ships an inline-SVG icon resolver at `assets/zui/icons.php` so consumer
 plugins don't have to copy-paste raw SVG markup. Include the file once during your
@@ -5062,7 +5062,7 @@ Then anywhere in your markup:
 
 ```php
 <button class="zui-btn zui-btn--primary">
-    <?php zui_icon( 'upload' ); ?>
+    <?php \Zorem\UI\icon( 'upload' ); ?>
     <span><?php esc_html_e( 'Upload', 'your-plugin' ); ?></span>
 </button>
 ```
@@ -5071,8 +5071,13 @@ Both helpers exist and behave identically; pick by usage:
 
 | Function | Behaviour | When to use |
 |---|---|---|
-| `zui_icon( $name )` | **Echoes** the SVG immediately | Inside view templates (most common) |
-| `zui_get_icon( $name )` | **Returns** the SVG as a string | When you need to assign / concatenate / cache the markup |
+| `\Zorem\UI\icon( $name )` | **Echoes** the SVG immediately | Inside view templates (most common) |
+| `\Zorem\UI\get_icon( $name )` | **Returns** the SVG as a string | When you need to assign / concatenate / cache the markup |
+
+Since 1.9.2 these helpers live in the `Zorem\UI` namespace (were global
+`zui_icon()` / `zui_get_icon()`). Migrating from 1.x: replace every
+`zui_icon(` with `\Zorem\UI\icon(` and every `zui_get_icon(` with
+`\Zorem\UI\get_icon(` — no other changes.
 
 If a name doesn't exist, the resolver falls back to the `sliders` icon (so a typo
 never produces a hard error or a blank space).
@@ -5080,7 +5085,7 @@ never produces a hard error or a blank space).
 ### Available icon names (v1.5.1 — 42 icons)
 
 All icons are Lucide-style strokes, 24×24 viewBox, stroke-width 2, rounded caps.
-Pass any of these names to `zui_icon()`:
+Pass any of these names to `\Zorem\UI\icon()`:
 
 | Group | Names |
 |---|---|
@@ -6143,7 +6148,7 @@ rather than hardcoding the chrome inline.
 Both registries are pure PHP — no markup, no CSS, no enqueue. Include the
 file once per request and call the resolver.
 
-## Brand registry — `zui_get_plugin_brand( $slug )`
+## Brand registry — `\Zorem\UI\get_plugin_brand( $slug )`
 
 ### Purpose
 
@@ -6159,8 +6164,13 @@ colors painted on the `.zui-brand__emblem` tile.
 ### Signature
 
 ```php
-zui_get_plugin_brand( string $slug ): array|null
+\Zorem\UI\get_plugin_brand( string $slug ): array|null
 ```
+
+Since 1.9.2 this function lives in the `Zorem\UI` namespace. If you are
+migrating from 1.x, replace every `zui_get_plugin_brand(` call with
+`\Zorem\UI\get_plugin_brand(` — the arguments and return shape are
+unchanged.
 
 `$slug` is the plugin's main-file basename — what
 `plugin_basename( $main_file )` returns (e.g. `'my-plugin/my-plugin.php'`).
@@ -6172,7 +6182,7 @@ zui_get_plugin_brand( string $slug ): array|null
 | `name`         | string | 3-letter acronym for `.zui-brand__name`                 |
 | `badge`        | string | Pill label for `.zui-brand__badge` (usually `'PRO'`)    |
 | `tagline`      | string | One-line description for `.zui-brand__tagline`          |
-| `icon`         | string | `zui_icon()` key rendered inside the emblem            |
+| `icon`         | string | `\Zorem\UI\icon()` key rendered inside the emblem       |
 | `emblem_bg`    | string | Hex value piped into `--zui-brand-emblem-bg` CSS var    |
 | `emblem_color` | string | Hex value piped into `--zui-brand-emblem-color` CSS var |
 
@@ -6188,7 +6198,7 @@ consumer-side code change needed — the next request picks it up.
 
 ```php
 require_once <plugin>/assets/zui/brand.php;
-$brand = zui_get_plugin_brand( plugin_basename( $main_file ) );
+$brand = \Zorem\UI\get_plugin_brand( plugin_basename( $main_file ) );
 if ( ! is_array( $brand ) ) {
     $brand = array(
         'name'         => 'XYZ',
@@ -6207,7 +6217,7 @@ $emblem_style = sprintf(
 ?>
 <div class="zui-brand">
     <span class="zui-brand__emblem" aria-hidden="true" style="<?php echo esc_attr( $emblem_style ); ?>">
-        <?php zui_icon( $brand['icon'] ); ?>
+        <?php \Zorem\UI\icon( $brand['icon'] ); ?>
     </span>
     <span class="zui-brand__name"><?php echo esc_html( $brand['name'] ); ?></span>
     <span class="zui-brand__badge"><?php echo esc_html( $brand['badge'] ); ?></span>
@@ -6219,7 +6229,7 @@ The `--zui-brand-emblem-*` CSS variables are documented in
 `css/components/header.css` and have sensible blue-tile defaults if the
 inline style is omitted.
 
-## Ecosystem registry — `zui_get_ecosystem_plugins( $current_slug = '' )`
+## Ecosystem registry — `\Zorem\UI\get_ecosystem_plugins( $current_slug = '' )`
 
 ### Purpose
 
@@ -6235,8 +6245,13 @@ caller's own entry is auto-hidden so a plugin never advertises itself.
 ### Signature
 
 ```php
-zui_get_ecosystem_plugins( string $current_slug = '' ): array
+\Zorem\UI\get_ecosystem_plugins( string $current_slug = '' ): array
 ```
+
+Since 1.9.2 this function lives in the `Zorem\UI` namespace. If you are
+migrating from 1.x, replace every `zui_get_ecosystem_plugins(` call with
+`\Zorem\UI\get_ecosystem_plugins(` — the arguments and return shape are
+unchanged.
 
 `$current_slug` is the calling plugin's basename. Pass `''` (or omit) to
 get the unfiltered list. If `$current_slug` matches a registered plugin's
@@ -6251,7 +6266,7 @@ Each entry has these keys:
 | -------- | ------ | ---------------------------------------------------- |
 | `name`   | string | Human-readable plugin name                           |
 | `slug`   | string | Plugin basename used by `is_plugin_active()`         |
-| `icon`   | string | Fallback `zui_icon()` key (used when `logo` is empty)|
+| `icon`   | string | Fallback `\Zorem\UI\icon()` key (used when `logo` is empty)|
 | `logo`   | string | **Absolute URL** to a PNG (resolved by the library)  |
 | `accent` | string | Hex color used for the logo tile foreground          |
 | `tint`   | string | Hex color used for the logo tile background          |
@@ -6270,7 +6285,7 @@ asset path — they `<img src>` it directly.
 
 ```php
 require_once <plugin>/assets/zui/eco-plugins.php;
-$eco_plugins = zui_get_ecosystem_plugins( plugin_basename( $main_file ) );
+$eco_plugins = \Zorem\UI\get_ecosystem_plugins( plugin_basename( $main_file ) );
 
 foreach ( $eco_plugins as $eco_p ) {
     $is_active = is_plugin_active( $eco_p['slug'] );
@@ -6283,6 +6298,55 @@ foreach ( $eco_plugins as $eco_p ) {
 Edit `eco-plugins.php`, append a new entry keyed by the new plugin's
 basename, and (if it has a PNG logo) drop the image into
 `<library>/images/eco/`. The grid picks it up on the next request.
+
+### String translation (since 1.9.2)
+
+The registry returns **raw English strings** for `name`, `desc`, `badge`,
+and `stat`. The library does NOT call `__()` on any string, because it
+is shipped inside multiple consumer plugins — each with a different text
+domain. Hardcoding one text domain (`'zorem-ui'`) inside the library
+triggered `WordPress.WP.I18n.TextDomainMismatch` in every consumer's
+PHPCS run.
+
+**Consumer options:**
+
+1. **English fallback (recommended, zero effort)** — echo the returned
+   values as-is. The strings render in English regardless of the site
+   locale. This is what most Zorem plugins do today and it's fine for
+   plugin names + one-paragraph descriptions.
+
+   ```php
+   <p class="zui-lic-plugin__desc">
+       <?php echo esc_html( $eco_p['desc'] ); ?>
+   </p>
+   ```
+
+2. **Per-plugin translation map** — if you really need localised copy,
+   the consumer plugin maintains a small array that maps the library's
+   English keys to its own literal `__()` calls. Example:
+
+   ```php
+   // In the consumer plugin's own file, NOT inside the library.
+   $eco_i18n = array(
+       'Recommended' => __( 'Recommended', 'my-plugin-textdomain' ),
+       'Highly Rated' => __( 'Highly Rated', 'my-plugin-textdomain' ),
+       'Active in this store' => __( 'Active in this store', 'my-plugin-textdomain' ),
+   );
+
+   $badge = isset( $eco_i18n[ $eco_p['badge'] ] )
+       ? $eco_i18n[ $eco_p['badge'] ]
+       : $eco_p['badge'];
+   ```
+
+   Descriptions are typically left as English since re-translating every
+   marketing paragraph per plugin is unrealistic.
+
+**What to avoid:**
+
+- `__( $eco_p['desc'], 'my-plugin' )` — triggers
+  `WordPress.WP.I18n.NonSingularStringLiteralText` because the first
+  argument must be a string literal.
+- Adding `// phpcs:ignore` comments — kicks the can down the road.
 
 ---
 
@@ -8045,7 +8109,7 @@ After an AJAX swap that inserted new accordion markup, call `ZUI.scan( newRoot )
                         <span class="zui-toggle__track"><span class="zui-toggle__thumb"></span></span>
                     </label>
                     <span class="zui-accordion__chevron" aria-hidden="true">
-                        <?php echo zui_icon( 'chevron-down' ); ?>
+                        <?php echo \Zorem\UI\get_icon( 'chevron-down' ); ?>
                     </span>
                 </span>
             </button>

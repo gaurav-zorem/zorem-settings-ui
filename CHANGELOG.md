@@ -9,6 +9,123 @@ Versioning follows [SemVer](https://semver.org/):
 
 ---
 
+## [1.9.2] — 2026-07-02
+
+### BREAKING — PHP functions moved to `Zorem\UI` namespace
+
+Every consumer plugin must update its call sites in the same release that
+pulls this version — there are **no backward-compat shims** (any global
+shim would still trigger `WordPress.NamingConventions.PrefixAllGlobals`
+in consumer PHPCS runs, which is exactly the problem this migration is
+fixing).
+
+| Before (global)                       | After (namespaced)                          |
+| ------------------------------------- | ------------------------------------------- |
+| `zui_icon( $name )`                   | `\Zorem\UI\icon( $name )`                   |
+| `zui_get_icon( $name )`               | `\Zorem\UI\get_icon( $name )`               |
+| `zui_get_plugin_brand( $slug )`       | `\Zorem\UI\get_plugin_brand( $slug )`       |
+| `zui_get_ecosystem_plugins( $slug )`  | `\Zorem\UI\get_ecosystem_plugins( $slug )`  |
+
+Arguments and return shapes are unchanged. Recommended consumer-plugin
+search-and-replace:
+
+```
+zui_icon(                    → \Zorem\UI\icon(
+zui_get_icon(                → \Zorem\UI\get_icon(
+zui_get_plugin_brand(        → \Zorem\UI\get_plugin_brand(
+zui_get_ecosystem_plugins(   → \Zorem\UI\get_ecosystem_plugins(
+```
+
+### Why namespace
+
+Every consumer plugin's PHPCS run (SMS, CEV, AST PRO, ALP, CBR, SRE)
+flagged the library's four `zui_*` global functions with
+`WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound`
+because `zui` isn't in the consumer's declared prefix allowlist. Adding
+`zui` to each consumer's allowlist is a legitimate workaround but
+requires touching every consumer plugin's `phpcs.xml.dist`. Namespacing
+the library satisfies PHPCS's `PrefixAllGlobals` rule automatically
+(it only fires on the global namespace) with **zero** consumer PHPCS
+config changes.
+
+### Changed
+
+- `brand.php`, `eco-plugins.php`, `icons.php` now declare
+  `namespace Zorem\UI;`. Internal cross-references
+  (`zui_icon()` → `get_icon()` inside icons.php) updated accordingly.
+- All `function_exists()` guards now use
+  `__NAMESPACE__ . '\\<function>'` so double-inclusion still works
+  across multi-plugin installs.
+- Docblocks in all three PHP files carry a "Since 1.9.2" note.
+
+### Docs
+
+- Every reference to `zui_icon()`, `zui_get_icon()`,
+  `zui_get_plugin_brand()`, `zui_get_ecosystem_plugins()` in
+  `ALL-ZUI-IMPLEMENTATION-GUIDE.md` and `ZUI-COMPONENTS-PREVIEW.html`
+  updated to the namespaced form. Each helper's section now carries a
+  "Migrating from 1.x" note with the exact search-and-replace pattern.
+
+### Not changed
+
+- CSS component library (no class renames — pure PHP refactor).
+- JS bundle (`js/zui.js`) — no changes.
+- Function return shapes are byte-identical.
+
+### Also fixed — PHPCS `EscapeOutput.OutputNotEscaped` on `icons.php`
+
+`\Zorem\UI\icon()` (the "echo the SVG" helper) previously suppressed
+`WordPress.Security.EscapeOutput.OutputNotEscaped` with a trailing
+`// phpcs:ignore` comment. Some consumer plugin PHPCS configs don't
+respect end-of-line ignore comments, so the sniff still fired. Replaced
+the ignore with a real `wp_kses()` call using a new library-internal
+`\Zorem\UI\svg_kses_allowed()` allowlist covering every element +
+attribute the icon resolver emits (`svg`, `circle`, `ellipse`, `path`,
+`polygon`, `polyline`, `line`, `rect`). The SVG source is a hardcoded
+resolver so `wp_kses()` is purely defence-in-depth, but the switch
+means consumer PHPCS runs pass without any suppression comment.
+
+### Fixed
+
+- **Ecosystem registry — PHPCS `TextDomainMismatch` in every consumer
+  plugin** (`eco-plugins.php`): the library previously wrapped nine
+  strings (six plugin descriptions, two badges, one "Active in this
+  store" stat) in `__( '…', 'zorem-ui' )`. Because the library is
+  bundled inside plugins whose own text domains are
+  `sms-for-woocommerce`, `customer-email-verification-for-woocommerce`,
+  `ast-pro`, etc., PHPCS flagged every one of those nine calls in every
+  consumer. Removed all `__()` calls from `eco-plugins.php` — the
+  function now returns raw English strings. Consumers render them as-is
+  (English fallback) or maintain their own local `__()` map keyed off
+  the library's English strings.
+
+### Contract change (see guide)
+
+- `zui_get_ecosystem_plugins()` used to return **partially localised**
+  strings (localised on sites that shipped a `zorem-ui.mo` file,
+  English everywhere else). It now returns **raw English strings only**.
+  Consumer plugins that already just echoed the returned values continue
+  to work unchanged. Consumer plugins that relied on a bundled
+  `zorem-ui.mo` to translate the strings need to either (a) accept
+  English or (b) build a small local translation map — the pattern is
+  documented in "String translation (since 1.9.2)" in
+  `ALL-ZUI-IMPLEMENTATION-GUIDE.md`.
+
+- `brand.php` is unaffected — it never called `__()` in the first place.
+  Taglines like "Fulfillment Manager" and "Local Pickup Manager" have
+  always been raw English strings.
+
+### Docs
+
+- Added "String translation (since 1.9.2)" subsection under the Ecosystem
+  registry docs in `ALL-ZUI-IMPLEMENTATION-GUIDE.md` — explains the i18n
+  contract, shows the recommended English-fallback pattern, shows the
+  optional per-plugin translation map, and lists what to avoid
+  (`__( $var, 'domain' )` triggers `NonSingularStringLiteralText`;
+  `// phpcs:ignore` comments are discouraged).
+
+---
+
 ## [1.9.1] — 2026-07-02
 
 ### Added
