@@ -314,7 +314,7 @@ body.preview-doc {
 <div class="preview-topbar">
     <div>
         <h1>Zorem UI — Components Preview</h1>
-        <small>Visual source of truth · v1.9.1 · every component, every variant</small>
+        <small>Visual source of truth · v1.9.2 · every component, every variant</small>
     </div>
     <a href="ALL-ZUI-IMPLEMENTATION-GUIDE.md" target="_blank">Implementation Guide</a>
 </div>
@@ -506,10 +506,10 @@ body.preview-doc {
 require_once plugin_dir_path( __FILE__ ) . 'assets/zui/icons.php';
 
 // 2a. Echo an icon in a template
-&lt;?php zui_icon( 'package' ); ?&gt;
+&lt;?php \Zorem\UI\icon( 'package' ); ?&gt;
 
 // 2b. Or get the markup as a string (e.g. for concatenation)
-$svg = zui_get_icon( 'check-circle' );</pre>
+$svg = \Zorem\UI\get_icon( 'check-circle' );</pre>
         </div>
     </div>
 
@@ -576,20 +576,20 @@ $svg = zui_get_icon( 'check-circle' );</pre>
     </div>
 
     <div class="preview-live">
-        <span class="preview-live-label">Brand registry — <code>zui_get_plugin_brand( $slug )</code></span>
+        <span class="preview-live-label">Brand registry — <code>\Zorem\UI\get_plugin_brand( $slug )</code></span>
         <div class="preview-stage" style="background:#0f172a; color:#e2e8f0; padding:18px; border-radius:8px;">
 <pre style="margin:0; background:transparent; color:inherit; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px;">// 1. Include once per request (anywhere before render)
 require_once plugin_dir_path( __FILE__ ) . 'assets/zui/brand.php';
 
 // 2. Look up the brand for THIS plugin
-$brand = zui_get_plugin_brand( plugin_basename( __FILE__ ) );
+$brand = \Zorem\UI\get_plugin_brand( plugin_basename( __FILE__ ) );
 
 // 3. Returned shape (null if slug not registered — fall back!)
 array(
   'name'         =&gt; 'AST',
   'badge'        =&gt; 'PRO',
   'tagline'      =&gt; 'Fulfillment Manager',
-  'icon'         =&gt; 'package',         // any zui_icon() key
+  'icon'         =&gt; 'package',         // any \Zorem\UI\icon() key
   'emblem_bg'    =&gt; '#DBEAFE',         // → --zui-brand-emblem-bg
   'emblem_color' =&gt; '#2563EB',         // → --zui-brand-emblem-color
 );
@@ -601,13 +601,13 @@ $style = "--zui-brand-emblem-bg:{$brand['emblem_bg']};"
     </div>
 
     <div class="preview-live">
-        <span class="preview-live-label">Ecosystem registry — <code>zui_get_ecosystem_plugins( $current_slug )</code></span>
+        <span class="preview-live-label">Ecosystem registry — <code>\Zorem\UI\get_ecosystem_plugins( $current_slug )</code></span>
         <div class="preview-stage" style="background:#0f172a; color:#e2e8f0; padding:18px; border-radius:8px;">
 <pre style="margin:0; background:transparent; color:inherit; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px;">// 1. Include once
 require_once plugin_dir_path( __FILE__ ) . 'assets/zui/eco-plugins.php';
 
 // 2. Get the 6-plugin list; the caller's own slug is auto-hidden
-$eco = zui_get_ecosystem_plugins( plugin_basename( __FILE__ ) );
+$eco = \Zorem\UI\get_ecosystem_plugins( plugin_basename( __FILE__ ) );
 
 // 3. Each entry shape (logo is an ABSOLUTE URL, already resolved)
 array(
@@ -5426,7 +5426,7 @@ slideout.addEventListener('zui:slideoutclose',  fn);</pre>
 </div>
 
 <footer style="padding:24px; text-align:center; color:#64748b; font-size:12px; border-top:1px solid #e2e8f0; background:#fff;">
-    Zorem UI — Components Preview · v1.9.1 · Visual source of truth for plugin migrations
+    Zorem UI — Components Preview · v1.9.2 · Visual source of truth for plugin migrations
 </footer>
 
 <!-- ZUI JS bundle — powers the live "Try it" buttons in the Snackbar preview. -->
