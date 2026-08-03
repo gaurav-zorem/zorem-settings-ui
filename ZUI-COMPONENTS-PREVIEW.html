@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="css/components/snackbar.css">
 <link rel="stylesheet" href="css/components/loader.css">
 <link rel="stylesheet" href="css/components/notice.css">
+<link rel="stylesheet" href="css/components/plugin-notice.css">
 <link rel="stylesheet" href="css/components/merge-tags.css">
 <link rel="stylesheet" href="css/components/lic-page.css">
 <link rel="stylesheet" href="css/components/lic-card.css">
@@ -409,6 +410,7 @@ body.preview-doc {
         <li><a href="#cmp-snackbar">Snackbar</a></li>
         <li><a href="#cmp-loader">Loader Overlay</a></li>
         <li><a href="#cmp-notice">Notice</a></li>
+        <li><a href="#cmp-plugin-notice">Plugin Notice</a></li>
         <li><a href="#cmp-merge-tags">Merge Tags</a></li>
     </ul>
     <h3>License Family</h3>
@@ -3978,6 +3980,129 @@ fetch(ajaxUrl, …)
 document.addEventListener('click', function (e) {
   var btn = e.target.closest('.zui-notice__close');
   if (btn) btn.closest('.zui-notice').setAttribute('hidden', '');
+});</pre>
+    </div>
+</section>
+
+<!-- PLUGIN NOTICE -->
+<section class="preview-component" id="cmp-plugin-notice">
+    <div class="preview-component-head">
+        <h3>Plugin Notice (branded admin call-out)</h3>
+        <code>.zui-pnotice</code>
+        <p>Wide branded card for plugin-level announcements in wp-admin — onboarding prompts, feature announcements, upgrade nudges. Round emblem carries the plugin's <strong>icon</strong> (the <code>icon</code> key from the brand registry) instead of a person's initials; no star row and no signature line above the buttons. Written scoped <em>and</em> unscoped so it also renders correctly from the <code>admin_notices</code> hook, outside <code>.zui-scope</code>.</p>
+    </div>
+    <div class="preview-live">
+        <span class="preview-live-label">Solid accent emblem + soft registry-color emblem + warning variant</span>
+        <div class="preview-stage" style="padding:24px; background:#f8fafc;">
+            <div class="zui-scope" style="display:block; min-height:0;">
+                <div style="display:flex; flex-direction:column; gap:14px;">
+
+                    <div class="zui-pnotice" role="status">
+                        <span class="zui-pnotice__avatar" aria-hidden="true">
+                            <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                        </span>
+                        <div class="zui-pnotice__body">
+                            <strong class="zui-pnotice__title">Finish setting up Country Based Restrictions PRO</strong>
+                            <p class="zui-pnotice__text">Pick the countries you want to allow or block, then enable the restriction rules. It takes about a minute and the plugin stays inactive until you do.</p>
+                            <div class="zui-pnotice__actions">
+                                <a class="zui-pnotice__btn" href="#">Open setup</a>
+                                <button type="button" class="zui-pnotice__btn zui-pnotice__btn--ghost">View documentation</button>
+                                <button type="button" class="zui-pnotice__link" onclick="this.closest('.zui-pnotice').setAttribute('hidden','')">Maybe later</button>
+                            </div>
+                        </div>
+                        <button type="button" class="zui-pnotice__close" aria-label="Dismiss" onclick="this.closest('.zui-pnotice').setAttribute('hidden','')">&times;</button>
+                    </div>
+
+                    <div class="zui-pnotice" role="status">
+                        <span class="zui-pnotice__avatar" aria-hidden="true"
+                              style="--zui-pnotice-avatar-bg:#DBEAFE; --zui-pnotice-avatar-color:#2563EB;">
+                            <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                        </span>
+                        <div class="zui-pnotice__body">
+                            <strong class="zui-pnotice__title">Shipment tracking now supports 40 new carriers</strong>
+                            <p class="zui-pnotice__text">Your carrier list is out of date. Sync it once to pick up the new carriers — existing tracking numbers are not affected.</p>
+                            <div class="zui-pnotice__actions">
+                                <a class="zui-pnotice__btn" href="#">Sync carriers</a>
+                                <button type="button" class="zui-pnotice__link">Dismiss</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="zui-pnotice zui-pnotice--warning" role="status">
+                        <span class="zui-pnotice__avatar" aria-hidden="true">
+                            <svg class="zui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </span>
+                        <div class="zui-pnotice__body">
+                            <strong class="zui-pnotice__title">Your SMS credits are running low</strong>
+                            <p class="zui-pnotice__text">142 credits left. Order notifications stop sending once the balance hits zero.</p>
+                            <div class="zui-pnotice__actions">
+                                <a class="zui-pnotice__btn" href="#">Top up credits</a>
+                                <button type="button" class="zui-pnotice__btn zui-pnotice__btn--ghost">Billing settings</button>
+                            </div>
+                        </div>
+                        <button type="button" class="zui-pnotice__close" aria-label="Dismiss" onclick="this.closest('.zui-pnotice').setAttribute('hidden','')">&times;</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview-code">
+        <span class="preview-code-label">HTML</span>
+        <pre>&lt;div class="zui-pnotice" role="status"&gt;
+
+  &lt;span class="zui-pnotice__avatar" aria-hidden="true"&gt;
+    &lt;svg class="zui-icon"&gt;&lt;!-- globe / package / mail / phone --&gt;&lt;/svg&gt;
+  &lt;/span&gt;
+
+  &lt;div class="zui-pnotice__body"&gt;
+    &lt;strong class="zui-pnotice__title"&gt;Finish setting up …&lt;/strong&gt;
+    &lt;p class="zui-pnotice__text"&gt;Pick the countries you want to …&lt;/p&gt;
+
+    &lt;div class="zui-pnotice__actions"&gt;
+      &lt;a class="zui-pnotice__btn" href="#"&gt;Open setup&lt;/a&gt;
+      &lt;button type="button"
+              class="zui-pnotice__btn zui-pnotice__btn--ghost"&gt;
+        View documentation
+      &lt;/button&gt;
+      &lt;button type="button" class="zui-pnotice__link"&gt;Maybe later&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;button type="button" class="zui-pnotice__close"
+          aria-label="Dismiss"&gt;&amp;times;&lt;/button&gt;
+&lt;/div&gt;</pre>
+        <span class="preview-code-label">PHP — icon + emblem colors from the brand registry</span>
+        <pre>&lt;?php $brand = \Zorem\UI\get_plugin_brand( 'ast-pro/ast-pro.php' ); ?&gt;
+
+&lt;!-- Solid accent emblem (white icon on the brand blue) --&gt;
+&lt;span class="zui-pnotice__avatar" aria-hidden="true"&gt;
+  &lt;?php \Zorem\UI\icon( $brand['icon'] ); ?&gt;
+&lt;/span&gt;
+
+&lt;!-- Soft emblem — same tint pair the page header uses --&gt;
+&lt;span class="zui-pnotice__avatar" aria-hidden="true"
+      style="--zui-pnotice-avatar-bg:&lt;?php echo esc_attr( $brand['emblem_bg'] ); ?&gt;;
+             --zui-pnotice-avatar-color:&lt;?php echo esc_attr( $brand['emblem_color'] ); ?&gt;;"&gt;
+  &lt;?php \Zorem\UI\icon( $brand['icon'] ); ?&gt;
+&lt;/span&gt;
+
+&lt;!-- Fallback when a plugin has no icon key — short form text --&gt;
+&lt;span class="zui-pnotice__avatar" aria-hidden="true"&gt;
+  &lt;?php echo esc_html( $brand['name'] ); ?&gt;
+&lt;/span&gt;</pre>
+        <span class="preview-code-label">JS — persistent dismiss</span>
+        <pre>document.addEventListener('click', function (e) {
+  var btn = e.target.closest('.zui-pnotice__close, .zui-pnotice__link');
+  if (!btn) return;
+  var el = btn.closest('.zui-pnotice');
+  el.setAttribute('hidden', '');
+  // Persist so it does not come back on the next page load.
+  fetch(ajaxurl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'action=cbr_dismiss_notice&amp;nonce=' + cbrNotice.nonce
+  });
 });</pre>
     </div>
 </section>

@@ -5846,6 +5846,239 @@ retry without losing context.
 
 ---
 
+## Plugin Notice (`.zui-pnotice`)
+
+### Purpose
+
+Wide, branded call-out card for plugin-level announcements inside
+wp-admin: onboarding prompts ("finish setting up"), feature
+announcements, "sync your data" nudges, credit / quota warnings,
+upgrade prompts. It is the plugin talking to the user — the round
+emblem carries the **plugin's icon** (the `icon` key from
+`brand.php`), not a person's initials, and there is **no star row**
+and **no signature / attribution line** above the action row.
+
+Pick between the three call-out primitives like this:
+
+| Component      | Lives                     | Carries                            |
+|----------------|---------------------------|------------------------------------|
+| `.zui-snackbar`| floating, transient       | "saved" confirmation               |
+| `.zui-notice`  | inline, status-colored    | error / warning reason to read     |
+| `.zui-pnotice` | admin-wide, branded card  | plugin announcement + actions      |
+
+### Required Structure
+
+```html
+<div class="zui-pnotice" role="status">
+
+  <span class="zui-pnotice__avatar" aria-hidden="true">
+    <svg class="zui-icon"><!-- globe / package / mail / phone … --></svg>
+  </span>
+
+  <div class="zui-pnotice__body">
+    <strong class="zui-pnotice__title">Finish setting up Country Based Restrictions PRO</strong>
+    <p class="zui-pnotice__text">Pick the countries you want to allow or block,
+      then enable the restriction rules.</p>
+
+    <div class="zui-pnotice__actions">
+      <a class="zui-pnotice__btn" href="#">Open setup</a>
+      <button type="button" class="zui-pnotice__btn zui-pnotice__btn--ghost">
+        View documentation
+      </button>
+      <button type="button" class="zui-pnotice__link">Maybe later</button>
+    </div>
+  </div>
+
+  <button type="button" class="zui-pnotice__close" aria-label="Dismiss">×</button>
+</div>
+```
+
+### Required classes
+
+- `.zui-pnotice` on the outer card
+- `.zui-pnotice__avatar` — round emblem holding the plugin icon
+- `.zui-pnotice__body` wrapping title + text + actions
+- `.zui-pnotice__text` for the message paragraph
+
+### Optional classes
+
+- `.zui-pnotice__title` — bold first line (omit for a one-line notice)
+- `.zui-pnotice__actions` — action row (omit for an informational card)
+- `.zui-pnotice__btn` — filled primary action
+- `.zui-pnotice__btn--ghost` — white outline secondary action
+- `.zui-pnotice__link` — plain underlined text action, lowest weight
+- `.zui-pnotice__close` — × dismiss button, top-right
+
+### Variants
+
+| Modifier      | Accent (`--zui-pnotice-accent`) |
+|---------------|---------------------------------|
+| *(none)*      | `var(--zui-primary)` — brand blue (default) |
+| `--success`   | `var(--zui-success)` — green    |
+| `--warning`   | `var(--zui-warning)` — amber    |
+| `--danger`    | `var(--zui-danger)` — red       |
+
+The accent drives the inline-start bar **and** the default emblem
+fill. The card background stays white in every variant — this is an
+announcement, not a status banner (that's `.zui-notice`).
+
+### Modifiers
+
+The emblem colors resolve through a three-level chain, so "does the
+color set itself?" has a precise answer — **yes, down to level 3**:
+
+| Level | Source | When it applies |
+|-------|--------|-----------------|
+| 1 | `--zui-pnotice-avatar-bg` / `--zui-pnotice-avatar-color` | set on one notice — wins over everything |
+| 2 | `--zui-brand-emblem-bg` / `--zui-brand-emblem-color` | inherited automatically **if** the plugin sets the pair on `.zui-scope` rather than inline on `.zui-brand__emblem` |
+| 3 | `--zui-pnotice-accent` + white icon | the default — nothing to configure |
+
+Level 3 needs no work at all: brand blue circle, white icon, and it
+follows any `--zui-primary` override the plugin puts on its scope.
+Level 2 is the "set once" path — move the registry pair from the
+emblem element up to the scope wrapper and the header emblem plus
+every plugin notice on the page stay in sync with zero per-notice
+markup:
+
+```php
+<div class="zui-scope" style="<?php echo esc_attr( $emblem_style ); ?>">
+```
+
+Note the icon key itself is never automatic — CSS cannot read
+`brand.php`, so the SVG is always echoed by the template.
+
+The whole emblem — icon key **and** colors — comes from one
+`\Zorem\UI\get_plugin_brand()` call, so the circle matches the plugin's
+header emblem without hardcoding anything:
+
+```php
+<?php $brand = \Zorem\UI\get_plugin_brand( plugin_basename( __FILE__ ) ); ?>
+
+<!-- Solid: white icon on the accent color (default, highest contrast) -->
+<span class="zui-pnotice__avatar" aria-hidden="true">
+  <?php \Zorem\UI\icon( $brand['icon'] ); ?>
+</span>
+
+<!-- Soft: the same tint pair the page header emblem uses -->
+<span class="zui-pnotice__avatar" aria-hidden="true"
+      style="--zui-pnotice-avatar-bg:<?php echo esc_attr( $brand['emblem_bg'] ); ?>;
+             --zui-pnotice-avatar-color:<?php echo esc_attr( $brand['emblem_color'] ); ?>;">
+  <?php \Zorem\UI\icon( $brand['icon'] ); ?>
+</span>
+```
+
+`\Zorem\UI\icon()` emits a 24 × 24 `.zui-icon` SVG with
+`stroke="currentColor"`; the component resizes it to 22 px and the
+emblem's `color` drives the stroke, so no per-icon styling is needed.
+
+### Nested elements
+
+- `.zui-pnotice__avatar` (44 × 44 px circle; 36 × 36 px under 600 px).
+  Holds an icon SVG (22 px, 18 px on mobile), or an `<img>` child for a
+  logo emblem, or — when a plugin has no registry `icon` key — the
+  uppercase short-form text (`AST` / `CBR` / `SMS`), which still renders
+  correctly with no extra classes
+- `.zui-pnotice__body` (flex 1 column)
+- `.zui-pnotice__title` / `.zui-pnotice__text`
+- `.zui-pnotice__actions` (wrapping flex row, 10 px gap)
+- `.zui-pnotice__close`
+
+### Parent requirements
+
+None. Like `.zui-notice`, every rule is written twice — scoped
+(`.zui-scope .zui-pnotice`) and unscoped (`.zui-pnotice`) — and every
+token has a hardcoded fallback, so the card renders identically from
+the `admin_notices` hook where it lands outside `.zui-scope` and
+outside the plugin's own settings page.
+
+Do **not** add WordPress's `.notice` / `.notice-info` classes to the
+card — core's admin-notice CSS fights the border, padding and margins.
+Echo the markup as-is; WordPress only relocates elements that carry
+its own notice classes.
+
+### Child requirements
+
+Avatar + body are required. Everything else is optional: a notice with
+no actions is a plain announcement, and a notice with no close button
+stays until the condition that rendered it goes away.
+
+### JS contract
+
+Nothing is auto-wired. The consuming plugin decides what each button
+does and whether dismissal is local or persistent:
+
+```js
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('.zui-pnotice__close, .zui-pnotice__link');
+  if (!btn) return;
+  btn.closest('.zui-pnotice').setAttribute('hidden', '');
+  fetch(ajaxurl, { method: 'POST', /* store dismissed flag in user-meta */ });
+});
+```
+
+Persist the dismissed flag in **user meta**, not an option — a notice
+dismissed by one admin should not vanish for their colleagues.
+
+### Expected visual result
+
+- **Card:** white, 1 px `--zui-border`, 4 px accent on the inline
+  start, 12 px radius, `xs` shadow, 18 × 20 px padding, 16 px gap
+- **Emblem:** 44 px circle, accent fill, white 22 px stroke icon
+  (or 13 px / 700 uppercase short form when no icon is available)
+- **Title:** 14 px / 700, slate-900
+- **Text:** 13 px / 1.55, slate-600, capped at 78ch
+- **Actions:** 14 px above, 10 px gap — filled blue button, white
+  outline button, underlined muted text link
+- **Close:** 24 × 24 px, muted gray → darkens on hover
+
+### Common mistakes
+
+- Putting a person's initials in the emblem — that's the review-request
+  notice, a different (person-signed) pattern. This one is the plugin
+  speaking, so it takes the plugin's registry icon
+- Hardcoding an icon key instead of reading `$brand['icon']` — the
+  emblem then drifts out of sync with the plugin's header
+- Sizing the SVG inline (`width="16"`) — the component sizes it, and
+  inline attributes fight the responsive step-down
+- Adding a star row or a `— Name, Founder` line above the buttons —
+  neither belongs to this component
+- Reaching for `.zui-pnotice` to report an error. Errors are
+  `.zui-notice --error`: tinted background, status icon, no branding
+- Stacking three or more of these on one screen — an admin-wide notice
+  is expensive attention; one at a time
+- Combining with core's `.notice is-dismissible` classes
+
+### Correct example
+
+(See Required Structure above.)
+
+### Incorrect example
+
+```html
+<!-- DON'T: initials + stars + signature line belong to the review
+     notice, and the actions must live INSIDE __body, not beside it. -->
+<div class="zui-pnotice">
+  <span class="zui-pnotice__avatar">ES</span>
+  <div class="zui-pnotice__body">
+    <span class="stars">★★★★★</span>
+    <strong class="zui-pnotice__title">Enjoying the plugin?</strong>
+    <p class="zui-pnotice__text">Leave us a rating.</p>
+    <p>— Eran Shor, Founder of Zorem</p>
+  </div>
+  <div class="zui-pnotice__actions">…</div>
+</div>
+```
+
+### Migration notes
+
+A new primitive, derived from the existing review-request notice shell.
+Plugins currently hand-rolling a branded `admin_notices` card (custom
+inline styles, core `.notice` overrides) should replace that markup
+with this component — the emblem icon and colors come from `brand.php`,
+so the card matches the plugin's header chrome for free.
+
+---
+
 ## Merge Tags (`.zui-merge-tags`)
 
 ### Purpose
