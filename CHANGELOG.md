@@ -9,6 +9,70 @@ Versioning follows [SemVer](https://semver.org/):
 
 ---
 
+## [1.9.3] — 2026-08-03
+
+### Added
+
+- **Plugin Notice component** (`css/components/plugin-notice.css`) —
+  wide branded call-out card for plugin-level announcements inside
+  wp-admin: onboarding prompts, feature announcements, "sync your
+  data" nudges, credit/quota warnings, upgrade nudges. Derived from
+  the existing review-request notice shell (white card, 4 px brand
+  accent on the inline start, round emblem, title + copy, action row)
+  with two deliberate differences: the emblem carries the **plugin's
+  icon** (the `icon` key from `brand.php`, rendered through
+  `\Zorem\UI\icon()`) instead of a person's initials, and there is
+  **no star row** and **no signature / attribution line** above the
+  buttons — this notice is the plugin speaking, not a person. The
+  emblem also accepts an `<img>` logo, or plain short-form text
+  (`AST` / `CBR` / `SMS`) as a fallback for plugins with no icon key.
+  Elements: `.zui-pnotice__avatar`, `__body`, `__title`, `__text`,
+  `__actions`, `__btn` (+ `--ghost`), `__link`, `__close`. Accent
+  variants `--success` / `--warning` / `--danger` drive a single
+  `--zui-pnotice-accent` prop (card stays white in every variant —
+  tinted status banners remain `.zui-notice`'s job). Phase 1 —
+  registered in `css/zui.css` next to `notice.css`.
+- **Emblem color chain** — the emblem resolves colors through three
+  levels: `--zui-pnotice-avatar-bg` / `--zui-pnotice-avatar-color`
+  (per-notice override) → `--zui-brand-emblem-bg` /
+  `--zui-brand-emblem-color` (the plugin-wide header pair, inherited
+  automatically when the consumer sets it on `.zui-scope` instead of
+  inline on `.zui-brand__emblem`) → the notice accent with a white
+  icon. So an untouched notice is already correctly colored, and a
+  plugin that wants its registry tint sets it once on the scope
+  wrapper rather than on every notice. The SVG is sized by the
+  component (22 px, 18 px under 600 px) and inherits the emblem color
+  through `stroke="currentColor"` — no per-icon CSS.
+- **Unscoped rule set** — like `.zui-notice`, every selector is written
+  twice (`.zui-scope .zui-pnotice` + `.zui-pnotice`) and every token
+  carries a hardcoded fallback, so the card renders identically from
+  the `admin_notices` hook where it lands outside `.zui-scope` and off
+  the plugin's own settings page. Self-contained: no dependency on
+  `button.css` or `icon.css`. Documented that core's
+  `.notice is-dismissible` classes must **not** be added to the card.
+- **Implementation guide section** for `zui-pnotice` in
+  `ALL-ZUI-IMPLEMENTATION-GUIDE.md` — purpose, a snackbar / notice /
+  plugin-notice "which one do I use" table, canonical HTML, class and
+  variant tables, the brand-registry PHP snippet, JS dismiss contract
+  (persist in user meta, not an option), expected visual result,
+  common mistakes, and correct/incorrect examples.
+- **Preview entry** in `ZUI-COMPONENTS-PREVIEW.html` — three live
+  demos (CBR globe emblem on the default blue accent with primary +
+  ghost + text-link actions and a close button, an AST package emblem
+  using the registry tint pair, and a `--warning` low-credits card
+  with the SMS phone emblem), plus HTML, a brand-registry PHP snippet
+  covering all three emblem forms, and a persistent-dismiss JS snippet. New "Plugin Notice"
+  link added to the Notifications TOC group after "Notice".
+
+### Not changed
+
+- No existing class renamed or restyled — purely additive.
+- JS bundle (`js/zui.js`) — the component has no auto-wiring.
+- `README.md` file tree left untouched (it already lists an older,
+  pre-1.0 filename set and is out of sync with `css/components/`).
+
+---
+
 ## [1.9.2] — 2026-07-02
 
 ### BREAKING — PHP functions moved to `Zorem\UI` namespace
