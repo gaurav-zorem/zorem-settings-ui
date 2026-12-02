@@ -21,7 +21,7 @@ $Plugins = @(
 Write-Host "[zui] Syncing zorem-ui v$Version -> $($Plugins.Count) plugins"
 Write-Host "[zui] Source: $Src"
 
-$Exclude = @('README.md', 'CHANGELOG.md', 'sync.sh', 'sync.ps1', '.git')
+$Exclude = @('README.md', 'CHANGELOG.md', 'sync.sh', 'sync.ps1', '.git', '.claude')
 
 foreach ($plugin in $Plugins) {
     $pluginDir = Join-Path $Parent $plugin

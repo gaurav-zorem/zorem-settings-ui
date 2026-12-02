@@ -24,7 +24,7 @@ PLUGINS=(
 VERSION="$(cat "$SRC/VERSION")"
 
 # Files we DON'T want to copy into consumer plugins (dev-only)
-EXCLUDES=( "README.md" "CHANGELOG.md" "sync.sh" "sync.ps1" ".git" )
+EXCLUDES=( "README.md" "CHANGELOG.md" "sync.sh" "sync.ps1" ".git" ".claude" )
 
 has_rsync() { command -v rsync >/dev/null 2>&1; }
 
